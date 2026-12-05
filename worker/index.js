@@ -5,6 +5,8 @@
 // Geheimnisse (im Cloudflare-Dashboard als "Secret" anlegen, nie ins Repository):
 //   RESEND_API_KEY     – Resend-Schlüssel nur für die Website, Recht "Sending access"
 //   TURNSTILE_SECRET   – optional, geheimer Schlüssel für Cloudflare Turnstile
+//   SITE_PASSWORT      – optional: solange gesetzt, ist die ganze Seite per Passwort geschützt
+//                        (Benutzername "tipla"). Zum Start der Seite einfach löschen.
 // Variablen (wrangler.jsonc): MAIL_TO, MAIL_FROM
 
 const MAX_LAENGE = 200;
@@ -13,6 +15,23 @@ const MITARBEITER = new Set(['1-5', '6-20', '21-50', '50+']);
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    // www.tipla.app → tipla.app
+    if (url.hostname.startsWith('www.')) {
+      url.hostname = url.hostname.slice(4);
+      return Response.redirect(url.toString(), 301);
+    }
+
+    // Passwortschutz bis zum öffentlichen Start
+    if (env.SITE_PASSWORT && !passwortOk(request, env.SITE_PASSWORT)) {
+      return new Response('Diese Seite ist noch nicht öffentlich.', {
+        status: 401,
+        headers: {
+          'WWW-Authenticate': 'Basic realm="TIPLA", charset="UTF-8"',
+          'Cache-Control': 'no-store',
+        },
+      });
+    }
 
     if (url.pathname === '/api/demo') {
       if (request.method !== 'POST') {
@@ -117,4 +136,28 @@ async function turnstilePruefen(secret, token, request) {
   } catch {
     return false;
   }
+}
+
+function passwortOk(request, passwort) {
+  const kopf = request.headers.get('Authorization') || '';
+  if (!kopf.startsWith('Basic ')) return false;
+  let klartext;
+  try {
+    klartext = atob(kopf.slice(6));
+  } catch {
+    return false;
+  }
+  const trenner = klartext.indexOf(':');
+  const benutzer = klartext.slice(0, trenner);
+  const eingabe = klartext.slice(trenner + 1);
+  return benutzer === 'tipla' && gleich(eingabe, passwort);
+}
+
+// Vergleich ohne frühen Abbruch (gegen Zeitmessungs-Angriffe)
+function gleich(a, b) {
+  const x = new TextEncoder().encode(a);
+  const y = new TextEncoder().encode(b);
+  let unterschied = x.length ^ y.length;
+  for (let i = 0; i < Math.max(x.length, y.length); i++) unterschied |= (x[i] ?? 0) ^ (y[i] ?? 0);
+  return unterschied === 0;
 }
