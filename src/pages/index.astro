@@ -2,6 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
 
+// Spam-Schutz (Cloudflare Turnstile): nur aktiv, wenn beim Build ein Site-Key gesetzt ist
+const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY;
+
 const probleme = [
   'Abends sitzt du noch zwei Stunden am Schreibtisch und schreibst Angebote.',
   'Die Plantafel hängt in der Werkstatt, aber die Monteure sind auf der Baustelle.',
@@ -239,17 +242,9 @@ const schritte = [
       <div class="innen schmal">
         <h2>Bereit für weniger Büro?</h2>
         <p class="abschnitt-lead">Erzähl uns kurz von deinem Betrieb. Wir melden uns für einen Termin.</p>
-        <form
-          class="formular"
-          name="demo"
-          method="POST"
-          action="/danke"
-          data-netlify="true"
-          netlify-honeypot="bot-field"
-        >
-          <input type="hidden" name="form-name" value="demo" />
-          <p class="versteckt">
-            <label>Nicht ausfüllen: <input name="bot-field" /></label>
+        <form class="formular" name="demo" method="POST" action="/api/demo">
+          <p class="versteckt" aria-hidden="true">
+            <label>Nicht ausfüllen: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
           </p>
           <div class="feld-reihe">
             <label class="feld">
@@ -284,8 +279,10 @@ const schritte = [
             <input type="checkbox" name="datenschutz" required />
             <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage gespeichert werden. Mehr in der <a href="/datenschutz">Datenschutzerklärung</a>.</span>
           </label>
+          {turnstileKey && <div class="cf-turnstile" data-sitekey={turnstileKey} data-language="de" data-theme="dark"></div>}
           <button type="submit" class="knopf knopf-voll">Demo anfragen</button>
         </form>
+        {turnstileKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
       </div>
     </section>
   </main>

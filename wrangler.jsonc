@@ -1,0 +1,18 @@
+{
+  // TIPLA Website auf Cloudflare Workers (statische Astro-Seite + Formular-Funktion)
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tipla-website",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    "MAIL_TO": "info@tipla.app",
+    "MAIL_FROM": "TIPLA Website <noreply@tipla.app>"
+  },
+  "observability": { "enabled": true }
+}
