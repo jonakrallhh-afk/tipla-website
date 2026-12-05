@@ -46,6 +46,7 @@ async function demoAnfrage(request, env, url) {
     email: feld('email'),
     telefon: feld('telefon'),
     mitarbeiter: MITARBEITER.has(feld('mitarbeiter')) ? feld('mitarbeiter') : 'keine Angabe',
+    anliegen: feld('anliegen') === 'pilot' ? 'Pilotbetrieb' : 'Demo',
     datenschutz: form.get('datenschutz') !== null,
   };
 
@@ -66,8 +67,9 @@ async function demoAnfrage(request, env, url) {
   }
 
   const text = [
-    'Neue Demo-Anfrage über tipla.app',
+    `Neue Anfrage über tipla.app: ${daten.anliegen}`,
     '',
+    `Anliegen:    ${daten.anliegen === 'Pilotbetrieb' ? 'Pilotbetrieb werden' : 'Demo ansehen'}`,
     `Name:        ${daten.name}`,
     `Betrieb:     ${daten.betrieb}`,
     `E-Mail:      ${daten.email}`,
@@ -88,7 +90,7 @@ async function demoAnfrage(request, env, url) {
       from: env.MAIL_FROM,
       to: [env.MAIL_TO],
       reply_to: daten.email,
-      subject: `Demo-Anfrage: ${daten.betrieb}`,
+      subject: `${daten.anliegen === 'Pilotbetrieb' ? 'Pilotbetrieb' : 'Demo'}-Anfrage: ${daten.betrieb}`,
       text,
     }),
   });

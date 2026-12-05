@@ -92,7 +92,8 @@ const schritte = [
       <nav class="nav" aria-label="Hauptnavigation">
         <a href="#funktionen">Funktionen</a>
         <a href="#warum">Warum TIPLA</a>
-        <a href="#demo" class="knopf knopf-klein">Demo anfragen</a>
+        <a href="#pilot">Pilotbetrieb</a>
+        <a href="#demo" class="knopf knopf-klein" data-anliegen="demo">Demo anfragen</a>
       </nav>
     </div>
   </header>
@@ -109,7 +110,7 @@ const schritte = [
             Gebaut von einem Tischlermeister, nicht von einer Agentur.
           </p>
           <div class="hero-aktionen">
-            <a href="#demo" class="knopf">Demo anfragen</a>
+            <a href="#demo" class="knopf" data-anliegen="demo">Demo anfragen</a>
             <a href="#funktionen" class="link-hell">So funktioniert's</a>
           </div>
         </div>
@@ -219,6 +220,38 @@ const schritte = [
       </div>
     </section>
 
+    <!-- Pilotbetrieb -->
+    <section class="abschnitt abschnitt-weiss" id="pilot">
+      <div class="innen">
+        <p class="kicker kicker-hell"><span class="punkt" aria-hidden="true"></span>Begrenzte Plätze</p>
+        <h2>Pilotbetrieb werden</h2>
+        <p class="abschnitt-lead abschnitt-lead-hell">
+          Wir suchen eine Handvoll Tischlereien, die TIPLA als Erste im Alltag einsetzen und mit uns besser machen.
+        </p>
+        <div class="pilot-raster">
+          <article class="pilot-karte">
+            <h3>Das bekommst du</h3>
+            <ul class="haken-liste">
+              <li>Erster Monat kostenlos</li>
+              <li>50 % Rabatt im ersten Jahr</li>
+              <li>Persönliche Einrichtung mit deinen Artikeln, deinem Team und deinen Projekten</li>
+              <li>Direkter Draht zum Tischlermeister, der TIPLA entwickelt</li>
+            </ul>
+          </article>
+          <article class="pilot-karte">
+            <h3>Das wünschen wir uns</h3>
+            <ul class="haken-liste">
+              <li>Du nutzt TIPLA im echten Betrieb</li>
+              <li>Ehrliches Feedback, auch wenn etwas nervt</li>
+              <li>Eine kurze Rückmeldung alle zwei Wochen</li>
+              <li>Wenn du zufrieden bist: eine Empfehlung für unsere Website</li>
+            </ul>
+          </article>
+        </div>
+        <a href="#demo" class="knopf pilot-knopf" data-anliegen="pilot">Als Pilotbetrieb bewerben</a>
+      </div>
+    </section>
+
     <!-- Ablauf -->
     <section class="abschnitt abschnitt-weiss">
       <div class="innen">
@@ -246,6 +279,17 @@ const schritte = [
           <p class="versteckt" aria-hidden="true">
             <label>Nicht ausfüllen: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
           </p>
+          <fieldset class="anliegen">
+            <legend>Was möchtest du?</legend>
+            <label class="anliegen-option">
+              <input type="radio" name="anliegen" value="demo" checked />
+              <span>Demo ansehen</span>
+            </label>
+            <label class="anliegen-option">
+              <input type="radio" name="anliegen" value="pilot" />
+              <span>Pilotbetrieb werden</span>
+            </label>
+          </fieldset>
           <div class="feld-reihe">
             <label class="feld">
               <span>Name</span>
@@ -280,9 +324,21 @@ const schritte = [
             <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage gespeichert werden. Mehr in der <a href="/datenschutz">Datenschutzerklärung</a>.</span>
           </label>
           {turnstileKey && <div class="cf-turnstile" data-sitekey={turnstileKey} data-language="de" data-theme="dark"></div>}
-          <button type="submit" class="knopf knopf-voll">Demo anfragen</button>
+          <button type="submit" class="knopf knopf-voll">Anfrage senden</button>
         </form>
         {turnstileKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+        <script is:inline>
+          document.querySelectorAll('[data-anliegen]').forEach(function (a) {
+            a.addEventListener('click', function () {
+              var r = document.querySelector('input[name="anliegen"][value="' + a.dataset.anliegen + '"]');
+              if (r) r.checked = true;
+            });
+          });
+          if (location.hash === '#pilot-anfrage') {
+            var r = document.querySelector('input[name="anliegen"][value="pilot"]');
+            if (r) r.checked = true;
+          }
+        </script>
       </div>
     </section>
   </main>
@@ -687,6 +743,104 @@ const schritte = [
   .schritt p {
     margin: 0;
     color: var(--text-leise);
+  }
+
+
+  /* Pilotbetrieb */
+  .kicker-hell {
+    color: var(--text-leise);
+  }
+
+  .abschnitt-lead-hell {
+    color: var(--text-leise);
+  }
+
+  .pilot-raster {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .pilot-karte {
+    background: var(--papier);
+    border: 1px solid var(--grau-hell);
+    border-radius: 16px;
+    padding: 1.75rem;
+  }
+
+  .haken-liste {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.7rem;
+  }
+
+  .haken-liste li {
+    position: relative;
+    padding-left: 1.75rem;
+  }
+
+  .haken-liste li::before {
+    content: '';
+    position: absolute;
+    left: 0.2rem;
+    top: 0.5em;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
+  .pilot-knopf {
+    background: var(--tinte);
+    color: var(--papier);
+  }
+
+  .pilot-knopf:hover {
+    background: var(--grau-dunkel);
+  }
+
+  /* Anliegen im Formular */
+  .anliegen {
+    border: 0;
+    padding: 0;
+    margin: 0 0 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .anliegen legend {
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+    padding: 0;
+  }
+
+  .anliegen-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 48px;
+    padding: 0 1.1rem;
+    border: 1px solid var(--grau-dunkel);
+    border-radius: 999px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  .anliegen-option:has(input:checked) {
+    border-color: var(--gelb);
+    background: rgba(240, 192, 42, 0.12);
+  }
+
+  .anliegen-option input {
+    accent-color: var(--gelb);
+    width: 18px;
+    height: 18px;
+    margin: 0;
   }
 
   /* Formular */
