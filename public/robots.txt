@@ -1,0 +1,5 @@
+# Solange die Seiten "noindex" tragen, nimmt Google sie nicht auf.
+User-agent: *
+Allow: /
+
+Sitemap: https://tipla.app/sitemap.xml

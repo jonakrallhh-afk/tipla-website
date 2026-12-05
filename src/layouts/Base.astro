@@ -11,9 +11,23 @@ interface Props {
 
 const {
   title,
-  description = 'TIPLA – die Planungssoftware für Tischlereien. Aus der Praxis, für die Praxis.',
+  description = 'TIPLA – die Planungssoftware für Tischlereien. Projekte, Angebote, Rechnungen und Plantafel in einem System. Aus der Praxis, für die Praxis.',
   noindex = false,
 } = Astro.props;
+
+const kanonisch = new URL(Astro.url.pathname, 'https://tipla.app').href;
+const vorschaubild = 'https://tipla.app/og-bild.png';
+
+const strukturdaten = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'TIPLA',
+  url: 'https://tipla.app',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web',
+  description: 'Planungssoftware für Tischlereien: Projekte, Angebote, Rechnungen und Plantafel in einem System.',
+  inLanguage: 'de',
+};
 ---
 
 <!doctype html>
@@ -25,6 +39,23 @@ const {
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#111318" />
+    <link rel="canonical" href={kanonisch} />
+
+    <!-- Vorschau beim Teilen (WhatsApp, LinkedIn, E-Mail) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="TIPLA" />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={kanonisch} />
+    <meta property="og:image" content={vorschaubild} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="TIPLA – Weniger Büro. Mehr Werkstatt." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={vorschaubild} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(strukturdaten)} />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

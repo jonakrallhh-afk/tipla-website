@@ -325,6 +325,8 @@ const schritte = [
   h2 {
     font-size: clamp(1.9rem, 4.2vw, 2.9rem);
     margin: 0 0 1.5rem;
+    overflow-wrap: break-word;
+    hyphens: auto;
   }
 
   h3 {
@@ -422,7 +424,7 @@ const schritte = [
   }
 
   .hero-text {
-    flex: 1 1 420px;
+    flex: 1 1 min(420px, 100%);
     min-width: 0;
   }
 
@@ -482,7 +484,7 @@ const schritte = [
   }
 
   .bild-gross {
-    flex: 1 1 520px;
+    flex: 1 1 min(520px, 100%);
     min-width: 0;
     width: 100%;
     height: auto;
@@ -572,7 +574,7 @@ const schritte = [
 
   .kacheln {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
     gap: 2rem;
   }
 
@@ -583,7 +585,7 @@ const schritte = [
 
   .ki-raster {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
     gap: 1.5rem;
   }
 
@@ -626,7 +628,7 @@ const schritte = [
   }
 
   .warum > .bild-portrait {
-    flex: 1 1 280px;
+    flex: 1 1 min(280px, 100%);
     max-width: 380px;
     width: 100%;
     height: auto;
@@ -636,7 +638,7 @@ const schritte = [
   }
 
   .warum > div:last-child {
-    flex: 999 1 420px;
+    flex: 999 1 min(420px, 100%);
     min-width: 0;
   }
 
@@ -667,7 +669,7 @@ const schritte = [
     padding: 0;
     margin: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
     gap: 2rem;
   }
 
@@ -698,7 +700,7 @@ const schritte = [
 
   .feld-reihe {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
     gap: 1rem;
   }
 
@@ -787,6 +789,18 @@ const schritte = [
 
     .hero {
       padding: 3rem 0 3.5rem;
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+    }
+
+    .hero-aktionen .knopf {
+      width: 100%;
+    }
+
+    .fuss-nav {
+      flex-wrap: wrap;
     }
 
     .abschnitt {
