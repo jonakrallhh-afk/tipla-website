@@ -9,7 +9,6 @@ Website für TIPLA unter https://tipla.app – gebaut mit [Astro](https://astro.
 - `public/` – statische Dateien wie das Favicon
 - `worker/index.js` – nimmt das Demo-Formular unter `/api/demo` an und schickt es per Resend an info@tipla.app
 - `wrangler.jsonc` – Cloudflare-Einstellungen (Build-Ordner, Absender/Empfänger)
-- `netlify.toml` – nur noch bis zum Umzug, danach löschen
 
 ## Lokal starten
 
