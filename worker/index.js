@@ -10,7 +10,7 @@
 // Variablen (wrangler.jsonc): MAIL_TO, MAIL_FROM
 
 const MAX_LAENGE = 200;
-const MITARBEITER = new Set(['1-5', '6-20', '21-50', '50+']);
+const MITARBEITER = new Set(['1-5', '6-15', '16-30', '30+']);
 
 export default {
   async fetch(request, env) {

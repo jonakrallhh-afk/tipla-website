@@ -22,7 +22,7 @@ const funktionen = [
   },
   {
     titel: 'Angebot in Minuten statt Stunden',
-    text: 'Positionen, Material und Stunden zusammenklicken oder einfach diktieren. Aus dem Angebot wird mit einem Klick die Rechnung.',
+    text: 'Positionen aus deinem Artikelstamm, Stunden und Material je Position. Leistungsverzeichnisse (GAEB) einlesen und kalkulieren. Am Ende die Rechnung als E-Rechnung.',
     bild: 'angebot',
     alt: 'Angebot mit Artikelliste und Positionen',
   },
@@ -34,39 +34,50 @@ const funktionen = [
   },
   {
     titel: 'Die Plantafel, die mitkommt',
-    text: 'Wer arbeitet wann an welchem Projekt. Auf dem Handy auch auf der Baustelle.',
+    text: 'Wer arbeitet wann an welchem Projekt. Änderungen landen per Mitteilung direkt auf dem Handy deiner Monteure.',
     bild: 'plantafel',
     alt: 'Plantafel mit Projekten und Mitarbeitern im Wochenraster',
   },
   {
     titel: 'Die Mappe, die nicht verloren geht',
-    text: 'Maße, Zeichnungen, Fotos und Notizen zum Auftrag. Digital und für das ganze Team abrufbar.',
+    text: 'Maße, Fotos, Aufgaben und Chat zum Auftrag. Dazu der Stand jeder Position: Zeichnung, Material, Fertigung, Montage.',
     bild: 'projektmappe',
     alt: 'Projektmappe mit Phasen, Zeiträumen und Auftragswert',
   },
   {
-    titel: 'Stunden im Blick',
-    text: 'Soll aus dem Angebot, geplant aus der Plantafel. So siehst du früh, ob ein Auftrag aus dem Ruder läuft.',
+    titel: 'Zeiten ohne Zettel',
+    text: 'Deine Leute stempeln per Handy auf das Projekt, auch ohne Netz. Du siehst Soll gegen Ist, und der Steuerberater bekommt den Monat per Mail.',
     bild: 'stunden',
-    alt: 'Stundenübersicht mit Soll und geplanten Stunden je Bereich',
-    hinweis: 'Zeiterfassung per Handy: bald verfügbar',
+    alt: 'Stundenübersicht mit Soll und Ist je Bereich',
   },
 ];
 
 const ki = [
   {
-    titel: 'Kalkulieren per Sprache',
-    text: 'Sag, was du brauchst. TIPLA rechnet Material, Stunden und Preis zusammen.',
+    titel: 'Anfrage rein, Projekt steht',
+    text: 'Leite die Kundenmail weiter. TIPLA legt Kunde, Baustelle und offene Fragen an, du prüfst und klickst.',
   },
   {
-    titel: 'Angebote und Rechnungen auf Zuruf',
-    text: 'Diktier das Angebot auf dem Weg von der Baustelle. Im Büro liegt es fertig zur Prüfung bereit.',
+    titel: 'Angebot aus deinen Artikeln',
+    text: 'Beschreib den Auftrag. TIPLA baut das Angebot mit deinen eigenen Preisen und rechnet Leistungsverzeichnisse vor.',
   },
   {
-    titel: 'Ein Assistent für das ganze Tool',
-    text: 'Per Anruf oder Chatnachricht: Termine verschieben, Projekte anlegen, Stunden abfragen.',
-    bald: true,
+    titel: 'Sprich mit TIPLA',
+    text: 'Termine verschieben, Projekte anlegen, Stunden abfragen. Geschrieben oder gesprochen wie am Telefon. Geändert wird erst nach deinem Ja.',
   },
+  {
+    titel: 'Händlerbelege lesen sich selbst',
+    text: 'Rechnung oder Auftragsbestätigung vom Händler hochladen. TIPLA erkennt die Positionen und ordnet sie dem Projekt zu.',
+  },
+];
+
+const extras = [
+  'Monteure sehen keine Preise. Technisch ausgeschlossen, nicht nur ausgeblendet.',
+  'Erinnerung vor jedem Termin mit spätester Abfahrtszeit.',
+  'Urlaubsanträge per App, genehmigt steht der Urlaub in der Plantafel.',
+  'Gestellte Rechnungen sind festgeschrieben (GoBD).',
+  'Daten im Rechenzentrum in Frankfurt, jede Nacht gesichert.',
+  'Problem gemeldet, Antwort vom Entwickler. Direkt aus TIPLA.',
 ];
 
 const schritte = [
@@ -106,7 +117,7 @@ const schritte = [
           <p class="kicker"><span class="punkt" aria-hidden="true"></span>Planungssoftware für Tischlereien</p>
           <h1>Weniger Büro.<br />Mehr Werkstatt.</h1>
           <p class="hero-unterzeile">
-            TIPLA plant deine Tischlerei: Projekte, Angebote, Rechnungen und Plantafel in einem System.
+            TIPLA plant deine Tischlerei: Projekte, Angebote, Rechnungen, Plantafel und Zeiterfassung in einem System.
             Gebaut von einem Tischlermeister, nicht von einer Agentur.
           </p>
           <div class="hero-aktionen">
@@ -156,11 +167,14 @@ const schritte = [
                 />
                 <h3>{f.titel}</h3>
                 <p>{f.text}</p>
-                {f.hinweis && <p class="abzeichen abzeichen-hell">{f.hinweis}</p>}
               </article>
             ))
           }
         </div>
+        <h3 class="extras-titel">Und dazu</h3>
+        <ul class="extras">
+          {extras.map((e) => <li>{e}</li>)}
+        </ul>
       </div>
     </section>
 
@@ -170,13 +184,12 @@ const schritte = [
         <p class="kicker kicker-dunkel"><span class="punkt" aria-hidden="true"></span>Mit KI</p>
         <h2>Sag es einfach. TIPLA erledigt den Rest.</h2>
         <p class="abschnitt-lead">
-          Du musst nicht am Schreibtisch sitzen, um Angebote zu schreiben. Sag TIPLA, was du brauchst, und prüf das Ergebnis im Büro.
+          TIPLA nimmt dir die Tipparbeit ab. Du entscheidest, TIPLA erledigt. Nichts wird ohne deine Bestätigung angelegt oder geändert.
         </p>
         <div class="ki-raster">
           {
             ki.map((k) => (
               <article class="ki-karte">
-                {k.bald && <p class="abzeichen">Bald verfügbar</p>}
                 <h3>{k.titel}</h3>
                 <p>{k.text}</p>
               </article>
@@ -314,9 +327,9 @@ const schritte = [
             <span>Anzahl Mitarbeiter</span>
             <select name="mitarbeiter">
               <option value="1-5">1 bis 5</option>
-              <option value="6-20" selected>6 bis 20</option>
-              <option value="21-50">21 bis 50</option>
-              <option value="50+">mehr als 50</option>
+              <option value="6-15" selected>6 bis 15</option>
+              <option value="16-30">16 bis 30</option>
+              <option value="30+">mehr als 30</option>
             </select>
           </label>
           <label class="zustimmung">
@@ -557,17 +570,6 @@ const schritte = [
     background: var(--papier);
   }
 
-  .abzeichen-hell {
-    display: inline-block;
-    margin: 0.9rem 0 0 !important;
-    padding: 0.25rem 0.7rem;
-    border-radius: 999px;
-    background: #fff3c4;
-    color: var(--tinte) !important;
-    font-size: 0.8rem;
-    font-weight: 700;
-  }
-
   .bild-portrait {
     aspect-ratio: 4 / 5;
   }
@@ -653,15 +655,34 @@ const schritte = [
     color: #c9cad2;
   }
 
-  .ki-karte .abzeichen {
-    display: inline-block;
-    margin: 0 0 0.9rem;
-    padding: 0.25rem 0.7rem;
-    border-radius: 999px;
-    background: var(--gelb);
-    color: var(--tinte);
-    font-size: 0.8rem;
-    font-weight: 700;
+  .extras-titel {
+    margin: 3.5rem 0 1.25rem;
+  }
+
+  .extras {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: 0.9rem 2rem;
+  }
+
+  .extras li {
+    position: relative;
+    padding-left: 1.6rem;
+    color: var(--text-leise);
+  }
+
+  .extras li::before {
+    content: '';
+    position: absolute;
+    left: 0.2rem;
+    top: 0.5em;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--gold);
   }
 
   .hinweis-platzhalter {
