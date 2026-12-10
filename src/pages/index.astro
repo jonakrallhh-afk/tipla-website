@@ -80,6 +80,21 @@ const extras = [
   'Problem gemeldet, Antwort vom Entwickler. Direkt aus TIPLA.',
 ];
 
+// Preise: Staffel nach Betriebsgröße (vorläufig, Stand 10.12.2026)
+const preise = [
+  { stufe: 'S', name: 'Klein', groesse: '1 bis 5 Mitarbeiter', preis: '99', pilot: '49', wert: '1-5' },
+  { stufe: 'M', name: 'Mittel', groesse: '6 bis 15 Mitarbeiter', preis: '249', pilot: '124', wert: '6-15', beliebt: true },
+  { stufe: 'L', name: 'Groß', groesse: '16 bis 30 Mitarbeiter', preis: '449', pilot: '224', wert: '16-30' },
+];
+
+const inklusive = [
+  'Alle Funktionen, in jeder Stufe',
+  'Beliebig viele Zugänge für Büro, Werkstatt und Baustelle',
+  'Handy-App, Zeiterfassung und Plantafel',
+  'KI-Funktionen mit monatlichem Kontingent',
+  'Updates, Sicherung und Support',
+];
+
 const schritte = [
   {
     titel: 'Demo anfragen',
@@ -103,6 +118,7 @@ const schritte = [
       <nav class="nav" aria-label="Hauptnavigation">
         <a href="#funktionen">Funktionen</a>
         <a href="#warum">Warum TIPLA</a>
+        <a href="#preise">Preise</a>
         <a href="#pilot">Pilotbetrieb</a>
         <a href="#demo" class="knopf knopf-klein" data-anliegen="demo">Demo anfragen</a>
       </nav>
@@ -233,8 +249,43 @@ const schritte = [
       </div>
     </section>
 
+    <!-- Preise -->
+    <section class="abschnitt abschnitt-weiss" id="preise">
+      <div class="innen">
+        <p class="kicker kicker-hell"><span class="punkt" aria-hidden="true"></span>Preise</p>
+        <h2>Ein Preis für den ganzen Betrieb.</h2>
+        <p class="abschnitt-lead abschnitt-lead-hell">
+          Keine Lizenzen pro Kopf. Du zahlst nach der Größe deines Betriebs, und alle deine Leute arbeiten mit.
+        </p>
+        <div class="preis-raster">
+          {
+            preise.map((p) => (
+              <article class={p.beliebt ? 'preis-karte preis-karte-beliebt' : 'preis-karte'}>
+                {p.beliebt && <p class="preis-band">Die meisten Tischlereien</p>}
+                <h3>{p.name}</h3>
+                <p class="preis-groesse">{p.groesse}</p>
+                <p class="preis-betrag"><span>{p.preis} €</span> / Monat</p>
+                <p class="preis-pilot">Als Pilotbetrieb im ersten Jahr: <strong>{p.pilot} €</strong></p>
+                <a href="#demo" class={p.beliebt ? 'knopf knopf-voll' : 'knopf knopf-voll knopf-rand'} data-anliegen="demo" data-groesse={p.wert}>Demo anfragen</a>
+              </article>
+            ))
+          }
+        </div>
+        <div class="preis-fuss">
+          <ul class="haken-liste preis-inklusive">
+            {inklusive.map((i) => <li>{i}</li>)}
+          </ul>
+          <p class="preis-gross">
+            <strong>Mehr als 30 Mitarbeiter?</strong> Wir machen dir ein eigenes Angebot.
+            <a href="#demo" data-anliegen="demo" data-groesse="30+">Anfrage senden</a>
+          </p>
+        </div>
+        <p class="preis-hinweis">Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.</p>
+      </div>
+    </section>
+
     <!-- Pilotbetrieb -->
-    <section class="abschnitt abschnitt-weiss" id="pilot">
+    <section class="abschnitt" id="pilot">
       <div class="innen">
         <p class="kicker kicker-hell"><span class="punkt" aria-hidden="true"></span>Begrenzte Plätze</p>
         <h2>Pilotbetrieb werden</h2>
@@ -345,6 +396,8 @@ const schritte = [
             a.addEventListener('click', function () {
               var r = document.querySelector('input[name="anliegen"][value="' + a.dataset.anliegen + '"]');
               if (r) r.checked = true;
+              var g = a.dataset.groesse && document.querySelector('select[name="mitarbeiter"]');
+              if (g) g.value = a.dataset.groesse;
             });
           });
           if (location.hash === '#pilot-anfrage') {
@@ -784,7 +837,7 @@ const schritte = [
   }
 
   .pilot-karte {
-    background: var(--papier);
+    background: #ffffff;
     border: 1px solid var(--grau-hell);
     border-radius: 16px;
     padding: 1.75rem;
@@ -821,6 +874,118 @@ const schritte = [
 
   .pilot-knopf:hover {
     background: var(--grau-dunkel);
+  }
+
+  /* Preise */
+  .preis-raster {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: 1.5rem;
+    align-items: stretch;
+  }
+
+  .preis-karte {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--papier);
+    border: 1px solid var(--grau-hell);
+    border-radius: 16px;
+    padding: 1.75rem;
+  }
+
+  .preis-karte-beliebt {
+    background: var(--tinte);
+    color: var(--papier);
+    border-color: var(--tinte);
+  }
+
+  .preis-band {
+    align-self: flex-start;
+    margin: 0 0 0.9rem;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    background: var(--gelb);
+    color: var(--tinte);
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  .preis-groesse {
+    margin: 0 0 1.25rem;
+    color: var(--text-leise);
+  }
+
+  .preis-karte-beliebt .preis-groesse,
+  .preis-karte-beliebt .preis-pilot {
+    color: #c9cad2;
+  }
+
+  .preis-betrag {
+    margin: 0;
+    color: var(--text-leise);
+  }
+
+  .preis-karte-beliebt .preis-betrag {
+    color: #c9cad2;
+  }
+
+  .preis-betrag span {
+    font-family: var(--schrift-marke);
+    font-size: 2.6rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--tinte);
+  }
+
+  .preis-karte-beliebt .preis-betrag span {
+    color: var(--papier);
+  }
+
+  .preis-pilot {
+    margin: 0.5rem 0 1.5rem;
+    font-size: 0.95rem;
+    color: var(--text-leise);
+    flex: 1;
+  }
+
+  .knopf-rand {
+    background: transparent;
+    border: 2px solid var(--tinte);
+  }
+
+  .knopf-rand:hover {
+    background: var(--tinte);
+    color: var(--papier);
+  }
+
+  .preis-fuss {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem 3rem;
+    margin-top: 2.5rem;
+  }
+
+  .preis-inklusive {
+    flex: 2 1 min(360px, 100%);
+  }
+
+  .preis-gross {
+    flex: 1 1 min(260px, 100%);
+    margin: 0;
+  }
+
+  .preis-gross a {
+    display: inline-block;
+    margin-top: 0.4rem;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .preis-hinweis {
+    margin: 2rem 0 0;
+    font-size: 0.85rem;
+    color: var(--text-leise);
   }
 
   /* Anliegen im Formular */
