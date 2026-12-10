@@ -4,8 +4,53 @@ import Einfach from '../layouts/Einfach.astro';
 
 <Einfach title="Impressum">
   <h1>Impressum</h1>
-  <p class="platzhalter">
-    Platzhalter: Hier kommen Firmenname, Rechtsform, Anschrift, Vertretungsberechtigte, Telefon, E-Mail,
-    Registereintrag und Umsatzsteuer-ID hin. Die Seite darf erst öffentlich gehen, wenn diese Angaben vollständig sind.
+
+  <h2>Angaben gemäß § 5 DDG</h2>
+  <p>
+    TIPLA<br />
+    Inhaber: Jonathan Krall<br />
+    Fangdieckstraße 59<br />
+    22547 Hamburg
+  </p>
+
+  <h2>Kontakt</h2>
+  <p>
+    <!-- TODO: Telefonnummer eintragen, bevor die Seite öffentlich geht -->
+    Telefon: <span class="luecke">wird ergänzt</span><br />
+    E-Mail: <a href="mailto:info@tipla.app">info@tipla.app</a>
+  </p>
+
+  <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+  <p>
+    Jonathan Krall<br />
+    Fangdieckstraße 59<br />
+    22547 Hamburg
+  </p>
+
+  <h2>Verbraucherstreitbeilegung</h2>
+  <p>
+    Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer
+    Verbraucherschlichtungsstelle teilzunehmen.
   </p>
 </Einfach>
+
+<style>
+  h2 {
+    font-family: var(--schrift-marke);
+    font-size: 1.15rem;
+    letter-spacing: -0.01em;
+    margin: 2rem 0 0.5rem;
+  }
+
+  p {
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  .luecke {
+    background: #fff6d6;
+    border: 1px solid var(--gelb);
+    border-radius: 6px;
+    padding: 0 0.4rem;
+  }
+</style>
