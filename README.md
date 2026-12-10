@@ -25,5 +25,5 @@ Geheimnisse nur im Cloudflare-Dashboard hinterlegen, nie im Repository (es ist �
 
 - `RESEND_API_KEY` – eigener Resend-Schlüssel der Website, nur Senderecht
 - `TURNSTILE_SECRET` – optional, Spam-Schutz
-- Build-Variable `PUBLIC_TURNSTILE_SITEKEY` – optional, öffentlicher Turnstile-Schlüssel
+- Turnstile-Site-Key steht in `src/turnstile.js` (öffentlich); Build-Variable `PUBLIC_TURNSTILE_SITEKEY` überschreibt ihn
 Änderungen laufen über einen eigenen Branch und eine Vorschau, bevor sie auf `main` landen.

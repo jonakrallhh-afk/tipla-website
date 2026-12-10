@@ -2,8 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
 
-// Spam-Schutz (Cloudflare Turnstile): nur aktiv, wenn beim Build ein Site-Key gesetzt ist
-const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY;
+// Spam-Schutz (Cloudflare Turnstile), Site-Key siehe src/turnstile.js
+import { turnstileKey } from '../turnstile.js';
 
 const probleme = [
   'Abends sitzt du noch zwei Stunden am Schreibtisch und schreibst Angebote.',

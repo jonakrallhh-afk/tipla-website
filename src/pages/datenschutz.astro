@@ -1,8 +1,10 @@
 ---
 import Einfach from '../layouts/Einfach.astro';
 
-// Turnstile-Abschnitt erscheint nur, wenn der Spamschutz im Build eingeschaltet ist
-const turnstileAktiv = Boolean(import.meta.env.PUBLIC_TURNSTILE_SITEKEY);
+import { turnstileKey } from '../turnstile.js';
+
+// Turnstile-Abschnitt erscheint nur, wenn der Spamschutz eingeschaltet ist
+const turnstileAktiv = Boolean(turnstileKey);
 ---
 
 <Einfach title="Datenschutz">
