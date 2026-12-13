@@ -5,356 +5,413 @@ import Logo from '../components/Logo.astro';
 // Spam-Schutz (Cloudflare Turnstile), Site-Key siehe src/turnstile.js
 import { turnstileKey } from '../turnstile.js';
 
-const probleme = [
-  'Abends sitzt du noch zwei Stunden am Schreibtisch und schreibst Angebote.',
-  'Die Plantafel hängt in der Werkstatt, aber die Monteure sind auf der Baustelle.',
-  'Stundenzettel kommen zerknittert, unvollständig oder gar nicht zurück.',
-  'Maße, Fotos und Notizen zu einem Auftrag liegen in drei Ordnern, zwei Handys und einer E-Mail.',
-  'Die große Branchensoftware kostet ein Vermögen und braucht ein halbes Jahr Einarbeitung.',
-];
+// Design: Entwurf A „Dunkel mit Assistent“ (Canvas „TIPLA Website – Design-Entwürfe“, 13.12.2026)
 
 const funktionen = [
   {
-    titel: 'Jeder Auftrag an einem Ort',
-    text: 'Vom ersten Anruf bis zur Abnahme. Du siehst jederzeit, wo ein Projekt steht.',
+    titel: 'Der rote Faden',
+    text: 'Anfrage, Angebot, Auftrag, Planung, Ausführung, Rechnung. Die Phase wechselt beim Arbeiten von selbst.',
     bild: 'projektuebersicht',
-    alt: 'Projektübersicht mit Phasen von Anfrage bis Abschluss',
+    alt: 'Projektübersicht mit Phasen und nächstem Schritt je Projekt',
+    klasse: 'kachel-breit',
   },
   {
-    titel: 'Angebot in Minuten statt Stunden',
-    text: 'Positionen aus deinem Artikelstamm, Stunden und Material je Position. Leistungsverzeichnisse (GAEB) einlesen und kalkulieren. Am Ende die Rechnung als E-Rechnung.',
+    titel: 'Angebot in Minuten',
+    text: 'Positionen aus deinem Artikelstamm, Leistungsverzeichnisse (GAEB) einlesen. Am Ende die E-Rechnung.',
     bild: 'angebot',
-    alt: 'Angebot mit Artikelliste und Positionen',
+    alt: 'Angebot im Beleg-Editor mit Artikelliste',
+    klasse: 'kachel-hoch',
   },
   {
-    titel: 'Deine Kunden im Blick',
-    text: 'Kontakte, frühere Aufträge und Notizen an einer Stelle. Kein Suchen mehr in alten Ordnern.',
-    bild: 'kundenkartei',
-    alt: 'Kundenkartei mit Projekten, Rechnungen und Kontakt',
-  },
-  {
-    titel: 'Die Plantafel, die mitkommt',
-    text: 'Wer arbeitet wann an welchem Projekt. Änderungen landen per Mitteilung direkt auf dem Handy deiner Monteure.',
-    bild: 'plantafel',
-    alt: 'Plantafel mit Projekten und Mitarbeitern im Wochenraster',
-  },
-  {
-    titel: 'Die Mappe, die nicht verloren geht',
-    text: 'Maße, Fotos, Aufgaben und Chat zum Auftrag. Dazu der Stand jeder Position: Zeichnung, Material, Fertigung, Montage.',
+    titel: 'Stand jeder Position',
+    text: 'Zeichnung, Material, Fertigung, Montage. Auf einen Blick.',
     bild: 'projektmappe',
-    alt: 'Fortschritt der Positionen mit Zeichnung, Freigabe, AV und Material',
+    alt: 'Fortschritt der Positionen in der Projektmappe',
   },
   {
     titel: 'Zeiten ohne Zettel',
-    text: 'Deine Leute stempeln per Handy auf das Projekt, auch ohne Netz. Du siehst Soll gegen Ist, und der Steuerberater bekommt den Monat per Mail.',
+    text: 'Stempeln per Handy, Soll gegen Ist, Monat an den Steuerberater.',
     bild: 'stunden',
-    alt: 'Soll, geplante und erfasste Stunden je Bereich in der Projektmappe',
-  },
-];
-
-const ki = [
-  {
-    titel: 'Anfrage rein, Projekt steht',
-    text: 'Leite die Kundenmail weiter. TIPLA legt Kunde, Baustelle und offene Fragen an, du prüfst und klickst.',
+    alt: 'Soll, geplante und erfasste Stunden je Bereich',
   },
   {
-    titel: 'Angebot aus deinen Artikeln',
-    text: 'Beschreib den Auftrag. TIPLA baut das Angebot mit deinen eigenen Preisen und rechnet Leistungsverzeichnisse vor.',
-  },
-  {
-    titel: 'Sprich mit TIPLA',
-    text: 'Termine verschieben, Projekte anlegen, Stunden abfragen. Geschrieben oder gesprochen wie am Telefon. Geändert wird erst nach deinem Ja.',
-  },
-  {
-    titel: 'Händlerbelege lesen sich selbst',
-    text: 'Rechnung oder Auftragsbestätigung vom Händler hochladen. TIPLA erkennt die Positionen und ordnet sie dem Projekt zu.',
+    titel: 'Kundenkartei',
+    text: 'Ansprechpartner, Baustellen und alle Projekte. Mit Suche.',
+    bild: 'kundenkartei',
+    alt: 'Kundenkartei mit Suche',
   },
 ];
 
 const extras = [
-  'Monteure sehen keine Preise. Technisch ausgeschlossen, nicht nur ausgeblendet.',
-  'Erinnerung vor jedem Termin mit spätester Abfahrtszeit.',
-  'Urlaubsanträge per App, genehmigt steht der Urlaub in der Plantafel.',
-  'Gestellte Rechnungen sind festgeschrieben (GoBD).',
-  'Daten im Rechenzentrum in Frankfurt, jede Nacht gesichert.',
-  'Problem gemeldet, Antwort vom Entwickler. Direkt aus TIPLA.',
+  'Monteure sehen keine Preise',
+  'Erinnerung mit Abfahrtszeit',
+  'Urlaub per App beantragen',
+  'Rechnungen festgeschrieben (GoBD)',
+  'Daten in Frankfurt, nachts gesichert',
+];
+
+const ki = [
+  {
+    icon: '<path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/>',
+    titel: 'Anfrage rein, Projekt steht',
+    text: 'Kundenmail weiterleiten. TIPLA legt Kunde, Baustelle und offene Fragen an.',
+  },
+  {
+    icon: '<path d="M6 3h9l3 3v15H6z"/><path d="M9 11h6M9 15h6"/>',
+    titel: 'Angebot aus deinen Artikeln',
+    text: 'Beschreib den Auftrag. Preise kommen nur aus deinem Artikelstamm.',
+  },
+  {
+    icon: '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+    titel: 'Sprechen wie am Telefon',
+    text: 'Der Gesprächsmodus antwortet mit Stimme. Ein „Ja“ reicht zum Bestätigen.',
+  },
+  {
+    icon: '<path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h5"/>',
+    titel: 'Händlerbelege lesen sich selbst',
+    text: 'Rechnung oder AB hochladen. Die Positionen landen beim Projekt.',
+  },
 ];
 
 // Preise: Staffel nach Betriebsgröße (vorläufig, Stand 10.12.2026)
 const preise = [
-  { stufe: 'S', name: 'Klein', groesse: '1 bis 5 Mitarbeiter', preis: '99', pilot: '49', wert: '1-5' },
-  { stufe: 'M', name: 'Mittel', groesse: '6 bis 15 Mitarbeiter', preis: '249', pilot: '124', wert: '6-15', beliebt: true },
-  { stufe: 'L', name: 'Groß', groesse: '16 bis 30 Mitarbeiter', preis: '449', pilot: '224', wert: '16-30' },
+  { name: 'Klein', groesse: '1 bis 5 Mitarbeiter', preis: '99', pilot: '49', wert: '1-5' },
+  { name: 'Mittel', groesse: '6 bis 15 Mitarbeiter', preis: '249', pilot: '124', wert: '6-15', beliebt: true },
+  { name: 'Groß', groesse: '16 bis 30 Mitarbeiter', preis: '449', pilot: '224', wert: '16-30' },
 ];
 
-const inklusive = [
-  'Alle Funktionen, in jeder Stufe',
-  'Beliebig viele Zugänge für Büro, Werkstatt und Baustelle',
-  'Handy-App, Zeiterfassung und Plantafel',
-  'KI-Funktionen mit monatlichem Kontingent',
-  'Updates, Sicherung und Support',
+const inklusive = ['Alle Funktionen in jeder Stufe', 'Beliebig viele Zugänge', 'Updates, Sicherung, Support'];
+
+const pilotBekommst = [
+  'Erster Monat kostenlos',
+  '50 % Rabatt im ersten Jahr',
+  'Persönliche Einrichtung mit deinen Artikeln, deinem Team und deinen Projekten',
+  'Direkter Draht zum Tischlermeister, der TIPLA entwickelt',
+];
+
+const pilotWuensche = [
+  'Du nutzt TIPLA im echten Betrieb',
+  'Ehrliches Feedback, auch wenn etwas nervt',
+  'Eine kurze Rückmeldung alle zwei Wochen',
+  'Wenn du zufrieden bist: eine Empfehlung',
 ];
 
 const schritte = [
-  {
-    titel: 'Demo anfragen',
-    text: 'Formular ausfüllen. Wir melden uns innerhalb von 24 Stunden.',
-  },
-  {
-    titel: 'Gemeinsam anschauen',
-    text: '30 Minuten per Video oder vor Ort in Hamburg. Wir zeigen TIPLA an einem Auftrag aus deinem Alltag.',
-  },
-  {
-    titel: 'Loslegen',
-    text: 'Wir richten TIPLA für deinen Betrieb ein und übernehmen deine Kunden und Projekte.',
-  },
+  { titel: 'Demo anfragen', text: 'Formular ausfüllen. Wir melden uns innerhalb von 24 Stunden.' },
+  { titel: 'Gemeinsam anschauen', text: '30 Minuten per Video oder vor Ort in Hamburg, an einem Auftrag aus deinem Alltag.' },
+  { titel: 'Loslegen', text: 'Wir richten TIPLA ein und übernehmen deine Kunden und Projekte.' },
 ];
+
+const funke = '<path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/>';
+const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>';
 ---
 
 <Base title="TIPLA – Planungssoftware für Tischlereien" noindex>
-  <header class="kopf">
-    <div class="innen kopf-innen">
-      <a href="/" class="marke" aria-label="TIPLA Startseite"><Logo variante="dunkel" groesse={30} /></a>
-      <nav class="nav" aria-label="Hauptnavigation">
-        <a href="#funktionen">Funktionen</a>
-        <a href="#warum">Warum TIPLA</a>
-        <a href="#preise">Preise</a>
-        <a href="#pilot">Pilotbetrieb</a>
-        <a href="#demo" class="knopf knopf-klein" data-anliegen="demo">Demo anfragen</a>
-      </nav>
-    </div>
-  </header>
+  <div class="seite">
+    <header class="kopf">
+      <div class="innen kopf-innen">
+        <a href="/" class="marke" aria-label="TIPLA Startseite"><Logo variante="dunkel" groesse={28} /></a>
+        <nav class="nav" aria-label="Hauptnavigation">
+          <a href="#funktionen">Funktionen</a>
+          <a href="#assistent">Assistent</a>
+          <a href="#preise">Preise</a>
+          <a href="#pilot">Pilotbetrieb</a>
+          <a href="#demo" class="knopf knopf-klein" data-anliegen="demo">Demo anfragen</a>
+        </nav>
+      </div>
+    </header>
 
-  <main>
-    <!-- Hero -->
-    <section class="hero">
-      <div class="innen hero-innen">
-        <div class="hero-text">
-          <p class="kicker"><span class="punkt" aria-hidden="true"></span>Planungssoftware für Tischlereien</p>
-          <h1>Weniger Büro.<br />Mehr Werkstatt.</h1>
+    <main>
+      <!-- Kopfbereich -->
+      <section class="hero">
+        <div class="innen hero-text">
+          <a href="#assistent" class="neu-hinweis">
+            <span class="neu-marke"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" set:html={funke}></svg>Neu</span>
+            Der Assistent: sprich mit deiner Plantafel
+          </a>
+          <h1>Weniger Büro.<br /><span class="gelb">Mehr Werkstatt.</span></h1>
           <p class="hero-unterzeile">
-            TIPLA plant deine Tischlerei: Projekte, Angebote, Rechnungen, Plantafel und Zeiterfassung in einem System.
-            Gebaut von einem Tischlermeister, nicht von einer Agentur.
+            Projekte, Angebote, Rechnungen, Plantafel und Zeiterfassung in einem System. Dazu ein Assistent, dem du einfach
+            sagst, was zu tun ist.
           </p>
           <div class="hero-aktionen">
             <a href="#demo" class="knopf" data-anliegen="demo">Demo anfragen</a>
-            <a href="#funktionen" class="link-hell">So funktioniert's</a>
+            <a href="#preise" class="knopf knopf-rand">Preise ansehen</a>
+          </div>
+          <p class="hero-fuss">Von einem Tischlermeister aus Hamburg gebaut · Daten in Frankfurt</p>
+        </div>
+
+        <div class="innen hero-bild">
+          <div class="fenster">
+            <img
+              src="/screens/plantafel-voll.webp"
+              alt="Plantafel mit zwei Wochen Einsätzen je Mitarbeiter"
+              width="1920"
+              height="1200"
+              fetchpriority="high"
+            />
+          </div>
+          <div class="chat-karte" aria-label="Beispiel: Gespräch mit dem Assistenten">
+            <p class="chat-kopf">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f0c02a" stroke-width="2" aria-hidden="true" set:html={funke}></svg>
+              Assistent
+            </p>
+            <p class="blase blase-ich">Plan Stefan und Anna nächste Woche zur Montage an der Hotelbar ein.</p>
+            <div class="bestaetigung">
+              <strong>Einsatz planen</strong>
+              <span>Hotelbar Lounge · Montage</span>
+              <span>Mo 14.12. – Fr 18.12. · Stefan Kühn, Anna Lorenz</span>
+              <div class="bestaetigung-knoepfe" aria-hidden="true">
+                <span class="mini-knopf mini-voll">Ausführen</span>
+                <span class="mini-knopf">Abbrechen</span>
+              </div>
+            </div>
+            <p class="eingabe" aria-hidden="true">
+              <span>Frag TIPLA …</span>
+              <span class="mikro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111318" stroke-width="2.2" set:html={mikro}></svg></span>
+            </p>
+          </div>
+          <div class="handy">
+            <img
+              src="/screens/handy-projekt.webp"
+              alt="Handy-App: Projekt mit Knopf Zeit starten"
+              width="585"
+              height="1266"
+            />
           </div>
         </div>
-        <img
-          class="bild-gross"
-          src="/screens/hero-plantafel.webp"
-          alt="TIPLA Plantafel auf Laptop und Handy"
-          width="1600"
-          height="1040"
-          fetchpriority="high"
-          decoding="async"
-        />
-      </div>
-    </section>
+      </section>
 
-    <!-- Problem -->
-    <section class="abschnitt">
-      <div class="innen schmal">
-        <h2>Kennst du das?</h2>
-        <ul class="problemliste">
-          {probleme.map((p) => <li>{p}</li>)}
-        </ul>
-        <p class="ueberleitung">Genau so war es bei uns auch. Deshalb gibt es TIPLA.</p>
-      </div>
-    </section>
-
-    <!-- Funktionen -->
-    <section class="abschnitt abschnitt-weiss" id="funktionen">
-      <div class="innen">
-        <h2>Alles, was deine Tischlerei braucht.<br />Nichts, was sie nicht braucht.</h2>
-        <div class="kacheln">
-          {
-            funktionen.map((f) => (
-              <article class="kachel">
-                <img
-                  class="bild-klein"
-                  src={`/screens/${f.bild}.webp`}
-                  alt={f.alt}
-                  width="1600"
-                  height="1000"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <h3>{f.titel}</h3>
-                <p>{f.text}</p>
-              </article>
-            ))
-          }
+      <!-- Funktionen -->
+      <section class="abschnitt" id="funktionen">
+        <div class="innen">
+          <div class="abschnitt-kopf">
+            <div>
+              <p class="kicker">Funktionen</p>
+              <h2>Alles an einem Ort.<br />Vom Aufmaß bis zur Rechnung.</h2>
+            </div>
+            <p class="lead">Jedes Projekt läuft durch die gleichen Schritte. TIPLA weiß immer, was als Nächstes dran ist.</p>
+          </div>
+          <div class="kacheln">
+            {
+              funktionen.map((f) => (
+                <article class={`kachel ${f.klasse ?? ''}`}>
+                  <div class="kachel-text">
+                    <h3>{f.titel}</h3>
+                    <p>{f.text}</p>
+                  </div>
+                  <img src={`/screens/${f.bild}.webp`} alt={f.alt} loading="lazy" decoding="async" />
+                </article>
+              ))
+            }
+            <article class="kachel kachel-handy">
+              <div class="kachel-text">
+                <h3>Die App für die Baustelle</h3>
+                <p>Einteilung, Route, Fotos, Chat. Ohne Preise.</p>
+              </div>
+              <img src="/screens/handy-projekt.webp" alt="Handy-App mit Projektansicht" loading="lazy" decoding="async" />
+            </article>
+            <article class="kachel kachel-gelb">
+              <h3>Und dazu</h3>
+              <ul>
+                {extras.map((e) => <li>{e}</li>)}
+              </ul>
+            </article>
+          </div>
         </div>
-        <h3 class="extras-titel">Und dazu</h3>
-        <ul class="extras">
-          {extras.map((e) => <li>{e}</li>)}
-        </ul>
-      </div>
-    </section>
+      </section>
 
-    <!-- KI -->
-    <section class="abschnitt abschnitt-dunkel" id="ki">
-      <div class="innen">
-        <p class="kicker kicker-dunkel"><span class="punkt" aria-hidden="true"></span>Mit KI</p>
-        <h2>Sag es einfach. TIPLA erledigt den Rest.</h2>
-        <p class="abschnitt-lead">
-          TIPLA nimmt dir die Tipparbeit ab. Du entscheidest, TIPLA erledigt. Nichts wird ohne deine Bestätigung angelegt oder geändert.
-        </p>
-        <div class="ki-raster">
-          {
-            ki.map((k) => (
-              <article class="ki-karte">
-                <h3>{k.titel}</h3>
-                <p>{k.text}</p>
-              </article>
-            ))
-          }
+      <!-- Assistent -->
+      <section class="abschnitt abschnitt-schimmer" id="assistent">
+        <div class="innen zwei-spalten">
+          <div class="ki-text">
+            <p class="kicker">Der Assistent</p>
+            <h2>Sag es einfach.<br />TIPLA erledigt den Rest.</h2>
+            <p class="lead">
+              Fragen stellen, Einsätze planen, Angebote schreiben. Geschrieben oder gesprochen. Geändert wird erst nach deinem Ja.
+            </p>
+            <div class="ki-liste">
+              {
+                ki.map((k) => (
+                  <div class="ki-punkt">
+                    <span class="ki-icon">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f0c02a" stroke-width="2" aria-hidden="true" set:html={k.icon}></svg>
+                    </span>
+                    <div>
+                      <h3>{k.titel}</h3>
+                      <p>{k.text}</p>
+                    </div>
+                  </div>
+                ))
+              }
+            </div>
+            <p class="ki-hinweis">
+              Für die KI-Funktionen nutzt TIPLA Claude von Anthropic. Die Inhalte werden dafür an Anthropic übermittelt und nicht
+              zum Training verwendet.
+            </p>
+          </div>
+          <div class="chat-gross" aria-label="Beispiel: Gespräch mit dem Assistenten">
+            <div class="chat-gross-kopf">
+              <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f0c02a" stroke-width="2" aria-hidden="true" set:html={funke}></svg>Assistent</span>
+              <span class="live"><span class="live-punkt" aria-hidden="true"></span>Gesprächsmodus</span>
+            </div>
+            <p class="blase blase-ich">Wer ist nächste Woche noch frei?</p>
+            <p class="blase blase-ki">Markus ist am Mittwoch und Freitag frei, Lukas ab Donnerstag. Alle anderen sind eingeplant.</p>
+            <p class="blase blase-ich">Dann Markus am Mittwoch zum Aufmaß bei Praxis Albrecht, 9 Uhr.</p>
+            <div class="bestaetigung">
+              <strong>Termin planen</strong>
+              <span>Aufmaß · Empfangstresen Praxis</span>
+              <span>Mi 16.12., 9:00 – 10:00 · Markus Weber</span>
+              <div class="bestaetigung-knoepfe" aria-hidden="true">
+                <span class="mini-knopf mini-voll">Ausführen</span>
+                <span class="mini-knopf">Abbrechen</span>
+              </div>
+            </div>
+            <p class="eingabe" aria-hidden="true">
+              <span>Frag TIPLA …</span>
+              <span class="mikro"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111318" stroke-width="2.2" set:html={mikro}></svg></span>
+            </p>
+          </div>
         </div>
-        <p class="hinweis-platzhalter">
-          Platzhalter Datenschutz: Hier steht später, wo TIPLA deine Daten und Sprachaufnahmen verarbeitet und speichert.
-        </p>
-      </div>
-    </section>
+      </section>
 
-    <!-- Warum TIPLA -->
-    <section class="abschnitt" id="warum">
-      <div class="innen warum">
-        <img
-          class="bild-portrait"
-          src="/screens/werkstatt.webp"
-          alt="Tischlermeister und Gründer von TIPLA vor dem Plattenlager seiner Tischlerei"
-          width="1000"
-          height="1250"
-          loading="lazy"
-          decoding="async"
-        />
-        <div>
-          <h2>Aus der Werkstatt. Für die Werkstatt.</h2>
-          <p>
-            TIPLA ist nicht in einem Büro in Berlin entstanden, sondern in einer Tischlerei in Hamburg. Ich bin
-            Tischlermeister und habe jeden Tag erlebt, wie viel Zeit Zettel, Excel und Telefonate kosten.
-          </p>
-          <p>
-            Die Software auf dem Markt war mir zu teuer, zu kompliziert oder für andere Gewerke gebaut. Also habe ich
-            TIPLA selbst entwickelt, für unseren eigenen Betrieb. Heute läuft unsere Tischlerei damit.
-          </p>
+      <!-- Von einem Tischler gebaut -->
+      <section class="abschnitt abschnitt-tinte" id="warum">
+        <div class="innen schmal warum">
+          <p class="kicker">Warum TIPLA</p>
+          <h2>Aus der Werkstatt.<br />Für die Werkstatt.</h2>
+          <blockquote>
+            „TIPLA ist nicht in einem Büro in Berlin entstanden, sondern in unserer Tischlerei in Hamburg. Die Software auf dem
+            Markt war mir zu teuer, zu kompliziert oder für andere Gewerke gebaut. Also habe ich sie selbst entwickelt. Heute läuft
+            unser Betrieb damit.“
+          </blockquote>
+          <div class="person">
+            <img
+              src="/screens/werkstatt.webp"
+              alt="Jonathan Krall, Tischlermeister"
+              width="88"
+              height="88"
+              loading="lazy"
+              decoding="async"
+            />
+            <div>
+              <strong>Jonathan Krall</strong>
+              <span>Tischlermeister, Steineker &amp; Krall GmbH, Hamburg</span>
+            </div>
+          </div>
           <ul class="merkmale">
             <li>Von Tischlern entwickelt</li>
             <li>Im eigenen Betrieb erprobt</li>
             <li>Aus Hamburg</li>
           </ul>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Preise -->
-    <section class="abschnitt abschnitt-weiss" id="preise">
-      <div class="innen">
-        <p class="kicker kicker-hell"><span class="punkt" aria-hidden="true"></span>Preise</p>
-        <h2>Ein Preis für den ganzen Betrieb.</h2>
-        <p class="abschnitt-lead abschnitt-lead-hell">
-          Keine Lizenzen pro Kopf. Du zahlst nach der Größe deines Betriebs, und alle deine Leute arbeiten mit.
-        </p>
-        <div class="preis-raster">
-          {
-            preise.map((p) => (
-              <article class={p.beliebt ? 'preis-karte preis-karte-beliebt' : 'preis-karte'}>
-                {p.beliebt && <p class="preis-band">Die meisten Tischlereien</p>}
-                <h3>{p.name}</h3>
-                <p class="preis-groesse">{p.groesse}</p>
-                <p class="preis-betrag"><span>{p.preis} €</span> / Monat</p>
-                <p class="preis-pilot">Als Pilotbetrieb im ersten Jahr: <strong>{p.pilot} €</strong></p>
-                <a href="#demo" class={p.beliebt ? 'knopf knopf-voll' : 'knopf knopf-voll knopf-rand'} data-anliegen="demo" data-groesse={p.wert}>Demo anfragen</a>
-              </article>
-            ))
-          }
-        </div>
-        <div class="preis-fuss">
-          <ul class="haken-liste preis-inklusive">
-            {inklusive.map((i) => <li>{i}</li>)}
-          </ul>
-          <p class="preis-gross">
-            <strong>Mehr als 30 Mitarbeiter?</strong> Wir machen dir ein eigenes Angebot.
-            <a href="#demo" data-anliegen="demo" data-groesse="30+">Anfrage senden</a>
-          </p>
-        </div>
-        <p class="preis-hinweis">Alle Preise zzgl. gesetzlicher Umsatzsteuer. Angebot nur für Unternehmen.</p>
-      </div>
-    </section>
-
-    <!-- Pilotbetrieb -->
-    <section class="abschnitt" id="pilot">
-      <div class="innen">
-        <p class="kicker kicker-hell"><span class="punkt" aria-hidden="true"></span>Begrenzte Plätze</p>
-        <h2>Pilotbetrieb werden</h2>
-        <p class="abschnitt-lead abschnitt-lead-hell">
-          Wir suchen eine Handvoll Tischlereien, die TIPLA als Erste im Alltag einsetzen und mit uns besser machen.
-        </p>
-        <div class="pilot-raster">
-          <article class="pilot-karte">
-            <h3>Das bekommst du</h3>
-            <ul class="haken-liste">
-              <li>Erster Monat kostenlos</li>
-              <li>50 % Rabatt im ersten Jahr</li>
-              <li>Persönliche Einrichtung mit deinen Artikeln, deinem Team und deinen Projekten</li>
-              <li>Direkter Draht zum Tischlermeister, der TIPLA entwickelt</li>
+      <!-- Preise -->
+      <section class="abschnitt" id="preise">
+        <div class="innen mittel">
+          <div class="abschnitt-kopf zentriert">
+            <p class="kicker">Preise</p>
+            <h2>Ein Preis für den ganzen Betrieb.</h2>
+            <p class="lead">Keine Lizenzen pro Kopf. Du zahlst nach der Größe deines Betriebs, und alle deine Leute arbeiten mit.</p>
+          </div>
+          <div class="preis-raster">
+            {
+              preise.map((p) => (
+                <article class={p.beliebt ? 'preis-karte preis-beliebt' : 'preis-karte'}>
+                  {p.beliebt && <p class="preis-band">Die meisten Tischlereien</p>}
+                  <h3>{p.name}</h3>
+                  <p class="preis-groesse">{p.groesse}</p>
+                  <p class="preis-betrag">
+                    <span>{p.preis} €</span> / Monat
+                  </p>
+                  <p class="preis-pilot">
+                    Als Pilotbetrieb im ersten Jahr: <strong>{p.pilot} €</strong>
+                  </p>
+                  <a href="#demo" class={p.beliebt ? 'knopf' : 'knopf knopf-rand'} data-anliegen="demo" data-groesse={p.wert}>
+                    Demo anfragen
+                  </a>
+                </article>
+              ))
+            }
+          </div>
+          <div class="preis-fuss">
+            <ul class="merkmale">
+              {inklusive.map((i) => <li>{i}</li>)}
             </ul>
-          </article>
-          <article class="pilot-karte">
-            <h3>Das wünschen wir uns</h3>
-            <ul class="haken-liste">
-              <li>Du nutzt TIPLA im echten Betrieb</li>
-              <li>Ehrliches Feedback, auch wenn etwas nervt</li>
-              <li>Eine kurze Rückmeldung alle zwei Wochen</li>
-              <li>Wenn du zufrieden bist: eine Empfehlung für unsere Website</li>
-            </ul>
-          </article>
+            <p>
+              Mehr als 30 Mitarbeiter?{' '}
+              <a href="#demo" data-anliegen="demo" data-groesse="30+">Eigenes Angebot anfragen</a>
+            </p>
+          </div>
+          <p class="preis-hinweis">Alle Preise zzgl. gesetzlicher Umsatzsteuer. Angebot nur für Unternehmen.</p>
         </div>
-        <a href="#demo" class="knopf pilot-knopf" data-anliegen="pilot">Als Pilotbetrieb bewerben</a>
-      </div>
-    </section>
+      </section>
 
-    <!-- Ablauf -->
-    <section class="abschnitt abschnitt-weiss">
-      <div class="innen">
-        <h2>In drei Schritten zu TIPLA</h2>
-        <ol class="schritte">
-          {
-            schritte.map((s, i) => (
-              <li class="schritt">
-                <span class="schritt-nr" aria-hidden="true">{i + 1}</span>
-                <h3>{s.titel}</h3>
-                <p>{s.text}</p>
-              </li>
-            ))
-          }
-        </ol>
-      </div>
-    </section>
+      <!-- Pilotbetrieb -->
+      <section class="abschnitt" id="pilot">
+        <div class="innen">
+          <div class="abschnitt-kopf">
+            <div>
+              <p class="kicker">Begrenzte Plätze</p>
+              <h2>Pilotbetrieb werden</h2>
+            </div>
+            <p class="lead">Wir suchen eine Handvoll Tischlereien, die TIPLA als Erste im Alltag einsetzen und mit uns besser machen.</p>
+          </div>
+          <div class="pilot-raster">
+            <article class="karte">
+              <h3>Das bekommst du</h3>
+              <ul class="punkte">
+                {pilotBekommst.map((p) => <li>{p}</li>)}
+              </ul>
+            </article>
+            <article class="karte">
+              <h3>Das wünschen wir uns</h3>
+              <ul class="punkte">
+                {pilotWuensche.map((p) => <li>{p}</li>)}
+              </ul>
+            </article>
+          </div>
+          <a href="#demo" class="knopf" data-anliegen="pilot">Als Pilotbetrieb bewerben</a>
 
-    <!-- Demo -->
-    <section class="abschnitt abschnitt-dunkel" id="demo">
-      <div class="innen schmal">
-        <h2>Bereit für weniger Büro?</h2>
-        <p class="abschnitt-lead">Erzähl uns kurz von deinem Betrieb. Wir melden uns für einen Termin.</p>
-        <form class="formular" name="demo" method="POST" action="/api/demo">
-          <p class="versteckt" aria-hidden="true">
-            <label>Nicht ausfüllen: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
-          </p>
-          <fieldset class="anliegen">
-            <legend>Was möchtest du?</legend>
-            <label class="anliegen-option">
-              <input type="radio" name="anliegen" value="demo" checked />
-              <span>Demo ansehen</span>
-            </label>
-            <label class="anliegen-option">
-              <input type="radio" name="anliegen" value="pilot" />
-              <span>Pilotbetrieb werden</span>
-            </label>
-          </fieldset>
-          <div class="feld-reihe">
+          <h2 class="schritte-titel">In drei Schritten startklar</h2>
+          <ol class="schritte">
+            {
+              schritte.map((s, i) => (
+                <li>
+                  <span class="schritt-nr">0{i + 1}</span>
+                  <h3>{s.titel}</h3>
+                  <p>{s.text}</p>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </section>
+
+      <!-- Anfrage -->
+      <section class="abschnitt" id="demo">
+        <div class="innen zwei-spalten oben">
+          <div class="kontakt-text">
+            <p class="kicker">Demo oder Pilot</p>
+            <h2>Lass uns reden.</h2>
+            <p class="lead">Wir melden uns innerhalb von 24 Stunden. Kein Vertrieb mit Druck, sondern ein Gespräch unter Tischlern.</p>
+          </div>
+          <form class="formular" name="demo" method="POST" action="/api/demo">
+            <p class="versteckt" aria-hidden="true">
+              <label>Nicht ausfüllen: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+            </p>
+            <fieldset class="anliegen">
+              <legend>Worum geht es?</legend>
+              <label class="anliegen-option">
+                <input type="radio" name="anliegen" value="demo" checked />
+                <span>Demo ansehen</span>
+              </label>
+              <label class="anliegen-option">
+                <input type="radio" name="anliegen" value="pilot" />
+                <span>Pilotbetrieb werden</span>
+              </label>
+            </fieldset>
             <label class="feld">
               <span>Name</span>
               <input type="text" name="name" autocomplete="name" required />
@@ -363,111 +420,182 @@ const schritte = [
               <span>Betrieb</span>
               <input type="text" name="betrieb" autocomplete="organization" required />
             </label>
-          </div>
-          <div class="feld-reihe">
             <label class="feld">
               <span>E-Mail</span>
               <input type="email" name="email" autocomplete="email" required />
             </label>
             <label class="feld">
-              <span>Telefon</span>
+              <span>Telefon (optional)</span>
               <input type="tel" name="telefon" autocomplete="tel" />
             </label>
-          </div>
-          <label class="feld">
-            <span>Anzahl Mitarbeiter</span>
-            <select name="mitarbeiter">
-              <option value="1-5">1 bis 5</option>
-              <option value="6-15" selected>6 bis 15</option>
-              <option value="16-30">16 bis 30</option>
-              <option value="30+">mehr als 30</option>
-            </select>
-          </label>
-          <label class="zustimmung">
-            <input type="checkbox" name="datenschutz" required />
-            <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage gespeichert werden. Mehr in der <a href="/datenschutz">Datenschutzerklärung</a>.</span>
-          </label>
-          {turnstileKey && <div class="cf-turnstile" data-sitekey={turnstileKey} data-language="de" data-theme="dark"></div>}
-          <button type="submit" class="knopf knopf-voll">Anfrage senden</button>
-        </form>
-        {turnstileKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
-        <script is:inline>
-          document.querySelectorAll('[data-anliegen]').forEach(function (a) {
-            a.addEventListener('click', function () {
-              var r = document.querySelector('input[name="anliegen"][value="' + a.dataset.anliegen + '"]');
-              if (r) r.checked = true;
-              var g = a.dataset.groesse && document.querySelector('select[name="mitarbeiter"]');
-              if (g) g.value = a.dataset.groesse;
+            <label class="feld feld-breit">
+              <span>Anzahl Mitarbeiter</span>
+              <select name="mitarbeiter">
+                <option value="1-5">1 bis 5</option>
+                <option value="6-15" selected>6 bis 15</option>
+                <option value="16-30">16 bis 30</option>
+                <option value="30+">mehr als 30</option>
+              </select>
+            </label>
+            <label class="zustimmung feld-breit">
+              <input type="checkbox" name="datenschutz" required />
+              <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage gespeichert werden. Mehr in der <a href="/datenschutz">Datenschutzerklärung</a>.</span>
+            </label>
+            {turnstileKey && <div class="cf-turnstile feld-breit" data-sitekey={turnstileKey} data-language="de" data-theme="dark"></div>}
+            <button type="submit" class="knopf feld-breit">Anfrage senden</button>
+          </form>
+          {turnstileKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+          <script is:inline>
+            document.querySelectorAll('[data-anliegen]').forEach(function (a) {
+              a.addEventListener('click', function () {
+                var r = document.querySelector('input[name="anliegen"][value="' + a.dataset.anliegen + '"]');
+                if (r) r.checked = true;
+                var g = a.dataset.groesse && document.querySelector('select[name="mitarbeiter"]');
+                if (g) g.value = a.dataset.groesse;
+              });
             });
-          });
-          if (location.hash === '#pilot-anfrage') {
-            var r = document.querySelector('input[name="anliegen"][value="pilot"]');
-            if (r) r.checked = true;
-          }
-        </script>
-      </div>
-    </section>
-  </main>
+            if (location.hash === '#pilot-anfrage') {
+              var r = document.querySelector('input[name="anliegen"][value="pilot"]');
+              if (r) r.checked = true;
+            }
+          </script>
+        </div>
+      </section>
+    </main>
 
-  <footer class="fuss">
-    <div class="innen fuss-innen">
-      <Logo variante="dunkel" groesse={22} />
-      <p>Hamburg</p>
-      <nav class="fuss-nav" aria-label="Rechtliches">
-        <a href="/impressum">Impressum</a>
-        <a href="/datenschutz">Datenschutz</a>
-        <a href="https://app.tipla.app">Login</a>
-      </nav>
-    </div>
-  </footer>
+    <footer class="fuss">
+      <div class="innen fuss-innen">
+        <Logo variante="dunkel" groesse={20} />
+        <p>Ein Angebot der Steineker &amp; Krall GmbH, Hamburg</p>
+        <nav class="fuss-nav" aria-label="Rechtliches">
+          <a href="/impressum">Impressum</a>
+          <a href="/datenschutz">Datenschutz</a>
+          <a href="https://app.tipla.app">Login</a>
+        </nav>
+      </div>
+    </footer>
+  </div>
 </Base>
 
 <style>
-  .innen {
-    max-width: 1160px;
-    margin: 0 auto;
-    padding: 0 1.5rem;
+  :global(body) {
+    background: #0b0d11;
   }
 
-  .schmal {
-    max-width: 760px;
+  /* Grundfarben der dunklen Startseite */
+  .seite {
+    --grund: #0b0d11;
+    --flaeche: #111318;
+    --karte: #14161b;
+    --rand: rgba(255, 255, 255, 0.09);
+    --text: #f3f3ef;
+    --leise: #a5a8b2;
+    --mittel: #d6d7dc;
+    background: var(--grund);
+    color: var(--text);
+    overflow-x: clip;
+  }
+
+  .innen {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  .innen.mittel {
+    max-width: 1184px;
+  }
+
+  .innen.schmal {
+    max-width: 1024px;
   }
 
   h1,
   h2,
   h3 {
     font-family: var(--schrift-marke);
-    letter-spacing: -0.03em;
-    line-height: 1.08;
+    margin: 0;
   }
 
   h2 {
-    font-size: clamp(1.9rem, 4.2vw, 2.9rem);
-    margin: 0 0 1.5rem;
-    overflow-wrap: break-word;
-    hyphens: auto;
+    font-size: clamp(2.2rem, 4.4vw, 3.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
   }
 
-  h3 {
-    font-size: 1.25rem;
-    margin: 0 0 0.5rem;
+  .gelb {
+    color: var(--gelb);
+  }
+
+  .kicker {
+    margin: 0 0 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gelb);
+  }
+
+  .lead {
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.55;
+    color: var(--leise);
+  }
+
+  /* Knöpfe */
+  .knopf {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 0 1.75rem;
+    border-radius: 999px;
+    background: var(--gelb);
+    color: var(--tinte);
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .knopf:hover {
+    background: #f5cf55;
+  }
+
+  .knopf-klein {
+    min-height: 44px;
+    padding: 0 1.25rem;
+    font-size: 0.95rem;
+  }
+
+  .knopf-rand {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--grau-dunkel);
+  }
+
+  .knopf-rand:hover {
+    background: rgba(255, 255, 255, 0.06);
   }
 
   /* Kopfzeile */
   .kopf {
-    background: var(--tinte);
     position: sticky;
     top: 0;
-    z-index: 10;
+    z-index: 20;
+    background: rgba(11, 13, 17, 0.82);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--rand);
   }
 
   .kopf-innen {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
-    min-height: 68px;
-    flex-wrap: wrap;
+    gap: 1.5rem;
+    min-height: 76px;
   }
 
   .marke {
@@ -478,584 +606,858 @@ const schritte = [
   .nav {
     display: flex;
     align-items: center;
-    gap: 1.5rem;
+    gap: 1.75rem;
   }
 
   .nav a:not(.knopf) {
-    color: #c9cad2;
+    color: var(--leise);
     text-decoration: none;
-    font-weight: 500;
-  }
-
-  .nav a:not(.knopf):hover {
-    color: var(--papier);
-  }
-
-  /* Knöpfe */
-  .knopf {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 48px;
-    padding: 0 1.5rem;
-    border-radius: 999px;
-    background: var(--gelb);
-    color: var(--tinte);
-    font-weight: 700;
-    text-decoration: none;
-    border: 0;
-    font-size: 1rem;
-    cursor: pointer;
-  }
-
-  .knopf:hover {
-    background: #f5cf55;
-  }
-
-  .knopf-klein {
-    min-height: 44px;
-    padding: 0 1.1rem;
     font-size: 0.95rem;
   }
 
-  .knopf-voll {
-    width: 100%;
-    margin-top: 0.5rem;
+  .nav a:not(.knopf):hover {
+    color: var(--text);
   }
 
-  .link-hell {
-    color: var(--papier);
-    font-weight: 600;
-  }
-
-  /* Hero */
+  /* Kopfbereich */
   .hero {
-    background: var(--tinte);
-    color: var(--papier);
-    padding: 4.5rem 0 5rem;
-  }
-
-  .hero-innen {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 3rem;
+    padding: 4.5rem 0 0;
+    background: radial-gradient(1200px 520px at 70% 18%, rgba(240, 192, 42, 0.13), rgba(11, 13, 17, 0) 60%);
   }
 
   .hero-text {
-    flex: 1 1 min(420px, 100%);
-    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.5rem;
+  }
+
+  .neu-hinweis {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.45rem 1rem 0.45rem 0.6rem;
+    border-radius: 999px;
+    border: 1px solid rgba(240, 192, 42, 0.35);
+    background: rgba(240, 192, 42, 0.08);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.9rem;
+  }
+
+  .neu-marke {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: var(--gelb);
+    color: var(--tinte);
+    font-weight: 600;
+    font-size: 0.75rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
   }
 
   .hero h1 {
-    font-size: clamp(2.8rem, 7vw, 5rem);
-    line-height: 1;
-    margin: 0 0 1.5rem;
+    font-size: clamp(2.75rem, 7vw, 4.75rem);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
   }
 
   .hero-unterzeile {
-    font-size: 1.2rem;
-    color: #c9cad2;
-    max-width: 34rem;
-    margin: 0 0 2rem;
+    margin: 0;
+    max-width: 680px;
+    font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+    line-height: 1.55;
+    color: var(--leise);
   }
 
   .hero-aktionen {
     display: flex;
+    gap: 0.75rem;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 1.5rem;
+    justify-content: center;
   }
 
-  .kicker {
-    display: inline-flex;
+  .hero-fuss {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #8d909b;
+  }
+
+  .hero-bild {
+    position: relative;
+    margin-top: 3rem;
+  }
+
+  .fenster {
+    border-radius: 18px 18px 0 0;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 0;
+    background: #16181d;
+    padding: 10px 10px 0;
+    box-shadow: 0 -20px 80px rgba(240, 192, 42, 0.1), 0 40px 120px rgba(0, 0, 0, 0.6);
+  }
+
+  .fenster img {
+    display: block;
+    width: 100%;
+    height: clamp(240px, 36vw, 470px);
+    object-fit: cover;
+    object-position: top left;
+    border-radius: 10px 10px 0 0;
+  }
+
+  .chat-karte {
+    position: absolute;
+    left: 0;
+    top: 64px;
+    width: 360px;
+    padding: 18px;
+    border-radius: 18px;
+    background: rgba(22, 24, 29, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(14px);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .chat-kopf {
+    margin: 0;
+    display: flex;
     align-items: center;
-    gap: 0.55rem;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: var(--leise);
+  }
+
+  .blase {
+    margin: 0;
+    border-radius: 16px;
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    max-width: 85%;
+  }
+
+  .blase-ich {
+    align-self: flex-end;
+    background: var(--gelb);
+    color: var(--tinte);
+    border-bottom-right-radius: 4px;
+  }
+
+  .blase-ki {
+    align-self: flex-start;
+    background: #1d2027;
+    border-bottom-left-radius: 4px;
+  }
+
+  .bestaetigung {
+    background: #0f1115;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: var(--leise);
+  }
+
+  .bestaetigung strong {
+    font-size: 0.9rem;
+    color: var(--text);
+  }
+
+  .bestaetigung-knoepfe {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .mini-knopf {
+    border: 1px solid var(--grau-dunkel);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 0.8rem;
+    color: var(--text);
+  }
+
+  .mini-voll {
+    background: var(--gelb);
+    border-color: var(--gelb);
+    color: var(--tinte);
     font-weight: 600;
-    font-size: 0.95rem;
-    margin: 0 0 1.25rem;
-    color: #c9cad2;
   }
 
-  .kicker-dunkel {
-    color: #c9cad2;
+  .eingabe {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    padding: 6px 6px 6px 16px;
+    font-size: 0.82rem;
+    color: #8d909b;
   }
 
-  .punkt {
-    width: 0.6rem;
-    height: 0.6rem;
+  .eingabe > span:first-child {
+    flex: 1;
+  }
+
+  .mikro {
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
     background: var(--gelb);
-    flex: none;
-  }
-
-  /* Platzhalter für Bilder */
-  .bild-platzhalter {
     display: flex;
     align-items: center;
     justify-content: center;
-    text-align: center;
-    border: 2px dashed #8b8d98;
-    border-radius: 16px;
-    color: #8b8d98;
-    font-weight: 600;
-    background: rgba(255, 255, 255, 0.04);
   }
 
-  .bild-gross {
-    flex: 1 1 min(520px, 100%);
-    min-width: 0;
-    width: 100%;
-    height: auto;
-    display: block;
+  .handy {
+    position: absolute;
+    right: 0;
+    top: 36px;
+    width: 190px;
+    padding: 9px;
+    border-radius: 40px;
+    background: #1c1e24;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6), inset 0 0 0 2px var(--grund);
   }
 
-  .bild-klein {
+  .handy img {
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
-    object-position: top left;
-    margin-bottom: 1.25rem;
-    border-radius: 12px;
-    border: 1px solid var(--grau-hell);
-    background: var(--papier);
-  }
-
-  .bild-portrait {
-    aspect-ratio: 4 / 5;
+    border-radius: 32px;
   }
 
   /* Abschnitte */
   .abschnitt {
-    padding: 5rem 0;
+    padding: 7rem 0;
   }
 
-  .abschnitt-weiss {
-    background: #ffffff;
+  .abschnitt-schimmer {
+    background: radial-gradient(900px 500px at 80% 40%, rgba(240, 192, 42, 0.1), rgba(11, 13, 17, 0) 65%);
   }
 
-  .abschnitt-dunkel {
-    background: var(--tinte);
-    color: var(--papier);
+  .abschnitt-tinte {
+    background: var(--flaeche);
+    border-top: 1px solid var(--rand);
+    border-bottom: 1px solid var(--rand);
   }
 
-  .abschnitt-lead {
-    font-size: 1.15rem;
-    color: #c9cad2;
-    max-width: 36rem;
-    margin: -0.5rem 0 2.5rem;
-  }
-
-  .problemliste {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 2rem;
-    display: grid;
-    gap: 0.9rem;
-  }
-
-  .problemliste li {
-    font-size: 1.15rem;
-    padding-left: 2rem;
-    position: relative;
-  }
-
-  .problemliste li::before {
-    content: '';
-    position: absolute;
-    left: 0.35rem;
-    top: 0.55em;
-    width: 0.6rem;
-    height: 0.6rem;
-    border-radius: 50%;
-    background: var(--grau-hell);
-  }
-
-  .ueberleitung {
-    font-family: var(--schrift-marke);
-    font-weight: 700;
-    font-size: 1.35rem;
-    margin: 0;
-  }
-
-  .kacheln {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
-    gap: 2rem;
-  }
-
-  .kachel p {
-    margin: 0;
-    color: var(--text-leise);
-  }
-
-  .ki-raster {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
-    gap: 1.5rem;
-  }
-
-  .ki-karte {
-    border: 1px solid var(--grau-dunkel);
-    border-radius: 16px;
-    padding: 1.75rem;
-  }
-
-  .ki-karte p {
-    margin: 0;
-    color: #c9cad2;
-  }
-
-  .extras-titel {
-    margin: 3.5rem 0 1.25rem;
-  }
-
-  .extras {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
-    gap: 0.9rem 2rem;
-  }
-
-  .extras li {
-    position: relative;
-    padding-left: 1.6rem;
-    color: var(--text-leise);
-  }
-
-  .extras li::before {
-    content: '';
-    position: absolute;
-    left: 0.2rem;
-    top: 0.5em;
-    width: 0.55rem;
-    height: 0.55rem;
-    border-radius: 50%;
-    background: var(--gold);
-  }
-
-  .hinweis-platzhalter {
-    margin: 2rem 0 0;
-    padding: 1rem 1.25rem;
-    border: 2px dashed #8b8d98;
-    border-radius: 12px;
-    color: #c9cad2;
-    font-size: 0.95rem;
-  }
-
-  .warum {
+  .abschnitt-kopf {
     display: flex;
     flex-wrap: wrap;
-    gap: 3rem;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.5rem 3rem;
+    margin-bottom: 3rem;
+  }
+
+  .abschnitt-kopf > div {
+    flex: 1 1 520px;
+  }
+
+  .abschnitt-kopf .lead {
+    flex: 0 1 400px;
+  }
+
+  .abschnitt-kopf.zentriert {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+  }
+
+  .abschnitt-kopf.zentriert .kicker {
+    margin: 0;
+  }
+
+  .abschnitt-kopf.zentriert .lead {
+    flex: none;
+    max-width: 620px;
+  }
+
+  /* Funktionen: Kacheln */
+  .kacheln {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 340px;
+    gap: 16px;
+  }
+
+  .kachel {
+    border-radius: 22px;
+    background: var(--karte);
+    border: 1px solid var(--rand);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  .kachel-breit {
+    grid-column: span 2;
+  }
+
+  .kachel-hoch {
+    grid-row: span 2;
+  }
+
+  .kachel-text {
+    padding: 24px 26px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .kachel h3 {
+    font-size: 1.3rem;
+    letter-spacing: -0.02em;
+  }
+
+  .kachel-text p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--leise);
+  }
+
+  .kachel > img {
+    display: block;
+    width: calc(100% - 26px);
+    margin-left: 26px;
+    flex: 1;
+    min-height: 0;
+    object-fit: cover;
+    object-position: left top;
+    border-radius: 10px 0 0 0;
+    border-top: 1px solid var(--rand);
+    border-left: 1px solid var(--rand);
+  }
+
+  .kachel-handy > img {
+    position: absolute;
+    left: 50%;
+    top: 120px;
+    width: 200px;
+    margin: 0;
+    height: auto;
+    flex: none;
+    transform: translateX(-50%);
+    border-radius: 30px;
+    border: 8px solid #23262d;
+  }
+
+  .kachel-gelb {
+    background: var(--gelb);
+    color: var(--tinte);
+    padding: 26px;
+    gap: 14px;
+    border: 0;
+  }
+
+  .kachel-gelb ul {
+    margin: 0;
+    padding-left: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+
+  /* Assistent */
+  .zwei-spalten {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4rem;
     align-items: center;
   }
 
-  .warum > .bild-portrait {
-    flex: 1 1 min(280px, 100%);
-    max-width: 380px;
-    width: 100%;
-    height: auto;
-    display: block;
-    border-radius: 16px;
-    object-fit: cover;
+  .zwei-spalten.oben {
+    align-items: flex-start;
   }
 
-  .warum > div:last-child {
-    flex: 999 1 min(420px, 100%);
+  .ki-text {
+    flex: 1 1 480px;
     min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
   }
 
-  .warum p {
-    font-size: 1.1rem;
+  .ki-text .kicker {
+    margin: 0;
+  }
+
+  .ki-text .lead {
+    max-width: 520px;
+  }
+
+  .ki-liste {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+  }
+
+  .ki-punkt {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .ki-icon {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(240, 192, 42, 0.1);
+    border: 1px solid rgba(240, 192, 42, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ki-punkt h3 {
+    font-family: var(--schrift-text);
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .ki-punkt p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--leise);
+  }
+
+  .ki-hinweis {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: #8d909b;
+  }
+
+  .chat-gross {
+    flex: 1 1 520px;
+    min-width: 0;
+    border-radius: 24px;
+    background: rgba(20, 22, 27, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .chat-gross .blase {
+    font-size: 0.95rem;
+    max-width: 420px;
+  }
+
+  .chat-gross .bestaetigung {
+    max-width: 420px;
+    font-size: 0.9rem;
+  }
+
+  .chat-gross .eingabe {
+    font-size: 0.9rem;
+  }
+
+  .chat-gross-kopf {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--rand);
+  }
+
+  .chat-gross-kopf > span:first-child {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+  }
+
+  .live {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: var(--leise);
+  }
+
+  .live-punkt {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #5fc27e;
+  }
+
+  /* Warum TIPLA */
+  .warum {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .warum .kicker {
+    margin: 0;
+  }
+
+  .warum blockquote {
+    margin: 0;
+    font-size: clamp(1.15rem, 2vw, 1.4rem);
+    line-height: 1.6;
+    color: var(--mittel);
+    max-width: 820px;
+  }
+
+  .person {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .person img {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 50% 22%;
+    border: 2px solid var(--gelb);
+    flex-shrink: 0;
+  }
+
+  .person div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .person span {
+    font-size: 0.95rem;
+    color: var(--leise);
   }
 
   .merkmale {
     list-style: none;
-    padding: 0;
-    margin: 1.5rem 0 0;
+    margin: 0;
+    padding: 1.25rem 0 0;
+    border-top: 1px solid var(--rand);
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
-  }
-
-  .merkmale li {
-    padding: 0.5rem 1rem;
-    border-radius: 999px;
-    background: #ffffff;
-    border: 1px solid var(--grau-hell);
-    font-weight: 600;
+    gap: 0.75rem 2rem;
     font-size: 0.95rem;
   }
 
-  .schritte {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
-    gap: 2rem;
-  }
-
-  .schritt-nr {
+  .merkmale li {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    border-radius: 50%;
-    background: var(--tinte);
-    color: var(--gelb);
-    font-family: var(--schrift-marke);
-    font-weight: 700;
-    margin-bottom: 1rem;
+    gap: 10px;
   }
 
-  .schritt p {
-    margin: 0;
-    color: var(--text-leise);
-  }
-
-
-  /* Pilotbetrieb */
-  .kicker-hell {
-    color: var(--text-leise);
-  }
-
-  .abschnitt-lead-hell {
-    color: var(--text-leise);
-  }
-
-  .pilot-raster {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
-    gap: 1.5rem;
-    margin-bottom: 2rem;
-  }
-
-  .pilot-karte {
-    background: #ffffff;
-    border: 1px solid var(--grau-hell);
-    border-radius: 16px;
-    padding: 1.75rem;
-  }
-
-  .haken-liste {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: grid;
-    gap: 0.7rem;
-  }
-
-  .haken-liste li {
-    position: relative;
-    padding-left: 1.75rem;
-  }
-
-  .haken-liste li::before {
+  .merkmale li::before,
+  .punkte li::before {
     content: '';
-    position: absolute;
-    left: 0.2rem;
-    top: 0.5em;
-    width: 0.6rem;
-    height: 0.6rem;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
-    background: var(--gold);
-  }
-
-  .pilot-knopf {
-    background: var(--tinte);
-    color: var(--papier);
-  }
-
-  .pilot-knopf:hover {
-    background: var(--grau-dunkel);
+    background: var(--gelb);
+    flex-shrink: 0;
   }
 
   /* Preise */
   .preis-raster {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
-    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    gap: 16px;
     align-items: stretch;
   }
 
   .preis-karte {
-    position: relative;
+    border-radius: 22px;
+    background: var(--flaeche);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 30px;
     display: flex;
     flex-direction: column;
-    background: var(--papier);
-    border: 1px solid var(--grau-hell);
-    border-radius: 16px;
-    padding: 1.75rem;
+    gap: 10px;
   }
 
-  .preis-karte-beliebt {
-    background: var(--tinte);
-    color: var(--papier);
-    border-color: var(--tinte);
+  .preis-beliebt {
+    background: #16181d;
+    border: 2px solid var(--gelb);
   }
 
   .preis-band {
+    margin: 0 0 4px;
     align-self: flex-start;
-    margin: 0 0 0.9rem;
-    padding: 0.25rem 0.7rem;
-    border-radius: 999px;
     background: var(--gelb);
     color: var(--tinte);
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
   }
 
-  .preis-groesse {
-    margin: 0 0 1.25rem;
-    color: var(--text-leise);
+  .preis-karte h3 {
+    font-size: 1.5rem;
   }
 
-  .preis-karte-beliebt .preis-groesse,
-  .preis-karte-beliebt .preis-pilot {
-    color: #c9cad2;
+  .preis-groesse,
+  .preis-betrag,
+  .preis-pilot {
+    margin: 0;
+    color: var(--leise);
+    font-size: 0.95rem;
   }
 
   .preis-betrag {
-    margin: 0;
-    color: var(--text-leise);
-  }
-
-  .preis-karte-beliebt .preis-betrag {
-    color: #c9cad2;
+    margin-top: 14px;
   }
 
   .preis-betrag span {
     font-family: var(--schrift-marke);
-    font-size: 2.6rem;
+    font-size: 3rem;
     font-weight: 700;
     letter-spacing: -0.03em;
-    color: var(--tinte);
-  }
-
-  .preis-karte-beliebt .preis-betrag span {
-    color: var(--papier);
+    color: var(--text);
   }
 
   .preis-pilot {
-    margin: 0.5rem 0 1.5rem;
-    font-size: 0.95rem;
-    color: var(--text-leise);
-    flex: 1;
+    margin-bottom: 18px;
+    font-size: 0.9rem;
   }
 
-  .knopf-rand {
-    background: transparent;
-    border: 2px solid var(--tinte);
+  .preis-pilot strong {
+    color: var(--text);
   }
 
-  .knopf-rand:hover {
-    background: var(--tinte);
-    color: var(--papier);
+  .preis-karte .knopf {
+    margin-top: auto;
   }
 
   .preis-fuss {
     display: flex;
     flex-wrap: wrap;
-    gap: 1.5rem 3rem;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem 2rem;
     margin-top: 2.5rem;
+    color: var(--mittel);
   }
 
-  .preis-inklusive {
-    flex: 2 1 min(360px, 100%);
+  .preis-fuss .merkmale {
+    border: 0;
+    padding: 0;
   }
 
-  .preis-gross {
-    flex: 1 1 min(260px, 100%);
+  .preis-fuss p {
     margin: 0;
   }
 
-  .preis-gross a {
-    display: inline-block;
-    margin-top: 0.4rem;
-    color: var(--gold);
-    font-weight: 700;
+  .preis-fuss a {
+    color: var(--gelb);
+    font-weight: 600;
   }
 
   .preis-hinweis {
     margin: 2rem 0 0;
-    font-size: 0.85rem;
-    color: var(--text-leise);
+    text-align: center;
+    font-size: 0.82rem;
+    color: #8d909b;
   }
 
-  /* Anliegen im Formular */
-  .anliegen {
-    border: 0;
+  /* Pilotbetrieb */
+  .pilot-raster {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+    gap: 16px;
+    margin-bottom: 2rem;
+  }
+
+  .karte {
+    border-radius: 22px;
+    background: var(--flaeche);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 30px;
+  }
+
+  .karte h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .punkte {
+    list-style: none;
+    margin: 0;
     padding: 0;
-    margin: 0 0 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    line-height: 1.5;
+    color: var(--mittel);
+  }
+
+  .punkte li {
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+  }
+
+  .schritte-titel {
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    margin-top: 7rem;
+    margin-bottom: 2rem;
+  }
+
+  .schritte {
+    list-style: none;
+    margin: 0;
+    padding: 0;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
+    gap: 2rem;
+  }
+
+  .schritte li {
+    flex: 1 1 280px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .schritt-nr {
+    font-family: var(--schrift-marke);
+    font-weight: 700;
+    color: var(--gelb);
+  }
+
+  .schritte h3 {
+    font-family: var(--schrift-text);
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  .schritte p {
+    margin: 0;
+    color: var(--leise);
+    line-height: 1.5;
+  }
+
+  /* Anfrage */
+  #demo {
+    padding-top: 0;
+  }
+
+  .kontakt-text {
+    flex: 1 1 380px;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .kontakt-text .kicker {
+    margin: 0;
+  }
+
+  .formular {
+    flex: 1 1 560px;
+    min-width: 0;
+    border-radius: 24px;
+    background: var(--flaeche);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 32px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+    gap: 18px;
+  }
+
+  .feld-breit,
+  .anliegen,
+  .versteckt {
+    grid-column: 1 / -1;
+  }
+
+  .versteckt {
+    position: absolute;
+    left: -9999px;
+  }
+
+  .anliegen {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
   }
 
   .anliegen legend {
-    font-weight: 600;
-    font-size: 0.95rem;
-    margin-bottom: 0.5rem;
-    padding: 0;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--mittel);
+    margin-bottom: 8px;
   }
 
   .anliegen-option {
     display: inline-flex;
     align-items: center;
-    gap: 0.6rem;
-    min-height: 48px;
-    padding: 0 1.1rem;
-    border: 1px solid var(--grau-dunkel);
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 16px;
     border-radius: 999px;
+    border: 1px solid var(--grau-dunkel);
+    font-size: 0.9rem;
     cursor: pointer;
-    font-weight: 600;
   }
 
   .anliegen-option:has(input:checked) {
+    background: var(--gelb);
     border-color: var(--gelb);
-    background: rgba(240, 192, 42, 0.12);
+    color: var(--tinte);
+    font-weight: 600;
   }
 
   .anliegen-option input {
-    accent-color: var(--gelb);
-    width: 18px;
-    height: 18px;
-    margin: 0;
-  }
-
-  /* Formular */
-  .formular {
-    display: grid;
-    gap: 1rem;
-  }
-
-  .feld-reihe {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
-    gap: 1rem;
+    accent-color: var(--tinte);
   }
 
   .feld {
-    display: grid;
-    gap: 0.35rem;
-    font-weight: 600;
-    font-size: 0.95rem;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--mittel);
   }
 
   .feld input,
   .feld select {
-    min-height: 48px;
-    padding: 0 0.9rem;
-    border-radius: 10px;
+    width: 100%;
+    height: 48px;
+    border-radius: 12px;
     border: 1px solid var(--grau-dunkel);
-    background: #1b1d24;
-    color: var(--papier);
+    background: var(--grund);
+    color: var(--text);
+    padding: 0 14px;
     font: inherit;
     font-weight: 400;
   }
@@ -1068,41 +1470,37 @@ const schritte = [
 
   .zustimmung {
     display: flex;
-    gap: 0.75rem;
+    gap: 10px;
     align-items: flex-start;
-    font-size: 0.9rem;
-    color: #c9cad2;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--leise);
   }
 
   .zustimmung input {
-    width: 20px;
-    height: 20px;
-    margin-top: 0.15rem;
-    flex: none;
+    margin-top: 3px;
+    accent-color: var(--gelb);
   }
 
   .zustimmung a {
     color: var(--gelb);
   }
 
-  .versteckt {
-    position: absolute;
-    left: -9999px;
-  }
-
-  /* Fuß */
+  /* Fußzeile */
   .fuss {
-    background: var(--tinte);
-    color: #c9cad2;
-    border-top: 1px solid var(--grau-dunkel);
-    padding: 2rem 0;
+    border-top: 1px solid var(--rand);
   }
 
   .fuss-innen {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 1.5rem;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    font-size: 0.9rem;
+    color: var(--leise);
   }
 
   .fuss-innen p {
@@ -1112,40 +1510,90 @@ const schritte = [
   .fuss-nav {
     display: flex;
     gap: 1.5rem;
-    margin-left: auto;
   }
 
   .fuss-nav a {
-    color: #c9cad2;
+    color: var(--leise);
   }
 
+  .fuss-nav a:hover {
+    color: var(--text);
+  }
+
+  /* Tablet */
+  @media (max-width: 1100px) {
+    .chat-karte {
+      width: 320px;
+      top: 40px;
+    }
+
+    .handy {
+      width: 150px;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .kacheln {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .kachel-hoch {
+      grid-row: span 1;
+    }
+
+    .hero-bild {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .chat-karte {
+      position: static;
+      width: auto;
+      order: 2;
+    }
+
+    .handy {
+      display: none;
+    }
+  }
+
+  /* Handy */
   @media (max-width: 640px) {
+    .innen {
+      padding: 0 20px;
+    }
+
     .nav a:not(.knopf) {
       display: none;
     }
 
     .hero {
-      padding: 3rem 0 3.5rem;
-    }
-
-    .hero h1 {
-      font-size: 2.6rem;
+      padding-top: 3rem;
     }
 
     .hero-aktionen .knopf {
-      width: 100%;
-    }
-
-    .fuss-nav {
-      flex-wrap: wrap;
+      flex: 1 1 100%;
     }
 
     .abschnitt {
-      padding: 3.5rem 0;
+      padding: 4.5rem 0;
     }
 
-    .fuss-nav {
-      margin-left: 0;
+    .kacheln {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .kachel-breit {
+      grid-column: auto;
+    }
+
+    .formular {
+      padding: 22px;
+    }
+
+    .schritte-titel {
+      margin-top: 4.5rem;
     }
   }
 </style>
