@@ -5,20 +5,32 @@ import Einfach from '../layouts/Einfach.astro';
 <Einfach title="Impressum">
   <h1>Impressum</h1>
 
+  <p>TIPLA ist ein Angebot der Steineker &amp; Krall GmbH.</p>
+
   <h2>Angaben gemäß § 5 DDG</h2>
   <p>
-    TIPLA<br />
-    Inhaber: Jonathan Krall<br />
+    Steineker &amp; Krall GmbH<br />
     Fangdieckstraße 59<br />
     22547 Hamburg
   </p>
 
+  <h2>Vertreten durch</h2>
+  <p>Geschäftsführer: Alexander Krall, Jonathan Krall</p>
+
   <h2>Kontakt</h2>
   <p>
-    <!-- TODO: Telefonnummer eintragen, bevor die Seite öffentlich geht -->
-    Telefon: <span class="luecke">wird ergänzt</span><br />
+    Telefon: <a href="tel:+49405408989">040 5408989</a><br />
     E-Mail: <a href="mailto:info@tipla.app">info@tipla.app</a>
   </p>
+
+  <h2>Registereintrag</h2>
+  <p>
+    Amtsgericht Hamburg<br />
+    HRB 57482
+  </p>
+
+  <h2>Umsatzsteuer-ID</h2>
+  <p>Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: DE342075737</p>
 
   <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
   <p>
@@ -47,10 +59,4 @@ import Einfach from '../layouts/Einfach.astro';
     line-height: 1.6;
   }
 
-  .luecke {
-    background: #fff6d6;
-    border: 1px solid var(--gelb);
-    border-radius: 6px;
-    padding: 0 0.4rem;
-  }
 </style>
