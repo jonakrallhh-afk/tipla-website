@@ -46,12 +46,16 @@ export default {
 
 async function demoAnfrage(request, env, url) {
   const weiter = (pfad) => Response.redirect(new URL(pfad, url.origin).toString(), 303);
+  const fehler = (grund) => {
+    console.warn('Anfrage abgelehnt:', grund);
+    return weiter('/anfrage-fehler?grund=' + grund);
+  };
 
   let form;
   try {
     form = await request.formData();
   } catch {
-    return weiter('/anfrage-fehler');
+    return fehler('format');
   }
 
   const feld = (name) => String(form.get(name) ?? '').trim().slice(0, MAX_LAENGE);
@@ -71,18 +75,20 @@ async function demoAnfrage(request, env, url) {
 
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(daten.email);
   if (!daten.name || !daten.betrieb || !emailOk || !daten.datenschutz) {
-    return weiter('/anfrage-fehler');
+    return fehler('angaben');
   }
 
   // Spam-Schutz prüfen, sofern eingerichtet
   if (env.TURNSTILE_SECRET) {
-    const ok = await turnstilePruefen(env.TURNSTILE_SECRET, feld('cf-turnstile-response'), request);
-    if (!ok) return weiter('/anfrage-fehler');
+    // Token NICHT auf MAX_LAENGE kürzen: Turnstile-Tokens sind deutlich länger als 200 Zeichen
+    const token = String(form.get('cf-turnstile-response') ?? '').trim().slice(0, 4096);
+    const ok = await turnstilePruefen(env.TURNSTILE_SECRET, token, request);
+    if (!ok) return fehler('spamschutz');
   }
 
   if (!env.RESEND_API_KEY) {
     console.error('RESEND_API_KEY fehlt');
-    return weiter('/anfrage-fehler');
+    return fehler('versand');
   }
 
   const text = [
@@ -116,7 +122,7 @@ async function demoAnfrage(request, env, url) {
 
   if (!antwort.ok) {
     console.error('Resend-Fehler', antwort.status, await antwort.text());
-    return weiter('/anfrage-fehler');
+    return fehler('versand');
   }
 
   return weiter('/danke');
@@ -132,6 +138,7 @@ async function turnstilePruefen(secret, token, request) {
   try {
     const r = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body });
     const ergebnis = await r.json();
+    if (ergebnis.success !== true) console.warn('Turnstile abgelehnt:', JSON.stringify(ergebnis['error-codes'] || []));
     return ergebnis.success === true;
   } catch {
     return false;

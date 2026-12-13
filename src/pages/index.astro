@@ -523,11 +523,35 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
               <input type="checkbox" name="datenschutz" required />
               <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage gespeichert werden. Mehr in der <a href="/datenschutz">Datenschutzerklärung</a>.</span>
             </label>
-            {turnstileKey && <div class="cf-turnstile feld-breit" data-sitekey={turnstileKey} data-language="de" data-theme="dark"></div>}
-            <button type="submit" class="knopf feld-breit">Anfrage senden</button>
+            {turnstileKey && <div class="cf-turnstile feld-breit" data-sitekey={turnstileKey} data-language="de" data-theme="dark" data-callback="tiplaPruefungOk" data-expired-callback="tiplaPruefungWeg" data-error-callback="tiplaPruefungWeg"></div>}
+            <button type="submit" class="knopf feld-breit" id="senden">Anfrage senden</button>
+            {turnstileKey && <p class="pruef-hinweis feld-breit" id="pruef-hinweis">Einen Moment, der Spamschutz prüft noch …</p>}
           </form>
           {turnstileKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
           <script is:inline>
+            // Senden erst, wenn Turnstile ein Token geliefert hat (sonst lehnt der Server ab)
+            (function () {
+              var form = document.querySelector('form[name="demo"]');
+              var hinweis = document.getElementById('pruef-hinweis');
+              if (!hinweis || !form) return;
+              var bereit = false;
+              window.tiplaPruefungOk = function () {
+                bereit = true;
+                hinweis.hidden = true;
+              };
+              window.tiplaPruefungWeg = function () {
+                bereit = false;
+                hinweis.hidden = false;
+                hinweis.textContent = 'Der Spamschutz muss neu prüfen. Bitte kurz warten oder das Feld oben antippen.';
+              };
+              form.addEventListener('submit', function (e) {
+                if (!bereit) {
+                  e.preventDefault();
+                  hinweis.hidden = false;
+                  hinweis.textContent = 'Einen Moment, der Spamschutz prüft noch. Danach bitte erneut senden.';
+                }
+              });
+            })();
             document.querySelectorAll('[data-anliegen]').forEach(function (a) {
               a.addEventListener('click', function () {
                 var r = document.querySelector('input[name="anliegen"][value="' + a.dataset.anliegen + '"]');
@@ -1623,6 +1647,13 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
     font-size: 0.88rem;
     line-height: 1.5;
     color: var(--leise);
+  }
+
+  .pruef-hinweis {
+    margin: -6px 0 0;
+    font-size: 0.85rem;
+    color: var(--leise);
+    text-align: center;
   }
 
   .zustimmung input {

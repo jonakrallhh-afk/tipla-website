@@ -4,7 +4,19 @@ import Einfach from '../layouts/Einfach.astro';
 
 <Einfach title="Anfrage nicht gesendet">
   <h1>Das hat leider nicht geklappt.</h1>
-  <p>Deine Anfrage konnte nicht gesendet werden. Bitte prüf, ob Name, Betrieb und E-Mail ausgefüllt sind und die Einwilligung angehakt ist.</p>
+  <p id="grund">Deine Anfrage konnte nicht gesendet werden. Bitte prüf, ob Name, Betrieb und E-Mail ausgefüllt sind und die Einwilligung angehakt ist.</p>
   <p>Klappt es weiterhin nicht, schreib uns direkt an <a href="mailto:info@tipla.app">info@tipla.app</a>.</p>
   <p><a href="/#demo">Zurück zum Formular</a></p>
+  <script is:inline>
+    (function () {
+      var texte = {
+        angaben: 'Bitte prüf, ob Name, Betrieb und E-Mail ausgefüllt sind und die Einwilligung angehakt ist.',
+        spamschutz: 'Die Prüfung gegen Spam hat nicht geklappt. Bitte lade die Seite neu, warte kurz, bis unter dem Formular das Häkchen erscheint, und sende dann noch einmal.',
+        versand: 'Beim Versenden ist bei uns ein Fehler aufgetreten. Das liegt nicht an dir.',
+        format: 'Die Anfrage kam unvollständig bei uns an. Bitte versuch es noch einmal.',
+      };
+      var g = new URLSearchParams(location.search).get('grund');
+      if (g && texte[g]) document.getElementById('grund').textContent = 'Deine Anfrage konnte nicht gesendet werden. ' + texte[g];
+    })();
+  </script>
 </Einfach>
