@@ -35,6 +35,13 @@ const funktionen = [
     alt: 'Soll, geplante und erfasste Stunden je Bereich',
   },
   {
+    titel: 'Finanzen im Griff',
+    text: 'Offene Posten, Eingangsrechnungen mit Skonto-Erinnerung, Kontoauszug zuordnen und DATEV-Export für den Steuerberater.',
+    bild: 'finanzen',
+    alt: 'Finanzen mit Forderungen, Verbindlichkeiten und möglichem Skonto',
+    klasse: 'kachel-breit',
+  },
+  {
     titel: 'Kundenkartei',
     text: 'Ansprechpartner, Baustellen und alle Projekte. Mit Suche.',
     bild: 'kundenkartei',
@@ -82,6 +89,7 @@ const extras = [
   'Urlaub per App beantragen',
   'Rechnungen festgeschrieben (GoBD)',
   'Daten in Frankfurt, nachts gesichert',
+  'Projektleiter je Projekt, am Handy direkt anrufbar',
 ];
 
 const ki = [
@@ -285,7 +293,7 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
               </div>
               <img src="/screens/handy-projekt.webp" alt="Handy-App mit Projektansicht" loading="lazy" decoding="async" />
             </article>
-            <article class="kachel kachel-gelb einblenden">
+            <article class="kachel kachel-gelb kachel-breit einblenden">
               <h3>Und dazu</h3>
               <ul>
                 {extras.map((e) => <li>{e}</li>)}
@@ -320,8 +328,8 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
               }
             </div>
             <p class="ki-hinweis">
-              Für die KI-Funktionen nutzt TIPLA Claude von Anthropic. Die Inhalte werden dafür an Anthropic übermittelt und nicht
-              zum Training verwendet.
+              Für die KI-Funktionen nutzt TIPLA Google Gemini oder wahlweise Claude von Anthropic. Die Inhalte werden dafür an
+              den gewählten Anbieter übermittelt.
             </p>
           </div>
           <div class="chat-gross einblenden" aria-label="Beispiel: Gespräch mit dem Assistenten">
@@ -1109,9 +1117,9 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
   .kachel-gelb ul {
     margin: 0;
     padding-left: 1.1rem;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    gap: 8px 32px;
     font-size: 0.95rem;
     line-height: 1.45;
   }
