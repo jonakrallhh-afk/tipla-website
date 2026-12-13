@@ -42,6 +42,40 @@ const funktionen = [
   },
 ];
 
+// Kernbotschaft: nur für Tischlereien, von Tischlern entwickelt
+const tischlerPunkte = [
+  {
+    icon: '<path d="M3 6h18M3 12h18M3 18h18"/><path d="M8 3v18"/>',
+    titel: 'Planung, Fertigung, Montage',
+    text: 'Jeder Auftrag in Zeiträumen geplant, so wie es in der Werkstatt läuft.',
+  },
+  {
+    icon: '<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',
+    titel: 'Von der Zeichnung bis zur Montage',
+    text: 'Stand jeder Position: Zeichnung, Freigabe, AV, Material, Fertigung, Montage.',
+  },
+  {
+    icon: '<path d="M6 3h9l3 3v15H6z"/><path d="M9 9h6M9 13h6M9 17h3"/>',
+    titel: 'Ausschreibungen (GAEB)',
+    text: 'Leistungsverzeichnis einlesen, mit Artikeln oder KI vorkalkulieren, X84 abgeben.',
+  },
+  {
+    icon: '<path d="M4 4h16v16H4z"/><path d="M4 10h16M10 4v16"/>',
+    titel: 'Kalkulation wie im Tischlerbetrieb',
+    text: 'Stunden für Planung, Fertigung und Montage plus Material-EK, je Position und Artikel.',
+  },
+  {
+    icon: '<rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/>',
+    titel: 'Maschinen und Fahrzeuge',
+    text: 'CNC, Sprinter und Co. stehen mit in der Plantafel.',
+  },
+  {
+    icon: '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+    titel: 'Versteht Tischlerdeutsch',
+    text: 'Die Spracherkennung kennt deine Fachbegriffe, Artikel, Kunden und Mitarbeiter.',
+  },
+];
+
 const extras = [
   'Monteure sehen keine Preise',
   'Erinnerung mit Abfahrtszeit',
@@ -144,14 +178,14 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
           </a>
           <h1>Weniger Büro.<br /><span class="gelb">Mehr Werkstatt.</span></h1>
           <p class="hero-unterzeile">
-            Projekte, Angebote, Rechnungen, Plantafel und Zeiterfassung in einem System. Dazu ein Assistent, dem du einfach
-            sagst, was zu tun ist.
+            Das Planungstool nur für Tischlereien. Projekte, Angebote, Rechnungen, Plantafel und Zeiterfassung in einem
+            System. Dazu ein Assistent, dem du einfach sagst, was zu tun ist.
           </p>
           <div class="hero-aktionen">
             <a href="#demo" class="knopf" data-anliegen="demo">Demo anfragen</a>
             <a href="#preise" class="knopf knopf-rand">Preise ansehen</a>
           </div>
-          <p class="hero-fuss">Von einem Tischlermeister aus Hamburg gebaut · Daten in Frankfurt</p>
+          <p class="hero-fuss"><strong>Von Tischlern für Tischler entwickelt</strong> · Im eigenen Betrieb erprobt · Daten in Frankfurt</p>
         </div>
 
         <div class="innen hero-bild">
@@ -191,6 +225,33 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
               width="585"
               height="1266"
             />
+          </div>
+        </div>
+      </section>
+
+      <!-- Von Tischlern für Tischler -->
+      <section class="abschnitt" id="tischler">
+        <div class="innen">
+          <div class="abschnitt-kopf zentriert einblenden">
+            <p class="kicker">Nur für Tischlereien</p>
+            <h2>Von Tischlern.<br /><span class="gelb">Für Tischler.</span></h2>
+            <p class="lead">
+              Keine Software für alle Gewerke, die du dir zurechtbiegen musst. TIPLA entsteht in einer Hamburger Tischlerei und
+              kennt deinen Ablauf: Werkstatt und Baustelle, Zeichnung und Freigabe, Platte und Montage.
+            </p>
+          </div>
+          <div class="tischler-raster">
+            {
+              tischlerPunkte.map((t) => (
+                <article class="tischler-punkt einblenden">
+                  <span class="ki-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f0c02a" stroke-width="2" aria-hidden="true" set:html={t.icon}></svg>
+                  </span>
+                  <h3>{t.titel}</h3>
+                  <p>{t.text}</p>
+                </article>
+              ))
+            }
           </div>
         </div>
       </section>
@@ -291,7 +352,7 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
       <!-- Von einem Tischler gebaut -->
       <section class="abschnitt abschnitt-tinte" id="warum">
         <div class="innen schmal warum einblenden">
-          <p class="kicker">Warum TIPLA</p>
+          <p class="kicker">Die Geschichte dahinter</p>
           <h2>Aus der Werkstatt.<br />Für die Werkstatt.</h2>
           <blockquote>
             „TIPLA ist nicht in einem Büro in Berlin entstanden, sondern in unserer Tischlerei in Hamburg. Die Software auf dem
@@ -313,7 +374,7 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
             </div>
           </div>
           <ul class="merkmale">
-            <li>Von Tischlern entwickelt</li>
+            <li>Von Tischlern für Tischler entwickelt</li>
             <li>Im eigenen Betrieb erprobt</li>
             <li>Aus Hamburg</li>
           </ul>
@@ -921,6 +982,49 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
   .abschnitt-kopf.zentriert .lead {
     flex: none;
     max-width: 620px;
+  }
+
+  /* Von Tischlern für Tischler */
+  #tischler {
+    padding-bottom: 0;
+  }
+
+  .tischler-raster {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+    gap: 16px;
+  }
+
+  .tischler-punkt {
+    border-radius: 20px;
+    background: var(--flaeche);
+    border: 1px solid var(--rand);
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .tischler-punkt .ki-icon {
+    margin-bottom: 6px;
+  }
+
+  .tischler-punkt h3 {
+    font-family: var(--schrift-text);
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+
+  .tischler-punkt p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--leise);
+  }
+
+  .hero-fuss strong {
+    color: var(--text);
+    font-weight: 600;
   }
 
   /* Funktionen: Kacheln */
