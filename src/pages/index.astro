@@ -118,6 +118,19 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
           <a href="#pilot">Pilotbetrieb</a>
           <a href="#demo" class="knopf knopf-klein" data-anliegen="demo">Demo anfragen</a>
         </nav>
+        <details class="menue">
+          <summary aria-label="Menü öffnen">
+            <span class="menue-strich" aria-hidden="true"></span>
+            <span class="menue-strich" aria-hidden="true"></span>
+          </summary>
+          <nav class="menue-liste" aria-label="Menü">
+            <a href="#funktionen">Funktionen</a>
+            <a href="#assistent">Assistent</a>
+            <a href="#preise">Preise</a>
+            <a href="#pilot">Pilotbetrieb</a>
+            <a href="#demo" class="knopf" data-anliegen="demo">Demo anfragen</a>
+          </nav>
+        </details>
       </div>
     </header>
 
@@ -185,7 +198,7 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
       <!-- Funktionen -->
       <section class="abschnitt" id="funktionen">
         <div class="innen">
-          <div class="abschnitt-kopf">
+          <div class="abschnitt-kopf einblenden">
             <div>
               <p class="kicker">Funktionen</p>
               <h2>Alles an einem Ort.<br />Vom Aufmaß bis zur Rechnung.</h2>
@@ -195,7 +208,7 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
           <div class="kacheln">
             {
               funktionen.map((f) => (
-                <article class={`kachel ${f.klasse ?? ''}`}>
+                <article class={`kachel einblenden ${f.klasse ?? ''}`}>
                   <div class="kachel-text">
                     <h3>{f.titel}</h3>
                     <p>{f.text}</p>
@@ -204,14 +217,14 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
                 </article>
               ))
             }
-            <article class="kachel kachel-handy">
+            <article class="kachel kachel-handy einblenden">
               <div class="kachel-text">
                 <h3>Die App für die Baustelle</h3>
                 <p>Einteilung, Route, Fotos, Chat. Ohne Preise.</p>
               </div>
               <img src="/screens/handy-projekt.webp" alt="Handy-App mit Projektansicht" loading="lazy" decoding="async" />
             </article>
-            <article class="kachel kachel-gelb">
+            <article class="kachel kachel-gelb einblenden">
               <h3>Und dazu</h3>
               <ul>
                 {extras.map((e) => <li>{e}</li>)}
@@ -224,7 +237,7 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
       <!-- Assistent -->
       <section class="abschnitt abschnitt-schimmer" id="assistent">
         <div class="innen zwei-spalten">
-          <div class="ki-text">
+          <div class="ki-text einblenden">
             <p class="kicker">Der Assistent</p>
             <h2>Sag es einfach.<br />TIPLA erledigt den Rest.</h2>
             <p class="lead">
@@ -250,7 +263,7 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
               zum Training verwendet.
             </p>
           </div>
-          <div class="chat-gross" aria-label="Beispiel: Gespräch mit dem Assistenten">
+          <div class="chat-gross einblenden" aria-label="Beispiel: Gespräch mit dem Assistenten">
             <div class="chat-gross-kopf">
               <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f0c02a" stroke-width="2" aria-hidden="true" set:html={funke}></svg>Assistent</span>
               <span class="live"><span class="live-punkt" aria-hidden="true"></span>Gesprächsmodus</span>
@@ -277,7 +290,7 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
 
       <!-- Von einem Tischler gebaut -->
       <section class="abschnitt abschnitt-tinte" id="warum">
-        <div class="innen schmal warum">
+        <div class="innen schmal warum einblenden">
           <p class="kicker">Warum TIPLA</p>
           <h2>Aus der Werkstatt.<br />Für die Werkstatt.</h2>
           <blockquote>
@@ -310,7 +323,7 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
       <!-- Preise -->
       <section class="abschnitt" id="preise">
         <div class="innen mittel">
-          <div class="abschnitt-kopf zentriert">
+          <div class="abschnitt-kopf zentriert einblenden">
             <p class="kicker">Preise</p>
             <h2>Ein Preis für den ganzen Betrieb.</h2>
             <p class="lead">Keine Lizenzen pro Kopf. Du zahlst nach der Größe deines Betriebs, und alle deine Leute arbeiten mit.</p>
@@ -318,7 +331,7 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
           <div class="preis-raster">
             {
               preise.map((p) => (
-                <article class={p.beliebt ? 'preis-karte preis-beliebt' : 'preis-karte'}>
+                <article class={p.beliebt ? 'preis-karte preis-beliebt einblenden' : 'preis-karte einblenden'}>
                   {p.beliebt && <p class="preis-band">Die meisten Tischlereien</p>}
                   <h3>{p.name}</h3>
                   <p class="preis-groesse">{p.groesse}</p>
@@ -351,7 +364,7 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
       <!-- Pilotbetrieb -->
       <section class="abschnitt" id="pilot">
         <div class="innen">
-          <div class="abschnitt-kopf">
+          <div class="abschnitt-kopf einblenden">
             <div>
               <p class="kicker">Begrenzte Plätze</p>
               <h2>Pilotbetrieb werden</h2>
@@ -359,13 +372,13 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
             <p class="lead">Wir suchen eine Handvoll Tischlereien, die TIPLA als Erste im Alltag einsetzen und mit uns besser machen.</p>
           </div>
           <div class="pilot-raster">
-            <article class="karte">
+            <article class="karte einblenden">
               <h3>Das bekommst du</h3>
               <ul class="punkte">
                 {pilotBekommst.map((p) => <li>{p}</li>)}
               </ul>
             </article>
-            <article class="karte">
+            <article class="karte einblenden">
               <h3>Das wünschen wir uns</h3>
               <ul class="punkte">
                 {pilotWuensche.map((p) => <li>{p}</li>)}
@@ -375,7 +388,7 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
           <a href="#demo" class="knopf" data-anliegen="pilot">Als Pilotbetrieb bewerben</a>
 
           <h2 class="schritte-titel">In drei Schritten startklar</h2>
-          <ol class="schritte">
+          <ol class="schritte einblenden">
             {
               schritte.map((s, i) => (
                 <li>
@@ -397,7 +410,7 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
             <h2>Lass uns reden.</h2>
             <p class="lead">Wir melden uns innerhalb von 24 Stunden. Kein Vertrieb mit Druck, sondern ein Gespräch unter Tischlern.</p>
           </div>
-          <form class="formular" name="demo" method="POST" action="/api/demo">
+          <form class="formular einblenden" name="demo" method="POST" action="/api/demo">
             <p class="versteckt" aria-hidden="true">
               <label>Nicht ausfüllen: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
             </p>
@@ -454,7 +467,30 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
                 if (g) g.value = a.dataset.groesse;
               });
             });
-            if (location.hash === '#pilot-anfrage') {
+            // Menü am Handy schließt nach Klick auf einen Eintrag
+          document.querySelectorAll('.menue-liste a').forEach(function (a) {
+            a.addEventListener('click', function () {
+              var m = a.closest('details');
+              if (m) m.open = false;
+            });
+          });
+          // Dezentes Einblenden beim Scrollen (nur mit JavaScript, ohne bei „Bewegung reduzieren“)
+          if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.documentElement.classList.add('anim');
+            var io = new IntersectionObserver(function (eintraege) {
+              eintraege.forEach(function (e) {
+                if (e.isIntersecting) {
+                  e.target.classList.add('sichtbar');
+                  io.unobserve(e.target);
+                }
+              });
+            }, { rootMargin: '0px 0px -8% 0px' });
+            document.querySelectorAll('.einblenden').forEach(function (el, i) {
+              el.style.transitionDelay = (i % 3) * 70 + 'ms';
+              io.observe(el);
+            });
+          }
+          if (location.hash === '#pilot-anfrage') {
               var r = document.querySelector('input[name="anliegen"][value="pilot"]');
               if (r) r.checked = true;
             }
@@ -1520,6 +1556,147 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
     color: var(--text);
   }
 
+  /* Menü am Handy */
+  .menue {
+    display: none;
+    position: relative;
+  }
+
+  .menue summary {
+    list-style: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 1px solid var(--grau-dunkel);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+  }
+
+  .menue summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .menue-strich {
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--text);
+    transition: transform 0.25s ease;
+  }
+
+  .menue[open] .menue-strich:first-child {
+    transform: translateY(4px) rotate(45deg);
+  }
+
+  .menue[open] .menue-strich:last-child {
+    transform: translateY(-4px) rotate(-45deg);
+  }
+
+  .menue-liste {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 12px);
+    width: min(280px, calc(100vw - 40px));
+    padding: 10px;
+    border-radius: 18px;
+    background: #16181d;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    display: flex;
+    flex-direction: column;
+    animation: menue-auf 0.22s ease;
+  }
+
+  .menue-liste a:not(.knopf) {
+    color: var(--text);
+    text-decoration: none;
+    padding: 14px 12px;
+    border-radius: 10px;
+    font-size: 1.05rem;
+  }
+
+  .menue-liste a:not(.knopf):hover {
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .menue-liste .knopf {
+    margin-top: 6px;
+  }
+
+  @keyframes menue-auf {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* Dezentes Einblenden */
+  :global(html.anim) .einblenden {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.6s ease,
+      transform 0.6s ease;
+  }
+
+  :global(html.anim) .einblenden.sichtbar {
+    opacity: 1;
+    transform: none;
+  }
+
+  .hero-text > *,
+  .hero-bild {
+    animation: hoch 0.7s ease both;
+  }
+
+  .hero-text > :nth-child(2) {
+    animation-delay: 0.08s;
+  }
+
+  .hero-text > :nth-child(3) {
+    animation-delay: 0.16s;
+  }
+
+  .hero-text > :nth-child(n + 4) {
+    animation-delay: 0.24s;
+  }
+
+  .hero-bild {
+    animation-delay: 0.35s;
+  }
+
+  .chat-karte {
+    animation: hoch 0.7s ease 0.7s both;
+  }
+
+  @keyframes hoch {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-text > *,
+    .hero-bild,
+    .chat-karte,
+    .menue-liste {
+      animation: none;
+    }
+  }
+
   /* Tablet */
   @media (max-width: 1100px) {
     .chat-karte {
@@ -1566,6 +1743,18 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
 
     .nav a:not(.knopf) {
       display: none;
+    }
+
+    .kopf-innen {
+      gap: 0.75rem;
+    }
+
+    .nav {
+      margin-left: auto;
+    }
+
+    .menue {
+      display: block;
     }
 
     .hero {
