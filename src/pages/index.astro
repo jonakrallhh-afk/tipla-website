@@ -118,11 +118,11 @@ const ki = [
 // Selbst-Anmeldung zum 14-Tage-Test im Tool (entschieden 19.12.2026)
 const testen = 'https://app.tipla.app/registrieren';
 
-// Preise: Staffel nach Betriebsgröße (vorläufig, Stand 10.12.2026)
+// Preise: Staffel nach Betriebsgröße (Stand 20.12.2026, gleich wie in Stripe: Pilot 50 % für 12 Monate, Jahr −10 %)
 const preise = [
-  { name: 'Klein', groesse: '1 bis 5 Mitarbeiter', preis: '99', pilot: '49', wert: '1-5' },
-  { name: 'Mittel', groesse: '6 bis 15 Mitarbeiter', preis: '249', pilot: '124', wert: '6-15', beliebt: true },
-  { name: 'Groß', groesse: '16 bis 30 Mitarbeiter', preis: '449', pilot: '224', wert: '16-30' },
+  { name: 'Klein', groesse: '1 bis 5 Mitarbeiter', preis: '99', pilot: '49,50', wert: '1-5' },
+  { name: 'Mittel', groesse: '6 bis 15 Mitarbeiter', preis: '249', pilot: '124,50', wert: '6-15', beliebt: true },
+  { name: 'Groß', groesse: '16 bis 30 Mitarbeiter', preis: '449', pilot: '224,50', wert: '16-30' },
 ];
 
 const inklusive = ['Alle Funktionen in jeder Stufe', 'Beliebig viele Zugänge', 'Updates, Sicherung, Support'];
@@ -411,7 +411,7 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
                     <span>{p.preis} €</span> / Monat
                   </p>
                   <p class="preis-pilot">
-                    Als Pilotbetrieb im ersten Jahr: <strong>{p.pilot} €</strong>
+                    Als Pilotbetrieb 12 Monate: <strong>{p.pilot} €</strong>
                   </p>
                   <a href={testen} class={p.beliebt ? 'knopf' : 'knopf knopf-rand'}>
                     14 Tage testen
@@ -429,7 +429,7 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
               <a href="#demo" data-anliegen="demo" data-groesse="30+">Eigenes Angebot anfragen</a>
             </p>
           </div>
-          <p class="preis-hinweis">Alle Preise zzgl. gesetzlicher Umsatzsteuer. Pilotpreis bei 12 Monaten Laufzeit, danach monatlich kündbar. Angebot nur für Unternehmen.</p>
+          <p class="preis-hinweis">Alle Preise zzgl. gesetzlicher Umsatzsteuer. Monatlich kündbar. Bei jährlicher Zahlung 10 % günstiger (Pilotrabatt dann im ersten Jahr). Angebot nur für Unternehmen.</p>
         </div>
       </section>
 
