@@ -120,12 +120,12 @@ const testen = 'https://app.tipla.app/registrieren';
 
 // Preise: Staffel nach Betriebsgröße (Stand 20.12.2026, gleich wie in Stripe: Pilot 50 % für 12 Monate, Jahr −10 %)
 const preise = [
-  { name: 'Klein', groesse: '1 bis 5 Mitarbeiter', preis: '99', pilot: '49,50', wert: '1-5' },
-  { name: 'Mittel', groesse: '6 bis 15 Mitarbeiter', preis: '249', pilot: '124,50', wert: '6-15', beliebt: true },
-  { name: 'Groß', groesse: '16 bis 30 Mitarbeiter', preis: '449', pilot: '224,50', wert: '16-30' },
+  { name: 'Klein', groesse: '1 bis 5 Zugänge', preis: '99', pilot: '49,50', wert: '1-5' },
+  { name: 'Mittel', groesse: '6 bis 15 Zugänge', preis: '249', pilot: '124,50', wert: '6-15', beliebt: true },
+  { name: 'Groß', groesse: '16 bis 30 Zugänge', preis: '449', pilot: '224,50', wert: '16-30' },
 ];
 
-const inklusive = ['Alle Funktionen in jeder Stufe', 'Beliebig viele Zugänge', 'Updates, Sicherung, Support'];
+const inklusive = ['Alle Funktionen in jeder Stufe', 'Ein persönlicher Zugang je Person – fürs Handy und den Rechner', 'Updates, Sicherung, Support'];
 
 const pilotBekommst = [
   '14 Tage kostenlos testen, ohne Zahlungsdaten',
@@ -425,7 +425,7 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
               {inklusive.map((i) => <li>{i}</li>)}
             </ul>
             <p>
-              Mehr als 30 Mitarbeiter?{' '}
+              Mehr als 30 Zugänge?{' '}
               <a href="#demo" data-anliegen="demo" data-groesse="30+">Eigenes Angebot anfragen</a>
             </p>
           </div>
