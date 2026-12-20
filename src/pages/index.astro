@@ -115,6 +115,9 @@ const ki = [
   },
 ];
 
+// Selbst-Anmeldung zum 14-Tage-Test im Tool (entschieden 19.12.2026)
+const testen = 'https://app.tipla.app/registrieren';
+
 // Preise: Staffel nach Betriebsgröße (vorläufig, Stand 10.12.2026)
 const preise = [
   { name: 'Klein', groesse: '1 bis 5 Mitarbeiter', preis: '99', pilot: '49', wert: '1-5' },
@@ -125,7 +128,7 @@ const preise = [
 const inklusive = ['Alle Funktionen in jeder Stufe', 'Beliebig viele Zugänge', 'Updates, Sicherung, Support'];
 
 const pilotBekommst = [
-  'Erster Monat kostenlos',
+  '14 Tage kostenlos testen, ohne Zahlungsdaten',
   '50 % Rabatt im ersten Jahr',
   'Persönliche Einrichtung mit deinen Artikeln, deinem Team und deinen Projekten',
   'Direkter Draht zum Tischlermeister, der TIPLA entwickelt',
@@ -139,9 +142,9 @@ const pilotWuensche = [
 ];
 
 const schritte = [
-  { titel: 'Demo anfragen', text: 'Formular ausfüllen. Wir melden uns innerhalb von 24 Stunden.' },
-  { titel: 'Gemeinsam anschauen', text: '30 Minuten per Video oder vor Ort in Hamburg, an einem Auftrag aus deinem Alltag.' },
-  { titel: 'Loslegen', text: 'Wir richten TIPLA ein und übernehmen deine Kunden und Projekte.' },
+  { titel: 'Kostenlos anmelden', text: 'Konto anlegen, E-Mail bestätigen, fertig. Beispieldaten sind schon drin.' },
+  { titel: '14 Tage ausprobieren', text: 'Mit deinem Team und echten Aufträgen. Auf Wunsch zeigen wir dir alles per Video.' },
+  { titel: 'Weitermachen', text: 'Pilotpreis buchen. Wir helfen beim Übernehmen deiner Kunden und Projekte.' },
 ];
 
 const funke = '<path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/>';
@@ -158,7 +161,7 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
           <a href="#assistent">Assistent</a>
           <a href="#preise">Preise</a>
           <a href="#pilot">Pilotbetrieb</a>
-          <a href="#demo" class="knopf knopf-klein" data-anliegen="demo">Demo anfragen</a>
+          <a href={testen} class="knopf knopf-klein">14 Tage testen</a>
         </nav>
         <details class="menue">
           <summary aria-label="Menü öffnen">
@@ -170,7 +173,7 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
             <a href="#assistent">Assistent</a>
             <a href="#preise">Preise</a>
             <a href="#pilot">Pilotbetrieb</a>
-            <a href="#demo" class="knopf" data-anliegen="demo">Demo anfragen</a>
+            <a href={testen} class="knopf">14 Tage kostenlos testen</a>
           </nav>
         </details>
       </div>
@@ -190,7 +193,7 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
             System. Dazu ein Assistent, dem du einfach sagst, was zu tun ist.
           </p>
           <div class="hero-aktionen">
-            <a href="#demo" class="knopf" data-anliegen="demo">Demo anfragen</a>
+            <a href={testen} class="knopf">14 Tage kostenlos testen</a>
             <a href="#preise" class="knopf knopf-rand">Preise ansehen</a>
           </div>
           <p class="hero-fuss"><strong>Von Tischlern für Tischler entwickelt</strong> · Im eigenen Betrieb erprobt · Daten in Frankfurt</p>
@@ -410,8 +413,8 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
                   <p class="preis-pilot">
                     Als Pilotbetrieb im ersten Jahr: <strong>{p.pilot} €</strong>
                   </p>
-                  <a href="#demo" class={p.beliebt ? 'knopf' : 'knopf knopf-rand'} data-anliegen="demo" data-groesse={p.wert}>
-                    Demo anfragen
+                  <a href={testen} class={p.beliebt ? 'knopf' : 'knopf knopf-rand'}>
+                    14 Tage testen
                   </a>
                 </article>
               ))
@@ -426,7 +429,7 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
               <a href="#demo" data-anliegen="demo" data-groesse="30+">Eigenes Angebot anfragen</a>
             </p>
           </div>
-          <p class="preis-hinweis">Alle Preise zzgl. gesetzlicher Umsatzsteuer. Angebot nur für Unternehmen.</p>
+          <p class="preis-hinweis">Alle Preise zzgl. gesetzlicher Umsatzsteuer. Pilotpreis bei 12 Monaten Laufzeit, danach monatlich kündbar. Angebot nur für Unternehmen.</p>
         </div>
       </section>
 
@@ -454,7 +457,10 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
               </ul>
             </article>
           </div>
-          <a href="#demo" class="knopf" data-anliegen="pilot">Als Pilotbetrieb bewerben</a>
+          <p class="pilot-aktion">
+            <a href={testen} class="knopf">Jetzt 14 Tage testen</a>
+            <a href="#demo" data-anliegen="pilot">Lieber erst reden?</a>
+          </p>
 
           <h2 class="schritte-titel">In drei Schritten startklar</h2>
           <ol class="schritte einblenden">
@@ -475,9 +481,9 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
       <section class="abschnitt" id="demo">
         <div class="innen zwei-spalten oben">
           <div class="kontakt-text">
-            <p class="kicker">Demo oder Pilot</p>
+            <p class="kicker">Fragen oder Video-Demo</p>
             <h2>Lass uns reden.</h2>
-            <p class="lead">Wir melden uns innerhalb von 24 Stunden. Kein Vertrieb mit Druck, sondern ein Gespräch unter Tischlern.</p>
+            <p class="lead">Lieber erst gemeinsam anschauen? Wir melden uns innerhalb von 24 Stunden. Kein Vertrieb mit Druck, sondern ein Gespräch unter Tischlern.</p>
           </div>
           <form class="formular einblenden" name="demo" method="POST" action="/api/demo">
             <p class="versteckt" aria-hidden="true">
@@ -599,6 +605,9 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
         <nav class="fuss-nav" aria-label="Rechtliches">
           <a href="/impressum">Impressum</a>
           <a href="/datenschutz">Datenschutz</a>
+          <a href="/agb">AGB</a>
+          <a href="/avv">Auftragsverarbeitung</a>
+          <a href="/datenschutz-app">Datenschutz im Tool</a>
           <a href="https://app.tipla.app">Login</a>
         </nav>
       </div>
@@ -1688,7 +1697,8 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
 
   .fuss-nav {
     display: flex;
-    gap: 1.5rem;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
   }
 
   .fuss-nav a {
@@ -1927,5 +1937,17 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
     .schritte-titel {
       margin-top: 4.5rem;
     }
+  }
+
+  .pilot-aktion {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem;
+    margin: 0;
+  }
+
+  .pilot-aktion a:not(.knopf) {
+    color: var(--leise);
   }
 </style>

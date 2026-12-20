@@ -1,0 +1,250 @@
+---
+import Einfach from '../layouts/Einfach.astro';
+
+// Unterauftragsverarbeiter – bei jeder Änderung 30 Tage vorher an alle Kunden melden (§ 7 Abs. 2)
+const unter = [
+  { name: 'Supabase Inc., USA', wofuer: 'Datenbank, Anmeldung, Dateien, Serverfunktionen', ort: 'Server in Frankfurt (EU)', grundlage: 'EU-Standardvertragsklauseln' },
+  { name: 'Cloudflare Inc., USA', wofuer: 'Auslieferung der App, Schutz vor Angriffen, DNS', ort: 'weltweit (nächstgelegener Standort)', grundlage: 'EU-US Data Privacy Framework, Standardvertragsklauseln' },
+  { name: 'Google Ireland Ltd. / Google LLC', wofuer: 'KI: Assistent, Gesprächsmodus, Diktat (Gemini)', ort: 'weltweit', grundlage: 'Datenverarbeitungsbedingungen von Google, Standardvertragsklauseln' },
+  { name: 'Anthropic PBC, USA', wofuer: 'KI: Auswerten von Mails und Belegen, Angebotsvorschläge, Support-Entwürfe (Claude)', ort: 'USA', grundlage: 'EU-Standardvertragsklauseln' },
+  { name: 'Resend Inc., USA', wofuer: 'Versand von System-Mails, Empfang weitergeleiteter Mails', ort: 'USA', grundlage: 'EU-US Data Privacy Framework, Standardvertragsklauseln' },
+  { name: 'Microsoft Ireland Operations Ltd.', wofuer: 'Spracherkennung (Azure), Support-Postfach', ort: 'Deutschland / EU', grundlage: 'EU-Datengrenze' },
+  { name: 'HeiGIT gGmbH, Heidelberg', wofuer: 'Fahrtzeiten und Adressvorschläge (nur Adressen, keine Namen)', ort: 'Deutschland', grundlage: '–' },
+];
+
+// Technische und organisatorische Maßnahmen (Art. 32 DSGVO)
+const tom = [
+  ['Zutritt', 'Server ausschließlich in Rechenzentren der Dienstleister, die nach ISO 27001 bzw. SOC 2 geprüft sind. Wir betreiben keine eigenen Server.'],
+  ['Zugang', 'Zugang nur für eingeladene bzw. selbst angemeldete und bestätigte Nutzer, Passwörter mit mindestens 10 Zeichen, nur verschlüsselt gespeichert. Abmelden je Gerät.'],
+  ['Zugriff', 'Rechte je Betrieb und je Rolle direkt in der Datenbank (Row Level Security). Mitarbeiter in der Ausführung sehen keine Preise, Finanzen sieht nur der Admin.'],
+  ['Trennung', 'Alle Betriebe liegen in einer Datenbank, streng getrennt über eine Betriebskennung und Zugriffsregeln. Automatische Tests prüfen, dass fremde Daten nicht lesbar sind.'],
+  ['Zugriff durch uns', 'Nur benannte Personen des TIPLA-Betriebs. Jeder Zugriff auf Daten eines Betriebs wird protokolliert; der Admin des Betriebs sieht das Protokoll in TIPLA.'],
+  ['Weitergabe', 'Übertragung ausschließlich verschlüsselt (TLS). Benachrichtigungen sind Ende-zu-Ende verschlüsselt. Schlüssel liegen nur auf dem Server.'],
+  ['Eingabe', 'Änderungsprotokoll (wer, wann, was) für alle wichtigen Daten.'],
+  ['Integrität', 'Gestellte Rechnungen und abgegebene Wochenzettel sind gesperrt. Versionsprüfung verhindert unbemerktes Überschreiben.'],
+  ['Verfügbarkeit', 'Tägliche Sicherung beim Hosting-Dienstleister und zusätzlich verschlüsselt bei einem Anbieter in Deutschland. Die Wiederherstellung wird regelmäßig geprüft.'],
+  ['Speicherbegrenzung', 'Fotos werden nach 30 Tagen gelöscht. Sprachaufnahmen werden nicht gespeichert. Daten werden nach Vertragsende gelöscht (§ 10).'],
+  ['Auftragskontrolle', 'Verträge zur Auftragsverarbeitung mit allen Unterauftragsverarbeitern; die Liste halten wir aktuell.'],
+  ['Organisation', 'Alle Personen mit Zugriff sind schriftlich zur Vertraulichkeit verpflichtet. Datenpannen melden wir innerhalb von 24 Stunden.'],
+];
+---
+
+<Einfach title="Vertrag zur Auftragsverarbeitung">
+  <div class="platzhalter">
+    <strong>Entwurf vom 20.12.2026.</strong> Wird vor dem öffentlichen Start anwaltlich geprüft. Vor dem Start muss jede
+    Maßnahme in der Anlage auch tatsächlich umgesetzt sein (Sicherung, Vertraulichkeitsverpflichtung).
+  </div>
+
+  <h1>Vertrag zur Auftragsverarbeitung</h1>
+  <p class="stand">nach Art. 28 DSGVO · Stand: Dezember 2026</p>
+
+  <p>
+    zwischen dem Betrieb, der TIPLA testet oder bucht („Auftraggeber“), und der Steineker &amp; Krall GmbH,
+    Fangdieckstraße 59, 22547 Hamburg, Amtsgericht Hamburg HRB 57482 („Auftragnehmer“, Anbieter von TIPLA). Der
+    Auftraggeber schließt diesen Vertrag, indem er ihm bei der Anmeldung zustimmt.
+  </p>
+
+  <h2>§ 1 Gegenstand und Dauer</h2>
+  <ol>
+    <li>
+      Der Auftragnehmer stellt dem Auftraggeber TIPLA als Online-Dienst bereit (Test- oder Nutzungsvertrag nach den
+      <a href="/agb">AGB</a>). Dabei verarbeitet er personenbezogene Daten im Auftrag.
+    </li>
+    <li>Der Vertrag gilt, solange Test oder Nutzungsvertrag laufen, und darüber hinaus bis zur Löschung aller Daten nach § 10.</li>
+  </ol>
+
+  <h2>§ 2 Art, Zweck und Umfang</h2>
+  <ol>
+    <li>Zweck: Planung, Angebot, Auftrag, Zeiterfassung, Rechnung und Kommunikation im Betrieb des Auftraggebers.</li>
+    <li>
+      Datenarten: Stammdaten von Kunden und Ansprechpartnern (Name, Anschrift, Telefon, E-Mail), Projekt- und
+      Baustellendaten, Belege, Fotos und Dokumente, Mitarbeiterdaten (Name, Kontakt, Rolle, Einsätze, Arbeitszeiten,
+      Abwesenheiten, Urlaubsanträge), Chat-Nachrichten, Zugangsdaten, Protokolle; auf Wunsch des Auftraggebers
+      Kontoumsätze und Lieferantenbelege; bei Nutzung der KI-Funktionen weitergeleitete Mails, Sprachaufnahmen und
+      Fragen an den Assistenten.
+    </li>
+    <li>Betroffene: Kunden und Interessenten des Auftraggebers, deren Ansprechpartner, Mitarbeiter und Nutzer des Auftraggebers, Lieferanten.</li>
+    <li>
+      Besondere Kategorien personenbezogener Daten (Art. 9 DSGVO) sind nicht vorgesehen. Abwesenheitsarten wie „Krank“
+      enthalten keine Diagnosen; der Auftraggeber trägt keine Gesundheitsdaten ein.
+    </li>
+  </ol>
+
+  <h2>§ 3 Weisungen</h2>
+  <ol>
+    <li>
+      Der Auftragnehmer verarbeitet Daten nur auf dokumentierte Weisung des Auftraggebers. Weisungen sind dieser Vertrag,
+      die Einstellungen im Tool und Weisungen in Textform.
+    </li>
+    <li>Hält der Auftragnehmer eine Weisung für rechtswidrig, teilt er das unverzüglich mit.</li>
+  </ol>
+
+  <h2>§ 4 Trennung von der Tischlerei Steineker &amp; Krall</h2>
+  <ol>
+    <li>
+      Der Auftragnehmer betreibt neben TIPLA eine Tischlerei. Er sichert zu: Mitarbeiter der Tischlerei haben keinen
+      Zugriff auf Daten des Auftraggebers.
+    </li>
+    <li>
+      Zugriff auf Daten des Auftraggebers haben nur namentlich benannte Personen des TIPLA-Betriebs (derzeit Jonathan
+      Krall), nur soweit für Betrieb, Sicherheit oder eine Support-Anfrage des Auftraggebers nötig.
+    </li>
+    <li>
+      Der Auftragnehmer nutzt Daten des Auftraggebers nicht für eigene Zwecke, insbesondere nicht für Akquise,
+      Preisvergleiche oder Auswertungen über Wettbewerber.
+    </li>
+    <li>
+      Zugriffe durch den Auftragnehmer werden protokolliert. Der Admin des Auftraggebers sieht das Protokoll in TIPLA
+      unter Einstellungen › Daten &amp; Sicherung.
+    </li>
+  </ol>
+
+  <h2>§ 5 Vertraulichkeit</h2>
+  <p>Alle Personen mit Zugriff sind schriftlich zur Vertraulichkeit verpflichtet, auch über das Ende ihrer Tätigkeit hinaus.</p>
+
+  <h2>§ 6 Technische und organisatorische Maßnahmen</h2>
+  <p>
+    Der Auftragnehmer trifft die Maßnahmen aus der Anlage und passt sie dem Stand der Technik an. Das Schutzniveau darf
+    dabei nicht sinken.
+  </p>
+
+  <h2>§ 7 Unterauftragsverarbeiter</h2>
+  <ol>
+    <li>Der Auftraggeber genehmigt die in der Anlage genannten Unterauftragsverarbeiter.</li>
+    <li>
+      Über neue oder ersetzte Unterauftragsverarbeiter informiert der Auftragnehmer mindestens 30 Tage vorher in
+      Textform. Der Auftraggeber kann aus wichtigem datenschutzrechtlichem Grund widersprechen; ist keine Lösung möglich,
+      kann er den Vertrag fristlos kündigen.
+    </li>
+    <li>
+      Der Auftragnehmer verpflichtet jeden Unterauftragsverarbeiter vertraglich mindestens auf das Schutzniveau dieses
+      Vertrags. Übermittlungen in Drittländer erfolgen nur mit einer Grundlage nach Art. 44 ff. DSGVO
+      (Angemessenheitsbeschluss wie das EU-US Data Privacy Framework oder EU-Standardvertragsklauseln).
+    </li>
+    <li>
+      KI-Funktionen: Der Auftraggeber wählt in den Einstellungen den KI-Anbieter und kann KI-Funktionen abschalten. Die
+      Anbieter verwenden die Daten nach ihren Bedingungen nicht zum Training ihrer Modelle.
+    </li>
+  </ol>
+
+  <h2>§ 8 Unterstützung des Auftraggebers</h2>
+  <ol>
+    <li>
+      Der Auftragnehmer unterstützt bei Anfragen Betroffener (Auskunft, Berichtigung, Löschung, Einschränkung,
+      Datenübertragbarkeit), vor allem durch Funktionen im Tool (Bearbeiten, Löschen, Export).
+    </li>
+    <li>Er unterstützt bei Datenschutz-Folgenabschätzungen und bei den Pflichten nach Art. 32 bis 36 DSGVO.</li>
+  </ol>
+
+  <h2>§ 9 Meldung von Verletzungen</h2>
+  <p>
+    Der Auftragnehmer meldet Verletzungen des Schutzes personenbezogener Daten unverzüglich, spätestens innerhalb von 24
+    Stunden nach Kenntnis, mit den Angaben nach Art. 33 Abs. 3 DSGVO, soweit bekannt.
+  </p>
+
+  <h2>§ 10 Ende des Auftrags</h2>
+  <ol>
+    <li>
+      Nach Ende des Tests oder des Nutzungsvertrags kann der Auftraggeber seine Daten 30 Tage lang exportieren; beim
+      Anbieterwechsel gelten die Fristen aus § 9 der AGB.
+    </li>
+    <li>Danach löscht der Auftragnehmer alle Daten. Kopien in Sicherungen werden mit deren Ablauf gelöscht, spätestens nach weiteren 30 Tagen.</li>
+    <li>Gesetzliche Aufbewahrungspflichten des Auftraggebers (etwa für Rechnungen) erfüllt der Auftraggeber über den Export.</li>
+  </ol>
+
+  <h2>§ 11 Kontrollen</h2>
+  <p>
+    Der Auftraggeber kann die Einhaltung prüfen: durch Auskünfte, Nachweise (etwa Zertifikate der
+    Unterauftragsverarbeiter) oder nach Anmeldung mit angemessener Frist durch eine Prüfung vor Ort, höchstens einmal im
+    Jahr, außer bei konkretem Anlass.
+  </p>
+
+  <h2>§ 12 Schlussbestimmungen</h2>
+  <p>
+    Es gilt deutsches Recht. Bei Widersprüchen geht dieser Vertrag den AGB vor. Änderungen bedürfen der Textform.
+  </p>
+
+  <h2 id="unterauftragsverarbeiter">Anlage 1: Unterauftragsverarbeiter</h2>
+  <div class="tabelle">
+    <table>
+      <thead><tr><th>Dienstleister</th><th>Wofür</th><th>Ort</th><th>Grundlage bei Drittland</th></tr></thead>
+      <tbody>
+        {unter.map((u) => (
+          <tr><td>{u.name}</td><td>{u.wofuer}</td><td>{u.ort}</td><td>{u.grundlage}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="tom">Anlage 2: Technische und organisatorische Maßnahmen</h2>
+  <div class="tabelle">
+    <table>
+      <thead><tr><th>Bereich</th><th>Maßnahme</th></tr></thead>
+      <tbody>
+        {tom.map(([b, m]) => (
+          <tr><td>{b}</td><td>{m}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</Einfach>
+
+<style>
+  h2 {
+    font-family: var(--schrift-marke);
+    font-size: 1.15rem;
+    letter-spacing: -0.01em;
+    margin: 2rem 0 0.5rem;
+  }
+
+  p,
+  li,
+  td,
+  th {
+    line-height: 1.55;
+  }
+
+  p {
+    margin: 0 0 0.75rem;
+  }
+
+  ol {
+    margin: 0 0 0.75rem;
+    padding-left: 1.4rem;
+  }
+
+  li {
+    margin-bottom: 0.4rem;
+  }
+
+  .stand {
+    color: var(--text-leise);
+    margin-top: -0.75rem;
+  }
+
+  .platzhalter {
+    margin-bottom: 2rem;
+  }
+
+  .tabelle {
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+
+  th,
+  td {
+    text-align: left;
+    vertical-align: top;
+    padding: 0.5rem 0.75rem 0.5rem 0;
+    border-bottom: 1px solid #e3e1da;
+  }
+
+  th {
+    font-weight: 600;
+  }
+</style>
