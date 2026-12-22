@@ -10,10 +10,31 @@ export const videos = [
     ort: 'Am Rechner',
   },
   {
+    datei: 'angebot-schreiben',
+    titel: 'Angebot schreiben',
+    text: 'Artikel einfügen, Mengen ändern, freie Positionen ergänzen. Am Ende das PDF mit deinem Briefkopf.',
+    dauer: '0:56',
+    ort: 'Am Rechner',
+  },
+  {
     datei: 'einsatz-anlegen',
     titel: 'Einsatz auf der Plantafel anlegen',
     text: 'Projekt, Mitarbeiter und Tage wählen, Notiz mitgeben, später einfach verschieben.',
     dauer: '1:00',
+    ort: 'Am Rechner',
+  },
+  {
+    datei: 'zeiten-mit-dem-handy',
+    titel: 'Stunden mit dem Handy erfassen',
+    text: 'Zeit starten, Pause machen, stoppen und den Stand melden. Für alle in Werkstatt und Montage.',
+    dauer: '0:56',
+    ort: 'Am Handy',
+  },
+  {
+    datei: 'stand-der-positionen',
+    titel: 'Stand der Positionen verfolgen',
+    text: 'Von der Zeichnung bis zur Montage: Mit einem Klick weiterschalten und alle Projekte im Blick behalten.',
+    dauer: '0:58',
     ort: 'Am Rechner',
   },
 ];
