@@ -7,6 +7,7 @@ Website für TIPLA unter https://tipla.app – gebaut mit [Astro](https://astro.
 - `src/pages/` – die einzelnen Seiten (`index.astro` = Startseite)
 - `src/layouts/Base.astro` – gemeinsames Grundgerüst (Kopfbereich, Farben, Schrift)
 - `public/` – statische Dateien wie das Favicon
+- `src/videos.js` – Liste der Videos auf `/videos`; Dateien (mp4, webp, vtt) liegen in `public/videos/`
 - `worker/index.js` – nimmt das Demo-Formular unter `/api/demo` an und schickt es per Resend an info@tipla.app
 - `wrangler.jsonc` – Cloudflare-Einstellungen (Build-Ordner, Absender/Empfänger)
 

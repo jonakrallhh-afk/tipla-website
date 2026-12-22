@@ -1,0 +1,278 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import { videos } from '../videos.js';
+
+const testen = 'https://app.tipla.app/registrieren';
+---
+
+<Base
+  title="Videos: So funktioniert TIPLA"
+  description="Kurze Videos zu TIPLA, dem Planungstool für Tischlereien. Jedes Video zeigt eine Aufgabe im Tool, Klick für Klick, in etwa einer Minute."
+  noindex
+>
+  <div class="seite">
+    <header class="kopf">
+      <div class="innen kopf-innen">
+        <a href="/" class="marke" aria-label="TIPLA Startseite"><Logo variante="dunkel" groesse={28} /></a>
+        <nav class="nav" aria-label="Hauptnavigation">
+          <a href="/#funktionen" class="nur-breit">Funktionen</a>
+          <a href="/#preise" class="nur-breit">Preise</a>
+          <a href={testen} class="knopf knopf-klein">14 Tage testen</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="innen">
+      <h1>So funktioniert TIPLA.</h1>
+      <p class="lead">Ein Video, eine Aufgabe, etwa eine Minute. Alles am echten Tool gezeigt, mit Beispieldaten.</p>
+
+      <ol class="reihe">
+        {
+          videos.map((v, i) => (
+            <li class="video" id={v.datei}>
+              <video controls playsinline preload="none" width="1920" height="1080" poster={`/videos/${v.datei}.webp`} aria-label={v.titel}>
+                <source src={`/videos/${v.datei}.mp4`} type="video/mp4" />
+                <track kind="captions" srclang="de" label="Deutsch" src={`/videos/${v.datei}.vtt`} />
+              </video>
+              <div class="video-text">
+                <h2>{v.titel}</h2>
+                <p>{v.text}</p>
+                <p class="angaben">{v.ort} · {v.dauer} Minuten</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+
+      <p class="hinweis">Mia, die Sprecherin in den Videos, ist KI-generiert. Untertitel lassen sich im Player einschalten.</p>
+    </main>
+
+    <footer class="fuss">
+      <div class="innen fuss-innen">
+        <p>Ein Angebot der Steineker &amp; Krall GmbH, Hamburg</p>
+        <nav class="fuss-nav" aria-label="Rechtliches">
+          <a href="/">Startseite</a>
+          <a href="/impressum">Impressum</a>
+          <a href="/datenschutz">Datenschutz</a>
+          <a href="https://app.tipla.app">Login</a>
+        </nav>
+      </div>
+    </footer>
+  </div>
+</Base>
+
+<script>
+  // Immer nur ein Video gleichzeitig
+  const alle = [...document.querySelectorAll('video')];
+  alle.forEach((v) => v.addEventListener('play', () => alle.forEach((a) => a !== v && a.pause())));
+</script>
+
+<style>
+  :global(body) {
+    background: #0b0d11;
+  }
+
+  .seite {
+    --rand: rgba(255, 255, 255, 0.09);
+    --text: #f3f3ef;
+    --leise: #a5a8b2;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: var(--text);
+  }
+
+  .innen {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  .kopf {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(11, 13, 17, 0.82);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--rand);
+  }
+
+  .kopf-innen {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    min-height: 76px;
+  }
+
+  .marke {
+    text-decoration: none;
+    display: inline-flex;
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+  }
+
+  .nav a:not(.knopf) {
+    color: var(--leise);
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+
+  .nav a:not(.knopf):hover {
+    color: var(--text);
+  }
+
+  .knopf {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 1.25rem;
+    border-radius: 999px;
+    background: var(--gelb);
+    color: var(--tinte);
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .knopf:hover {
+    background: #f5cf55;
+  }
+
+  main {
+    flex: 1;
+    padding-top: 4.5rem !important;
+    padding-bottom: 4.5rem !important;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--schrift-marke);
+    margin: 0;
+  }
+
+  h1 {
+    font-size: clamp(2.4rem, 5.5vw, 4rem);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+  }
+
+  .lead {
+    margin: 1.25rem 0 0;
+    max-width: 40rem;
+    font-size: 1.125rem;
+    line-height: 1.55;
+    color: var(--leise);
+  }
+
+  .reihe {
+    list-style: none;
+    margin: 3.5rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3rem 2rem;
+  }
+
+  .video {
+    scroll-margin-top: 100px;
+  }
+
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 16px;
+    background: #111318;
+    outline-offset: 4px;
+  }
+
+  video:focus-visible {
+    outline: 2px solid var(--gelb);
+  }
+
+  h2 {
+    margin-top: 1.25rem;
+    font-size: 1.5rem;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .video-text p {
+    margin: 0.5rem 0 0;
+    color: var(--leise);
+    max-width: 34rem;
+  }
+
+  .video-text .angaben {
+    font-size: 0.9rem;
+    color: #8d909b;
+  }
+
+  .hinweis {
+    margin: 3.5rem 0 0;
+    font-size: 0.9rem;
+    color: #8d909b;
+  }
+
+  .fuss {
+    border-top: 1px solid var(--rand);
+  }
+
+  .fuss-innen {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    font-size: 0.9rem;
+    color: var(--leise);
+  }
+
+  .fuss-innen p {
+    margin: 0;
+  }
+
+  .fuss-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+  }
+
+  .fuss-nav a {
+    color: var(--leise);
+  }
+
+  .fuss-nav a:hover {
+    color: var(--text);
+  }
+
+  @media (max-width: 800px) {
+    .innen {
+      padding: 0 20px;
+    }
+
+    .nur-breit {
+      display: none;
+    }
+
+    main {
+      padding-top: 3rem !important;
+    }
+
+    .reihe {
+      grid-template-columns: minmax(0, 1fr);
+      margin-top: 2.5rem;
+    }
+  }
+</style>

@@ -40,9 +40,42 @@ export default {
       return demoAnfrage(request, env, url);
     }
 
+    if (url.pathname.startsWith('/videos/') && url.pathname.endsWith('.mp4')) {
+      return videoAusliefern(request, env);
+    }
+
     return env.ASSETS.fetch(request);
   },
 };
+
+// Videos mit Teilabrufen (Range) ausliefern: iPhone und Safari spielen sonst nichts ab
+export async function videoAusliefern(request, env) {
+  const kopf = new Headers(request.headers);
+  const bereich = kopf.get('Range');
+  kopf.delete('Range');
+  kopf.delete('If-Range');
+  const antwort = await env.ASSETS.fetch(new Request(request.url, { method: request.method, headers: kopf }));
+  if (antwort.status !== 200) return antwort;
+
+  const neu = new Headers(antwort.headers);
+  neu.set('Accept-Ranges', 'bytes');
+  const treffer = /^bytes=(\d*)-(\d*)$/.exec(bereich ?? '');
+  if (request.method !== 'GET' || !treffer || (!treffer[1] && !treffer[2])) {
+    return new Response(antwort.body, { status: 200, headers: neu });
+  }
+
+  const daten = await antwort.arrayBuffer();
+  const gesamt = daten.byteLength;
+  // „bytes=-500“ meint die letzten 500 Bytes
+  const von = treffer[1] ? Number(treffer[1]) : Math.max(0, gesamt - Number(treffer[2]));
+  const bis = treffer[1] && treffer[2] ? Math.min(Number(treffer[2]), gesamt - 1) : gesamt - 1;
+  if (von >= gesamt || von > bis) {
+    return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${gesamt}` } });
+  }
+  neu.set('Content-Range', `bytes ${von}-${bis}/${gesamt}`);
+  neu.set('Content-Length', String(bis - von + 1));
+  return new Response(daten.slice(von, bis + 1), { status: 206, headers: neu });
+}
 
 async function demoAnfrage(request, env, url) {
   const weiter = (pfad) => Response.redirect(new URL(pfad, url.origin).toString(), 303);
