@@ -118,14 +118,22 @@ const ki = [
 // Selbst-Anmeldung zum 14-Tage-Test im Tool (entschieden 19.12.2026)
 const testen = 'https://app.tipla.app/registrieren';
 
-// Preise: Staffel nach Betriebsgröße (Stand 20.12.2026, gleich wie in Stripe: Pilot 30 % für 12 Monate (seit 23.12., vorher 50 %), Jahr −10 %)
+// Preise: je Zugang (entschieden 23.12.2026). Pilot 30 % für 12 Monate, Jahr −10 %. Gleich in Stripe halten.
 const preise = [
-  { name: 'Klein', groesse: '1 bis 5 Zugänge', preis: '99', pilot: '69,30', wert: '1-5' },
-  { name: 'Mittel', groesse: '6 bis 15 Zugänge', preis: '249', pilot: '174,30', wert: '6-15', beliebt: true },
-  { name: 'Groß', groesse: '16 bis 30 Zugänge', preis: '449', pilot: '314,30', wert: '16-30' },
+  { name: 'Erster Büro-Zugang', groesse: 'Für Inhaber, Büro oder Planung. Jeder Betrieb braucht einen.', preis: '69', pilot: '48,30', beliebt: true },
+  { name: 'Jeder weitere Büro-Zugang', groesse: 'Für weitere Leute, die planen, Angebote schreiben oder abrechnen.', preis: '39', pilot: '27,30' },
+  { name: 'Werkstatt-Zugang', groesse: 'Für Gesellen, Lehrlinge und Monteure: Einsätze, Zeiten, Fotos, Chat.', preis: '10', pilot: '7' },
 ];
 
-const inklusive = ['Alle Funktionen in jeder Stufe', 'Ein persönlicher Zugang je Person – fürs Handy und den Rechner', 'Updates, Sicherung, Support'];
+// Beispiele (Preis regulär / Pilot, netto im Monat)
+const beispiele = [
+  { wer: 'Allein im Betrieb', aufteilung: '1 Büro', preis: '69', pilot: '48,30' },
+  { wer: '5 Leute', aufteilung: '1 Büro, 4 Werkstatt', preis: '109', pilot: '76,30' },
+  { wer: '10 Leute', aufteilung: '2 Büro, 8 Werkstatt', preis: '188', pilot: '131,60' },
+  { wer: '15 Leute', aufteilung: '3 Büro, 12 Werkstatt', preis: '267', pilot: '186,90' },
+];
+
+const inklusive = ['Alle Funktionen, keine Pakete', 'Ein persönlicher Zugang je Person – fürs Handy und den Rechner', 'Updates, Sicherung, Support'];
 
 const pilotBekommst = [
   '14 Tage kostenlos testen, ohne Zahlungsdaten',
@@ -399,18 +407,18 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
         <div class="innen mittel">
           <div class="abschnitt-kopf zentriert einblenden">
             <p class="kicker">Preise</p>
-            <h2>Ein Preis je Stufe. Alles drin.</h2>
-            <p class="lead">Du zahlst nach der Zahl der Zugänge, nicht nach Funktionen. Jede Stufe hat alles: Plantafel, Angebote, App, Assistent, Updates und Support.</p>
+            <h2>Du zahlst nur die Zugänge, die du brauchst.</h2>
+            <p class="lead">Ein Preis je Person, keine Pakete. Büro-Zugänge haben alles: Plantafel, Angebote, Finanzen, Assistent. Werkstatt-Zugänge sind fürs Handy auf der Baustelle und kosten fast nichts, damit wirklich jeder dabei ist.</p>
           </div>
           <div class="preis-raster">
             {
               preise.map((p) => (
                 <article class={p.beliebt ? 'preis-karte preis-beliebt einblenden' : 'preis-karte einblenden'}>
-                  {p.beliebt && <p class="preis-band">Die meisten Tischlereien</p>}
+                  {p.beliebt && <p class="preis-band">Damit geht es los</p>}
                   <h3>{p.name}</h3>
                   <p class="preis-groesse">{p.groesse}</p>
                   <p class="preis-betrag">
-                    <span>{p.preis} €</span> / Monat
+                    <span>{p.preis} €</span> / Monat je Zugang
                   </p>
                   <p class="preis-pilot">
                     Als Pilotbetrieb 12 Monate: <strong>{p.pilot} €</strong>
@@ -422,6 +430,19 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
               ))
             }
           </div>
+          <div class="preis-beispiele einblenden">
+            <h3>So viel zahlt ihr im Monat</h3>
+            <table>
+              <thead>
+                <tr><th>Betrieb</th><th>Zugänge</th><th>Preis</th><th>Als Pilotbetrieb</th></tr>
+              </thead>
+              <tbody>
+                {beispiele.map((b) => (
+                  <tr><td>{b.wer}</td><td>{b.aufteilung}</td><td>{b.preis} €</td><td>{b.pilot} €</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
           <div class="preis-fuss">
             <ul class="merkmale">
               {inklusive.map((i) => <li>{i}</li>)}
@@ -431,7 +452,7 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
               <a href="#demo" data-anliegen="demo" data-groesse="30+">Eigenes Angebot anfragen</a>
             </p>
           </div>
-          <p class="preis-hinweis">Alle Preise zzgl. gesetzlicher Umsatzsteuer. Monatlich kündbar. Bei jährlicher Zahlung 10 % günstiger (Pilotrabatt dann im ersten Jahr). Angebot nur für Unternehmen.</p>
+          <p class="preis-hinweis">Alle Preise zzgl. gesetzlicher Umsatzsteuer. Monatlich kündbar. Zugänge kannst du jederzeit dazunehmen oder sperren, abgerechnet wird anteilig. Bei jährlicher Zahlung 10 % günstiger (Pilotrabatt dann im ersten Jahr). Angebot nur für Unternehmen.</p>
         </div>
       </section>
 
@@ -1366,6 +1387,48 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
   }
 
   /* Preise */
+  .preis-beispiele {
+    margin-top: 2rem;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.03);
+  }
+  .preis-beispiele h3 {
+    margin: 0 0 0.75rem;
+    font-size: 1.05rem;
+  }
+  .preis-beispiele table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+  .preis-beispiele th,
+  .preis-beispiele td {
+    text-align: left;
+    padding: 0.5rem 0.5rem 0.5rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .preis-beispiele th {
+    font-weight: 500;
+    opacity: 0.7;
+  }
+  .preis-beispiele td:nth-child(3),
+  .preis-beispiele td:nth-child(4),
+  .preis-beispiele th:nth-child(3),
+  .preis-beispiele th:nth-child(4) {
+    text-align: right;
+  }
+  .preis-beispiele tr:last-child td {
+    border-bottom: 0;
+  }
+  @media (max-width: 640px) {
+    .preis-beispiele th:nth-child(2),
+    .preis-beispiele td:nth-child(2) {
+      display: none;
+    }
+  }
+
   .preis-raster {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
