@@ -1,6 +1,6 @@
 // Videoreihe „TIPLA Tutorial“ mit Mia (KI-generiert). Neues Video: Eintrag ergänzen und
 // Dateien <datei>.mp4, <datei>.webp (Vorschaubild) und <datei>.vtt (Untertitel) in public/videos/ ablegen.
-// Reihenfolge = Ablauf im Betrieb: Projekt, Angebot, Plantafel, Handy, Stand der Positionen
+// Reihenfolge = Ablauf im Betrieb: Projekt, Angebot, Plantafel, App aufs Handy, Handy, Stand der Positionen
 export const videos = [
   {
     datei: 'projekt-anlegen',
@@ -22,6 +22,13 @@ export const videos = [
     text: 'Projekt, Mitarbeiter und Tage wählen, Notiz mitgeben, später einfach verschieben.',
     dauer: '1:00',
     ort: 'Am Rechner',
+  },
+  {
+    datei: 'app-aufs-handy',
+    titel: 'Die App aufs Handy holen',
+    text: 'Ohne App Store: auf dem iPhone über Safari, auf Android über Chrome oder Samsung Internet. Dann anmelden und Benachrichtigungen einschalten.',
+    dauer: '0:59',
+    ort: 'Am Handy',
   },
   {
     datei: 'zeiten-mit-dem-handy',
