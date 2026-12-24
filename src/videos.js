@@ -1,6 +1,6 @@
 // Videoreihe „TIPLA Tutorial“ mit Mia (KI-generiert). Neues Video: Eintrag ergänzen und
 // Dateien <datei>.mp4, <datei>.webp (Vorschaubild) und <datei>.vtt (Untertitel) in public/videos/ ablegen.
-// Reihenfolge = Ablauf im Betrieb: Projekt, Angebot, Plantafel, App aufs Handy, Handy, Stand der Positionen
+// Reihenfolge = Ablauf im Betrieb: Projekt, Angebot, Kalkulation, Plantafel, App aufs Handy, Handy, Stand der Positionen
 export const videos = [
   {
     datei: 'projekt-anlegen',
@@ -14,6 +14,13 @@ export const videos = [
     titel: 'Angebot schreiben',
     text: 'Artikel einfügen, Mengen ändern, freie Positionen ergänzen. Am Ende das PDF mit deinem Briefkopf.',
     dauer: '0:56',
+    ort: 'Am Rechner',
+  },
+  {
+    datei: 'position-kalkulieren',
+    titel: 'Position kalkulieren und als Artikel speichern',
+    text: 'Material, Stunden und eigene Bausteine wie Fremdleistung. Preis übernehmen, als Artikel speichern und im Artikelstamm weiterverwenden.',
+    dauer: '1:21',
     ort: 'Am Rechner',
   },
   {
