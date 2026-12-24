@@ -1,12 +1,19 @@
 // Videoreihe „TIPLA Tutorial“ mit Mia (KI-generiert). Neues Video: Eintrag ergänzen und
 // Dateien <datei>.mp4, <datei>.webp (Vorschaubild) und <datei>.vtt (Untertitel) in public/videos/ ablegen.
-// Reihenfolge = Ablauf im Betrieb: Projekt, Angebot, Kalkulation, Plantafel, App aufs Handy, Handy, Stand der Positionen
+// Reihenfolge = Ablauf im Betrieb: Projekt, KI-Eingang, Angebot, Kalkulation, Ausschreibung, Plantafel, App aufs Handy, Handy, Stand der Positionen
 export const videos = [
   {
     datei: 'projekt-anlegen',
     titel: 'Projekt anlegen',
     text: 'Vom ersten Anruf zur Projektmappe. Oder die Anfrage direkt aus der Mail übernehmen.',
     dauer: '0:57',
+    ort: 'Am Rechner',
+  },
+  {
+    datei: 'ki-eingang',
+    titel: 'Der KI-Eingang',
+    text: 'Kundenmail weiterleiten, die KI liest Kunde, Baustelle, Termin und Anhänge heraus. Dann Projekt anlegen, Rückfrage schreiben oder an ein Projekt hängen.',
+    dauer: '1:04',
     ort: 'Am Rechner',
   },
   {
@@ -21,6 +28,13 @@ export const videos = [
     titel: 'Position kalkulieren und als Artikel speichern',
     text: 'Material, Stunden und eigene Bausteine wie Fremdleistung. Preis übernehmen, als Artikel speichern und im Artikelstamm weiterverwenden.',
     dauer: '1:21',
+    ort: 'Am Rechner',
+  },
+  {
+    datei: 'ausschreibung',
+    titel: 'Ausschreibung bearbeiten',
+    text: 'GAEB-Datei einlesen, Artikel auf Positionen ziehen oder von der KI vorkalkulieren lassen. Dann als X84 abgeben oder als Angebot übernehmen.',
+    dauer: '1:08',
     ort: 'Am Rechner',
   },
   {

@@ -1,0 +1,231 @@
+---
+// Gemeinsame Kopfzeile für Startseite und Unterseiten. Auf Unterseiten führen die Abschnitts-Links zur Startseite.
+import Logo from './Logo.astro';
+
+interface Props {
+  aktiv?: 'videos';
+}
+const { aktiv } = Astro.props;
+const start = Astro.url.pathname === '/' ? '' : '/';
+const testen = 'https://app.tipla.app/registrieren';
+const links = [
+  { href: `${start}#funktionen`, text: 'Funktionen' },
+  { href: `${start}#assistent`, text: 'Assistent' },
+  { href: `${start}#preise`, text: 'Preise' },
+  { href: `${start}#pilot`, text: 'Pilotbetrieb' },
+  { href: '/videos', text: 'Videos', id: 'videos' },
+];
+---
+
+<header class="kopf">
+  <div class="kopf-innen">
+    <a href="/" class="marke" aria-label="TIPLA Startseite"><Logo variante="dunkel" groesse={28} /></a>
+    <nav class="nav" aria-label="Hauptnavigation">
+      {links.map((l) => <a href={l.href} aria-current={l.id && l.id === aktiv ? 'page' : undefined}>{l.text}</a>)}
+      <a href={testen} class="knopf knopf-klein">14 Tage testen</a>
+    </nav>
+    <details class="menue">
+      <summary aria-label="Menü öffnen">
+        <span class="menue-strich" aria-hidden="true"></span>
+        <span class="menue-strich" aria-hidden="true"></span>
+      </summary>
+      <nav class="menue-liste" aria-label="Menü">
+        {links.map((l) => <a href={l.href} aria-current={l.id && l.id === aktiv ? 'page' : undefined}>{l.text}</a>)}
+        <a href={testen} class="knopf">14 Tage kostenlos testen</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<script>
+  // Menü am Handy schließt nach Klick auf einen Eintrag
+  document.querySelectorAll('.menue-liste a').forEach((a) => {
+    a.addEventListener('click', () => {
+      const m = a.closest('details');
+      if (m) m.open = false;
+    });
+  });
+</script>
+
+<style>
+  .kopf {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(11, 13, 17, 0.82);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--rand);
+  }
+
+  .kopf-innen {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    min-height: 76px;
+  }
+
+  .marke {
+    text-decoration: none;
+    display: inline-flex;
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+  }
+
+  .nav a:not(.knopf) {
+    color: var(--leise);
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+
+  .nav a:not(.knopf):hover,
+  .nav a[aria-current='page'] {
+    color: var(--text);
+  }
+
+  .knopf {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 0 1.75rem;
+    border-radius: 999px;
+    background: var(--gelb);
+    color: var(--tinte);
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .knopf:hover {
+    background: #f5cf55;
+  }
+
+  .knopf-klein {
+    min-height: 44px;
+    padding: 0 1.25rem;
+    font-size: 0.95rem;
+  }
+
+  /* Menü am Handy */
+  .menue {
+    display: none;
+    position: relative;
+  }
+
+  .menue summary {
+    list-style: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 1px solid var(--grau-dunkel);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+  }
+
+  .menue summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .menue-strich {
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--text);
+    transition: transform 0.25s ease;
+  }
+
+  .menue[open] .menue-strich:first-child {
+    transform: translateY(4px) rotate(45deg);
+  }
+
+  .menue[open] .menue-strich:last-child {
+    transform: translateY(-4px) rotate(-45deg);
+  }
+
+  .menue-liste {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 12px);
+    width: min(280px, calc(100vw - 40px));
+    padding: 10px;
+    border-radius: 18px;
+    background: #16181d;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    display: flex;
+    flex-direction: column;
+    animation: menue-auf 0.22s ease;
+  }
+
+  .menue-liste a:not(.knopf) {
+    color: var(--text);
+    text-decoration: none;
+    padding: 14px 12px;
+    border-radius: 10px;
+    font-size: 1.05rem;
+  }
+
+  .menue-liste a:not(.knopf):hover,
+  .menue-liste a[aria-current='page'] {
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .menue-liste .knopf {
+    margin-top: 6px;
+  }
+
+  @keyframes menue-auf {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .menue-liste {
+      animation: none;
+    }
+  }
+
+  /* Menüknopf statt Links, sobald die Zeile nicht mehr reicht */
+  @media (max-width: 760px) {
+    .nav a:not(.knopf) {
+      display: none;
+    }
+
+    .kopf-innen {
+      gap: 0.75rem;
+    }
+
+    .nav {
+      margin-left: auto;
+    }
+
+    .menue {
+      display: block;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .kopf-innen {
+      padding: 0 20px;
+    }
+  }
+</style>

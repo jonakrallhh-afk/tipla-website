@@ -1,9 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-import Logo from '../components/Logo.astro';
+import Kopf from '../components/Kopf.astro';
 import { videos } from '../videos.js';
 
-const testen = 'https://app.tipla.app/registrieren';
 ---
 
 <Base
@@ -12,16 +11,7 @@ const testen = 'https://app.tipla.app/registrieren';
   noindex
 >
   <div class="seite">
-    <header class="kopf">
-      <div class="innen kopf-innen">
-        <a href="/" class="marke" aria-label="TIPLA Startseite"><Logo variante="dunkel" groesse={28} /></a>
-        <nav class="nav" aria-label="Hauptnavigation">
-          <a href="/#funktionen" class="nur-breit">Funktionen</a>
-          <a href="/#preise" class="nur-breit">Preise</a>
-          <a href={testen} class="knopf knopf-klein">14 Tage testen</a>
-        </nav>
-      </div>
-    </header>
+    <Kopf aktiv="videos" />
 
     <main class="innen">
       <h1>So funktioniert TIPLA.</h1>
@@ -88,44 +78,6 @@ const testen = 'https://app.tipla.app/registrieren';
     max-width: 1280px;
     margin: 0 auto;
     padding: 0 32px;
-  }
-
-  .kopf {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    background: rgba(11, 13, 17, 0.82);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--rand);
-  }
-
-  .kopf-innen {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.5rem;
-    min-height: 76px;
-  }
-
-  .marke {
-    text-decoration: none;
-    display: inline-flex;
-  }
-
-  .nav {
-    display: flex;
-    align-items: center;
-    gap: 1.75rem;
-  }
-
-  .nav a:not(.knopf) {
-    color: var(--leise);
-    text-decoration: none;
-    font-size: 0.95rem;
-  }
-
-  .nav a:not(.knopf):hover {
-    color: var(--text);
   }
 
   .knopf {
@@ -260,10 +212,6 @@ const testen = 'https://app.tipla.app/registrieren';
   @media (max-width: 800px) {
     .innen {
       padding: 0 20px;
-    }
-
-    .nur-breit {
-      display: none;
     }
 
     main {

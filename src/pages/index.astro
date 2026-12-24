@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
+import Kopf from '../components/Kopf.astro';
 
 // Spam-Schutz (Cloudflare Turnstile), Site-Key siehe src/turnstile.js
 import { turnstileKey } from '../turnstile.js';
@@ -161,33 +162,7 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
 
 <Base title="TIPLA – Planungssoftware für Tischlereien" noindex>
   <div class="seite">
-    <header class="kopf">
-      <div class="innen kopf-innen">
-        <a href="/" class="marke" aria-label="TIPLA Startseite"><Logo variante="dunkel" groesse={28} /></a>
-        <nav class="nav" aria-label="Hauptnavigation">
-          <a href="#funktionen">Funktionen</a>
-          <a href="#assistent">Assistent</a>
-          <a href="#preise">Preise</a>
-          <a href="#pilot">Pilotbetrieb</a>
-          <a href="/videos">Videos</a>
-          <a href={testen} class="knopf knopf-klein">14 Tage testen</a>
-        </nav>
-        <details class="menue">
-          <summary aria-label="Menü öffnen">
-            <span class="menue-strich" aria-hidden="true"></span>
-            <span class="menue-strich" aria-hidden="true"></span>
-          </summary>
-          <nav class="menue-liste" aria-label="Menü">
-            <a href="#funktionen">Funktionen</a>
-            <a href="#assistent">Assistent</a>
-            <a href="#preise">Preise</a>
-            <a href="#pilot">Pilotbetrieb</a>
-            <a href="/videos">Videos</a>
-            <a href={testen} class="knopf">14 Tage kostenlos testen</a>
-          </nav>
-        </details>
-      </div>
-    </header>
+    <Kopf />
 
     <main>
       <!-- Kopfbereich -->
@@ -589,13 +564,6 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
                 if (g) g.value = a.dataset.groesse;
               });
             });
-            // Menü am Handy schließt nach Klick auf einen Eintrag
-          document.querySelectorAll('.menue-liste a').forEach(function (a) {
-            a.addEventListener('click', function () {
-              var m = a.closest('details');
-              if (m) m.open = false;
-            });
-          });
           // Dezentes Einblenden beim Scrollen (nur mit JavaScript, ohne bei „Bewegung reduzieren“)
           if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
             document.documentElement.classList.add('anim');
@@ -740,45 +708,6 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
 
   .knopf-rand:hover {
     background: rgba(255, 255, 255, 0.06);
-  }
-
-  /* Kopfzeile */
-  .kopf {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    background: rgba(11, 13, 17, 0.82);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--rand);
-  }
-
-  .kopf-innen {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.5rem;
-    min-height: 76px;
-  }
-
-  .marke {
-    text-decoration: none;
-    display: inline-flex;
-  }
-
-  .nav {
-    display: flex;
-    align-items: center;
-    gap: 1.75rem;
-  }
-
-  .nav a:not(.knopf) {
-    color: var(--leise);
-    text-decoration: none;
-    font-size: 0.95rem;
-  }
-
-  .nav a:not(.knopf):hover {
-    color: var(--text);
   }
 
   /* Kopfbereich */
@@ -1775,143 +1704,10 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
     color: var(--text);
   }
 
-  /* Menü am Handy */
-  .menue {
-    display: none;
-    position: relative;
-  }
-
-  .menue summary {
-    list-style: none;
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    border: 1px solid var(--grau-dunkel);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    cursor: pointer;
-  }
-
-  .menue summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .menue-strich {
-    width: 18px;
-    height: 2px;
-    border-radius: 2px;
-    background: var(--text);
-    transition: transform 0.25s ease;
-  }
-
-  .menue[open] .menue-strich:first-child {
-    transform: translateY(4px) rotate(45deg);
-  }
-
-  .menue[open] .menue-strich:last-child {
-    transform: translateY(-4px) rotate(-45deg);
-  }
-
-  .menue-liste {
-    position: absolute;
-    right: 0;
-    top: calc(100% + 12px);
-    width: min(280px, calc(100vw - 40px));
-    padding: 10px;
-    border-radius: 18px;
-    background: #16181d;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-    display: flex;
-    flex-direction: column;
-    animation: menue-auf 0.22s ease;
-  }
-
-  .menue-liste a:not(.knopf) {
-    color: var(--text);
-    text-decoration: none;
-    padding: 14px 12px;
-    border-radius: 10px;
-    font-size: 1.05rem;
-  }
-
-  .menue-liste a:not(.knopf):hover {
-    background: rgba(255, 255, 255, 0.06);
-  }
-
-  .menue-liste .knopf {
-    margin-top: 6px;
-  }
-
-  @keyframes menue-auf {
-    from {
-      opacity: 0;
-      transform: translateY(-6px);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
-
-  /* Dezentes Einblenden */
-  :global(html.anim) .einblenden {
-    opacity: 0;
-    transform: translateY(18px);
-    transition:
-      opacity 0.6s ease,
-      transform 0.6s ease;
-  }
-
-  :global(html.anim) .einblenden.sichtbar {
-    opacity: 1;
-    transform: none;
-  }
-
-  .hero-text > *,
-  .hero-bild {
-    animation: hoch 0.7s ease both;
-  }
-
-  .hero-text > :nth-child(2) {
-    animation-delay: 0.08s;
-  }
-
-  .hero-text > :nth-child(3) {
-    animation-delay: 0.16s;
-  }
-
-  .hero-text > :nth-child(n + 4) {
-    animation-delay: 0.24s;
-  }
-
-  .hero-bild {
-    animation-delay: 0.35s;
-  }
-
-  .chat-karte {
-    animation: hoch 0.7s ease 0.7s both;
-  }
-
-  @keyframes hoch {
-    from {
-      opacity: 0;
-      transform: translateY(16px);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
     .hero-text > *,
     .hero-bild,
-    .chat-karte,
-    .menue-liste {
+    .chat-karte {
       animation: none;
     }
   }
@@ -1951,25 +1747,6 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
 
     .handy {
       display: none;
-    }
-  }
-
-  /* Menüknopf statt Links, sobald die Zeile nicht mehr reicht */
-  @media (max-width: 760px) {
-    .nav a:not(.knopf) {
-      display: none;
-    }
-
-    .kopf-innen {
-      gap: 0.75rem;
-    }
-
-    .nav {
-      margin-left: auto;
-    }
-
-    .menue {
-      display: block;
     }
   }
 
