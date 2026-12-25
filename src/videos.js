@@ -1,6 +1,6 @@
 // Videoreihe „TIPLA Tutorial“ mit Mia (KI-generiert). Neues Video: Eintrag ergänzen und
 // Dateien <datei>.mp4, <datei>.webp (Vorschaubild) und <datei>.vtt (Untertitel) in public/videos/ ablegen.
-// Reihenfolge = Ablauf im Betrieb: Projekt, Kollegen einladen, KI-Eingang, Angebot, Kalkulation, Ausschreibung, Plantafel, App aufs Handy, Handy, Stand der Positionen, KI-Assistent
+// Reihenfolge = Ablauf im Betrieb: Projekt, Kollegen einladen, KI-Eingang, Angebot, Kalkulation, Ausschreibung, Plantafel, App aufs Handy, Handy, Werkstatt-Chat, Stand der Positionen, Rechnung, KI-Assistent
 export const videos = [
   {
     datei: 'projekt-anlegen',
@@ -77,6 +77,13 @@ export const videos = [
     titel: 'Stand der Positionen verfolgen',
     text: 'Von der Zeichnung bis zur Montage: Mit einem Klick weiterschalten und alle Projekte im Blick behalten.',
     dauer: '0:58',
+    ort: 'Am Rechner',
+  },
+  {
+    datei: 'rechnung-stellen',
+    titel: 'Rechnung stellen',
+    text: 'Vom Abschlag bis zur Schlussrechnung. Als PDF oder E-Rechnung, der Abschlag wird automatisch abgezogen.',
+    dauer: '1:02',
     ort: 'Am Rechner',
   },
   {
