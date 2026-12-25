@@ -121,7 +121,7 @@ const testen = 'https://app.tipla.app/registrieren';
 
 // Preise: je Zugang (entschieden 23.12.2026). Pilot 30 % für 12 Monate, Jahr −10 %. Gleich in Stripe halten.
 const preise = [
-  { name: 'Erster Büro-Zugang', groesse: 'Für Inhaber, Büro oder Planung. Jeder Betrieb braucht einen.', preis: '69', pilot: '48,30', beliebt: true },
+  { name: 'Erster Büro-Zugang', groesse: 'Für Inhaber, Büro oder Planung. Jeder Betrieb braucht einen.', preis: '69', pilot: '48,30', beliebt: true, einheit: '/ Monat' },
   { name: 'Jeder weitere Büro-Zugang', groesse: 'Für weitere Leute, die planen, Angebote schreiben oder abrechnen.', preis: '39', pilot: '27,30' },
   { name: 'Werkstatt-Zugang', groesse: 'Für Gesellen, Lehrlinge und Monteure: Einsätze, Zeiten, Fotos, Chat.', preis: '10', pilot: '7' },
 ];
@@ -393,7 +393,7 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
                   <h3>{p.name}</h3>
                   <p class="preis-groesse">{p.groesse}</p>
                   <p class="preis-betrag">
-                    <span>{p.preis} €</span> / Monat je Zugang
+                    <span>{p.preis} €</span> {p.einheit || '/ Monat je Zugang'}
                   </p>
                   <p class="preis-pilot">
                     Als Pilotbetrieb 12 Monate: <strong>{p.pilot} €</strong>
