@@ -65,4 +65,11 @@ export const videos = [
     dauer: '0:58',
     ort: 'Am Rechner',
   },
+  {
+    datei: 'ki-assistent',
+    titel: 'Der KI-Assistent',
+    text: 'Fragen stellen, ein Angebot aus Stunden kalkulieren und im Gesprächsmodus Einsätze verschieben. Geändert wird erst, wenn du bestätigst.',
+    dauer: '1:18',
+    ort: 'Am Rechner',
+  },
 ];
