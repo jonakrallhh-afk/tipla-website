@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
 import Kopf from '../components/Kopf.astro';
+import { videos } from '../videos.js';
 
 // Spam-Schutz (Cloudflare Turnstile), Site-Key siehe src/turnstile.js
 import { turnstileKey } from '../turnstile.js';
@@ -222,6 +223,22 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
               height="1266"
             />
           </div>
+        </div>
+      </section>
+
+      <!-- Hinweis auf die Videoreihe (bewusst ohne Vorschaubilder, 25.12.2026) -->
+      <section class="video-hinweis" aria-label="Videos">
+        <div class="innen">
+          <a href="/videos" class="video-band einblenden">
+            <span class="video-spiel" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="video-worte">
+              <strong>Lieber zuschauen als lesen?</strong>
+              <span>{videos.length} kurze Videos aus dem echten Tool. Jedes zeigt einen Handgriff, in rund einer Minute.</span>
+            </span>
+            <span class="video-los">Videos ansehen <span class="video-pfeil" aria-hidden="true">→</span></span>
+          </a>
         </div>
       </section>
 
@@ -931,6 +948,119 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
   }
 
   /* Abschnitte */
+  /* Hinweis auf die Videoreihe */
+  .video-hinweis {
+    padding-top: 72px;
+  }
+
+  .video-band {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+    padding: 1.75rem 0;
+    border-top: 1px solid var(--rand);
+    border-bottom: 1px solid var(--rand);
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .video-spiel {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    border: 2px solid var(--gelb);
+    color: var(--gelb);
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .video-spiel svg {
+    margin-left: 2px;
+  }
+
+  .video-worte {
+    flex: 1;
+    display: grid;
+    gap: 0.35rem;
+    color: var(--leise);
+    line-height: 1.5;
+  }
+
+  .video-worte strong {
+    font-family: var(--schrift-marke);
+    font-size: 1.6rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--text);
+  }
+
+  .video-los {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 52px;
+    padding: 0 1.75rem;
+    border: 1px solid var(--gelb);
+    border-radius: 999px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background 0.2s ease;
+  }
+
+  .video-band:hover .video-los,
+  .video-band:focus-visible .video-los {
+    background: rgba(240, 192, 42, 0.12);
+  }
+
+  .video-pfeil {
+    display: inline-block;
+    color: var(--gelb);
+    transition: transform 0.2s ease;
+  }
+
+  .video-band:hover .video-spiel,
+  .video-band:focus-visible .video-spiel {
+    background: var(--gelb);
+    color: var(--tinte);
+  }
+
+  .video-band:hover .video-pfeil,
+  .video-band:focus-visible .video-pfeil {
+    transform: translateX(5px);
+  }
+
+  @media (max-width: 640px) {
+    .video-hinweis {
+      padding-top: 48px;
+    }
+
+    .video-band {
+      flex-wrap: wrap;
+      gap: 1rem 1.1rem;
+    }
+
+    .video-spiel {
+      width: 52px;
+      height: 52px;
+    }
+
+    .video-worte {
+      flex-basis: calc(100% - 52px - 1.1rem);
+      flex-grow: 0;
+    }
+
+    .video-worte strong {
+      font-size: 1.3rem;
+    }
+
+    .video-los {
+      margin-left: calc(52px + 1.1rem);
+    }
+  }
+
   .abschnitt {
     padding: 7rem 0;
   }
