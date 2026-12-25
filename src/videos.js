@@ -66,6 +66,13 @@ export const videos = [
     ort: 'Am Handy',
   },
   {
+    datei: 'werkstatt-chat',
+    titel: 'Der Werkstatt-Chat',
+    text: 'Material am Handy bestellen, im Büro mit einem Klick abhaken. Alle sehen, was offen ist und wer bestellt hat.',
+    dauer: '0:50',
+    ort: 'Handy und Rechner',
+  },
+  {
     datei: 'stand-der-positionen',
     titel: 'Stand der Positionen verfolgen',
     text: 'Von der Zeichnung bis zur Montage: Mit einem Klick weiterschalten und alle Projekte im Blick behalten.',
