@@ -5,38 +5,41 @@ import Einfach from '../layouts/Einfach.astro';
 <Einfach title="Impressum">
   <h1>Impressum</h1>
 
-  <p>TIPLA ist ein Angebot der Steineker &amp; Krall GmbH.</p>
+  {/* Platzhalter bis zur Eintragung der UG. Vor der Freischaltung alle [Angaben] ersetzen. */}
+  <p class="entwurf">
+    <strong>Platzhalter, Stand 27.12.2026.</strong> Die UG ist noch nicht gegründet. Firmenname und alle
+    Angaben in eckigen Klammern werden nach der Eintragung im Handelsregister ergänzt.
+  </p>
 
   <h2>Angaben gemäß § 5 DDG</h2>
   <p>
-    Steineker &amp; Krall GmbH<br />
-    Fangdieckstraße 59<br />
-    22547 Hamburg
+    [TIPLA UG (haftungsbeschränkt)]<br />
+    [Straße und Hausnummer]<br />
+    [PLZ Ort]
   </p>
 
   <h2>Vertreten durch</h2>
-  <p>Geschäftsführer: Alexander Krall, Jonathan Krall</p>
+  <p>Geschäftsführer: [Jonathan Krall]</p>
 
   <h2>Kontakt</h2>
   <p>
-    Telefon: <a href="tel:+49405408989">040 5408989</a><br />
+    Telefon: [Telefonnummer]<br />
     E-Mail: <a href="mailto:info@tipla.app">info@tipla.app</a>
   </p>
 
   <h2>Registereintrag</h2>
   <p>
-    Amtsgericht Hamburg<br />
-    HRB 57482
+    [Amtsgericht]<br />
+    [HRB-Nummer]
   </p>
 
   <h2>Umsatzsteuer-ID</h2>
-  <p>Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: DE342075737</p>
+  <p>Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: [USt-IdNr.]</p>
 
   <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
   <p>
     Jonathan Krall<br />
-    Fangdieckstraße 59<br />
-    22547 Hamburg
+    [Anschrift wie oben]
   </p>
 
   <h2>Verbraucherstreitbeilegung</h2>
@@ -59,4 +62,12 @@ import Einfach from '../layouts/Einfach.astro';
     line-height: 1.6;
   }
 
+  .entwurf {
+    margin: 1rem 0 0;
+    padding: 0.8rem 1rem;
+    border: 1px solid #e0b93a;
+    border-radius: 8px;
+    background: #fff8e1;
+    color: #3d3000;
+  }
 </style>
