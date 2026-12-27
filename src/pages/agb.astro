@@ -1,8 +1,11 @@
 ---
+import { anbieter } from '../anbieter.js';
+import UgHinweis from '../components/UgHinweis.astro';
 import Einfach from '../layouts/Einfach.astro';
 ---
 
 <Einfach title="AGB">
+  <UgHinweis />
   <div class="platzhalter">
     <strong>Entwurf vom 20.12.2026.</strong> Diese Bedingungen werden vor dem öffentlichen Start anwaltlich geprüft.
   </div>
@@ -13,8 +16,8 @@ import Einfach from '../layouts/Einfach.astro';
   <h2>§ 1 Anbieter und Geltung</h2>
   <ol>
     <li>
-      TIPLA ist eine Software für Tischlereien, die über das Internet genutzt wird. Anbieter ist die Steineker &amp;
-      Krall GmbH, Fangdieckstraße 59, 22547 Hamburg, Amtsgericht Hamburg HRB 57482 („wir“).
+      TIPLA ist eine Software für Tischlereien, die über das Internet genutzt wird. Anbieter ist die
+      {anbieter.firma}, {anbieter.strasse}, {anbieter.ort}, {anbieter.gericht} {anbieter.hrb} („wir“).
     </li>
     <li>
       Diese Bedingungen gelten für alle Verträge über TIPLA, für den kostenlosen Test ebenso wie für die bezahlte
@@ -233,7 +236,8 @@ import Einfach from '../layouts/Einfach.astro';
       <a href="/avv">Vertrag zur Auftragsverarbeitung</a>; er ist Teil dieses Vertrags.
     </li>
     <li>
-      Wir betreiben neben TIPLA eine Tischlerei. Mitarbeiter der Tischlerei haben keinen Zugriff auf Daten des Kunden.
+      TIPLA ist von der Tischlerei Steineker &amp; Krall GmbH getrennt. Der Entwickler von TIPLA, Jonathan Krall, arbeitet
+      auch dort. Weder die Tischlerei noch ihre übrigen Mitarbeiter haben Zugriff auf Daten des Kunden.
       Einzelheiten regelt der Vertrag zur Auftragsverarbeitung.
     </li>
   </ol>

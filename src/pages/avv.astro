@@ -1,4 +1,6 @@
 ---
+import { anbieter } from '../anbieter.js';
+import UgHinweis from '../components/UgHinweis.astro';
 import Einfach from '../layouts/Einfach.astro';
 
 // Unterauftragsverarbeiter – bei jeder Änderung 30 Tage vorher an alle Kunden melden (§ 7 Abs. 2)
@@ -30,6 +32,7 @@ const tom = [
 ---
 
 <Einfach title="Vertrag zur Auftragsverarbeitung">
+  <UgHinweis />
   <div class="platzhalter">
     <strong>Entwurf vom 20.12.2026.</strong> Wird vor dem öffentlichen Start anwaltlich geprüft. Vor dem Start muss jede
     Maßnahme in der Anlage auch tatsächlich umgesetzt sein (Sicherung, Vertraulichkeitsverpflichtung).
@@ -39,8 +42,8 @@ const tom = [
   <p class="stand">nach Art. 28 DSGVO · Stand: Dezember 2026</p>
 
   <p>
-    zwischen dem Betrieb, der TIPLA testet oder bucht („Auftraggeber“), und der Steineker &amp; Krall GmbH,
-    Fangdieckstraße 59, 22547 Hamburg, Amtsgericht Hamburg HRB 57482 („Auftragnehmer“, Anbieter von TIPLA). Der
+    zwischen dem Betrieb, der TIPLA testet oder bucht („Auftraggeber“), und der {anbieter.firma},
+    {anbieter.strasse}, {anbieter.ort}, {anbieter.gericht} {anbieter.hrb} („Auftragnehmer“, Anbieter von TIPLA). Der
     Auftraggeber schließt diesen Vertrag, indem er ihm bei der Anmeldung zustimmt.
   </p>
 
@@ -82,15 +85,17 @@ const tom = [
   <h2>§ 4 Trennung von der Tischlerei Steineker &amp; Krall</h2>
   <ol>
     <li>
-      Der Auftragnehmer betreibt neben TIPLA eine Tischlerei. Er sichert zu: Mitarbeiter der Tischlerei haben keinen
-      Zugriff auf Daten des Auftraggebers.
+      Der Auftragnehmer ist eine eigene Gesellschaft und von der Tischlerei Steineker &amp; Krall GmbH getrennt. Jonathan
+      Krall, der TIPLA entwickelt und betreibt, arbeitet auch in dieser Tischlerei. Der Auftragnehmer sichert zu: Weder
+      die Tischlerei noch ihre übrigen Mitarbeiter haben Zugriff auf Daten des Auftraggebers.
     </li>
     <li>
       Zugriff auf Daten des Auftraggebers haben nur namentlich benannte Personen des TIPLA-Betriebs (derzeit Jonathan
       Krall), nur soweit für Betrieb, Sicherheit oder eine Support-Anfrage des Auftraggebers nötig.
     </li>
     <li>
-      Der Auftragnehmer nutzt Daten des Auftraggebers nicht für eigene Zwecke, insbesondere nicht für Akquise,
+      Der Auftragnehmer nutzt Daten des Auftraggebers weder für eigene Zwecke noch für Zwecke der
+      Tischlerei, insbesondere nicht für Akquise,
       Preisvergleiche oder Auswertungen über Wettbewerber.
     </li>
     <li>

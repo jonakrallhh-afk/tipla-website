@@ -1,8 +1,11 @@
 ---
+import { anbieter } from '../anbieter.js';
+import UgHinweis from '../components/UgHinweis.astro';
 import Einfach from '../layouts/Einfach.astro';
 ---
 
 <Einfach title="Datenschutzhinweise für das Tool">
+  <UgHinweis />
   <div class="platzhalter">
     <strong>Entwurf vom 20.12.2026.</strong> Wird vor dem öffentlichen Start anwaltlich geprüft.
   </div>
@@ -22,7 +25,7 @@ import Einfach from '../layouts/Einfach.astro';
     Fragen zu diesen Daten zuerst an deinen Betrieb.
   </p>
   <p>
-    Die Steineker &amp; Krall GmbH, Fangdieckstraße 59, 22547 Hamburg, betreibt TIPLA im Auftrag deines Betriebs
+    Die {anbieter.firma}, {anbieter.strasse}, {anbieter.ort}, betreibt TIPLA im Auftrag deines Betriebs
     (Auftragsverarbeitung). Selbst verantwortlich ist sie für die Anmeldung zum Test, für den technischen Betrieb, die
     Sicherheit und den Support. Kontakt: <a href="mailto:info@tipla.app">info@tipla.app</a>.
   </p>

@@ -1,4 +1,5 @@
 ---
+import { anbieter } from '../anbieter.js';
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
 import Kopf from '../components/Kopf.astro';
@@ -609,7 +610,7 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
     <footer class="fuss">
       <div class="innen fuss-innen">
         <Logo variante="dunkel" groesse={20} />
-        <p>Ein Angebot der Steineker &amp; Krall GmbH, Hamburg</p>
+        <p>Ein Angebot der {anbieter.firma}</p>
         <nav class="fuss-nav" aria-label="Rechtliches">
           <a href="/videos">Videos</a>
           <a href="/impressum">Impressum</a>

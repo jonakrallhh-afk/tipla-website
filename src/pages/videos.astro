@@ -1,4 +1,5 @@
 ---
+import { anbieter } from '../anbieter.js';
 import Base from '../layouts/Base.astro';
 import Kopf from '../components/Kopf.astro';
 import { videos } from '../videos.js';
@@ -40,7 +41,7 @@ import { videos } from '../videos.js';
 
     <footer class="fuss">
       <div class="innen fuss-innen">
-        <p>Ein Angebot der Steineker &amp; Krall GmbH, Hamburg</p>
+        <p>Ein Angebot der {anbieter.firma}</p>
         <nav class="fuss-nav" aria-label="Rechtliches">
           <a href="/">Startseite</a>
           <a href="/impressum">Impressum</a>

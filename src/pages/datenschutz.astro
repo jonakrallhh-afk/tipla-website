@@ -1,4 +1,6 @@
 ---
+import { anbieter } from '../anbieter.js';
+import UgHinweis from '../components/UgHinweis.astro';
 import Einfach from '../layouts/Einfach.astro';
 
 import { turnstileKey } from '../turnstile.js';
@@ -8,6 +10,7 @@ const turnstileAktiv = Boolean(turnstileKey);
 ---
 
 <Einfach title="Datenschutz">
+  <UgHinweis />
   <h1>Datenschutzerklärung</h1>
   <p class="stand">Stand: Dezember 2026</p>
 
@@ -18,9 +21,9 @@ const turnstileAktiv = Boolean(turnstileKey);
 
   <h2>1. Verantwortlicher</h2>
   <p>
-    Steineker &amp; Krall GmbH<br />
-    Fangdieckstraße 59, 22547 Hamburg<br />
-    Telefon: 040 5408989<br />
+    {anbieter.firma}<br />
+    {anbieter.strasse}, {anbieter.ort}<br />
+    Telefon: {anbieter.telefon}<br />
     E-Mail: <a href="mailto:info@tipla.app">info@tipla.app</a>
   </p>
 

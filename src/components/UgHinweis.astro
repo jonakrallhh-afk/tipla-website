@@ -1,0 +1,11 @@
+---
+// Gelber Hinweis, solange die UG nicht eingetragen ist (Schalter in src/anbieter.js)
+import { anbieter } from '../anbieter.js';
+---
+
+{anbieter.platzhalter && (
+  <div class="platzhalter" style="margin-bottom: 1rem">
+    <strong>Platzhalter, Stand 27.12.2026.</strong> Die UG ist noch nicht gegründet. Firmenname und alle Angaben in
+    eckigen Klammern werden nach der Eintragung im Handelsregister ergänzt.
+  </div>
+)}
