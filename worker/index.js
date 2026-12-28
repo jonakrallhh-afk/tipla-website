@@ -10,6 +10,13 @@
 // Variablen (wrangler.jsonc): MAIL_TO, MAIL_FROM
 
 const MAX_LAENGE = 200;
+const TAETIGKEIT = {
+  beratung: 'Beratung im Handwerk',
+  steuer: 'Steuerberatung',
+  aussendienst: 'Außendienst oder Handel',
+  software: 'CAD, Software oder Maschinen',
+  anderes: 'etwas anderes',
+};
 const MITARBEITER = new Set(['1-5', '6-15', '16-30', '30+']);
 
 export default {
@@ -79,9 +86,10 @@ export async function videoAusliefern(request, env) {
 
 async function demoAnfrage(request, env, url) {
   const weiter = (pfad) => Response.redirect(new URL(pfad, url.origin).toString(), 303);
+  let partner = false; // Formular auf /partner
   const fehler = (grund) => {
     console.warn('Anfrage abgelehnt:', grund);
-    return weiter('/anfrage-fehler?grund=' + grund);
+    return weiter('/anfrage-fehler?grund=' + grund + (partner ? '&von=partner' : ''));
   };
 
   let form;
@@ -93,8 +101,11 @@ async function demoAnfrage(request, env, url) {
 
   const feld = (name) => String(form.get(name) ?? '').trim().slice(0, MAX_LAENGE);
 
+  partner = feld('anliegen') === 'partner';
+  const danke = partner ? '/danke-partner' : '/danke';
+
   // Honigtopf: Bots füllen das versteckte Feld aus. Still "erfolgreich" antworten.
-  if (feld('bot-field')) return weiter('/danke');
+  if (feld('bot-field')) return weiter(danke);
 
   const daten = {
     name: feld('name'),
@@ -102,7 +113,7 @@ async function demoAnfrage(request, env, url) {
     email: feld('email'),
     telefon: feld('telefon'),
     mitarbeiter: MITARBEITER.has(feld('mitarbeiter')) ? feld('mitarbeiter') : 'keine Angabe',
-    anliegen: feld('anliegen') === 'pilot' ? 'Pilotbetrieb' : 'Demo',
+    anliegen: partner ? 'Partner' : feld('anliegen') === 'pilot' ? 'Pilotbetrieb' : 'Demo',
     datenschutz: form.get('datenschutz') !== null,
   };
 
@@ -124,7 +135,23 @@ async function demoAnfrage(request, env, url) {
     return fehler('versand');
   }
 
-  const text = [
+  const partnerText = [
+    'Neue Partner-Anfrage über tipla.app',
+    '',
+    `Name:      ${daten.name}`,
+    `Firma:     ${daten.betrieb}`,
+    `E-Mail:    ${daten.email}`,
+    `Telefon:   ${daten.telefon || '–'}`,
+    `Tätigkeit: ${Object.hasOwn(TAETIGKEIT, feld('taetigkeit')) ? TAETIGKEIT[feld('taetigkeit')] : 'keine Angabe'}`,
+    '',
+    'Woher kennst du Tischlereien?',
+    String(form.get('nachricht') ?? '').trim().slice(0, 1500) || '–',
+    '',
+    `Eingang: ${new Date().toLocaleString('de-DE', { timeZone: 'Europe/Berlin' })}`,
+    'Einwilligung Datenschutz: ja',
+  ].join('\n');
+
+  const text = partner ? partnerText : [
     `Neue Anfrage über tipla.app: ${daten.anliegen}`,
     '',
     `Anliegen:    ${daten.anliegen === 'Pilotbetrieb' ? 'Pilotbetrieb werden' : 'Demo ansehen'}`,
@@ -148,7 +175,7 @@ async function demoAnfrage(request, env, url) {
       from: env.MAIL_FROM,
       to: [env.MAIL_TO],
       reply_to: daten.email,
-      subject: `${daten.anliegen === 'Pilotbetrieb' ? 'Pilotbetrieb' : 'Demo'}-Anfrage: ${daten.betrieb}`,
+      subject: `${daten.anliegen}-Anfrage: ${daten.betrieb}`,
       text,
     }),
   });
@@ -158,7 +185,7 @@ async function demoAnfrage(request, env, url) {
     return fehler('versand');
   }
 
-  return weiter('/danke');
+  return weiter(danke);
 }
 
 async function turnstilePruefen(secret, token, request) {

@@ -6,7 +6,7 @@ import Einfach from '../layouts/Einfach.astro';
   <h1>Das hat leider nicht geklappt.</h1>
   <p id="grund">Deine Anfrage konnte nicht gesendet werden. Bitte prüf, ob Name, Betrieb und E-Mail ausgefüllt sind und die Einwilligung angehakt ist.</p>
   <p>Klappt es weiterhin nicht, schreib uns direkt an <a href="mailto:info@tipla.app">info@tipla.app</a>.</p>
-  <p><a href="/#demo">Zurück zum Formular</a></p>
+  <p><a href="/#demo" id="zurueck">Zurück zum Formular</a></p>
   <script is:inline>
     (function () {
       var texte = {
@@ -15,6 +15,7 @@ import Einfach from '../layouts/Einfach.astro';
         versand: 'Beim Versenden ist bei uns ein Fehler aufgetreten. Das liegt nicht an dir.',
         format: 'Die Anfrage kam unvollständig bei uns an. Bitte versuch es noch einmal.',
       };
+      if (new URLSearchParams(location.search).get('von') === 'partner') document.getElementById('zurueck').href = '/partner';
       var g = new URLSearchParams(location.search).get('grund');
       if (g && texte[g]) document.getElementById('grund').textContent = 'Deine Anfrage konnte nicht gesendet werden. ' + texte[g];
     })();
