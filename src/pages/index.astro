@@ -605,6 +605,14 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
           </script>
         </div>
       </section>
+
+      <!-- Vertriebspartner: bewusst leise, die Startseite gilt den Tischlereien -->
+      <aside class="partner-zeile" aria-label="Für Vertriebspartner">
+        <div class="innen partner-innen">
+          <p><strong>Du berätst Tischlereien?</strong> Empfiehl TIPLA und erhalte eine Provision.</p>
+          <a href="/partner" class="partner-knopf">Partner werden</a>
+        </div>
+      </aside>
     </main>
 
     <footer class="fuss">
@@ -951,6 +959,45 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
 
   /* Abschnitte */
   /* Hinweis auf die Videoreihe */
+  .partner-zeile {
+    border-top: 1px solid var(--rand);
+    padding: 2rem 0;
+  }
+
+  .partner-innen {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+  }
+
+  .partner-innen p {
+    margin: 0;
+    color: var(--leise);
+  }
+
+  .partner-innen strong {
+    color: var(--text);
+  }
+
+  .partner-knopf {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 1.25rem;
+    border: 1px solid var(--grau-dunkel);
+    border-radius: 999px;
+    color: var(--text);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .partner-knopf:hover {
+    background: rgba(255, 255, 255, 0.06);
+  }
+
   .video-hinweis {
     padding-top: 72px;
   }
@@ -1806,7 +1853,7 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
     border-top: 1px solid var(--rand);
   }
 
-  .fuss-innen {
+  .innen.fuss-innen {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
