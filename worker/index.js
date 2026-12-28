@@ -118,7 +118,8 @@ async function demoAnfrage(request, env, url) {
   };
 
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(daten.email);
-  if (!daten.name || !daten.betrieb || !emailOk || !daten.datenschutz) {
+  // Partner dürfen ohne Firma anfragen (Selbstständige, Einzelunternehmer)
+  if (!daten.name || (!daten.betrieb && !partner) || !emailOk || !daten.datenschutz) {
     return fehler('angaben');
   }
 
@@ -139,7 +140,7 @@ async function demoAnfrage(request, env, url) {
     'Neue Partner-Anfrage über tipla.app',
     '',
     `Name:      ${daten.name}`,
-    `Firma:     ${daten.betrieb}`,
+    `Firma:     ${daten.betrieb || '–'}`,
     `E-Mail:    ${daten.email}`,
     `Telefon:   ${daten.telefon || '–'}`,
     `Tätigkeit: ${Object.hasOwn(TAETIGKEIT, feld('taetigkeit')) ? TAETIGKEIT[feld('taetigkeit')] : 'keine Angabe'}`,
@@ -175,7 +176,7 @@ async function demoAnfrage(request, env, url) {
       from: env.MAIL_FROM,
       to: [env.MAIL_TO],
       reply_to: daten.email,
-      subject: `${daten.anliegen}-Anfrage: ${daten.betrieb}`,
+      subject: `${daten.anliegen}-Anfrage: ${daten.betrieb || daten.name}`,
       text,
     }),
   });

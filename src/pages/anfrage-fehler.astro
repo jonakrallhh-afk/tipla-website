@@ -15,7 +15,10 @@ import Einfach from '../layouts/Einfach.astro';
         versand: 'Beim Versenden ist bei uns ein Fehler aufgetreten. Das liegt nicht an dir.',
         format: 'Die Anfrage kam unvollständig bei uns an. Bitte versuch es noch einmal.',
       };
-      if (new URLSearchParams(location.search).get('von') === 'partner') document.getElementById('zurueck').href = '/partner';
+      if (new URLSearchParams(location.search).get('von') === 'partner') {
+        document.getElementById('zurueck').href = '/partner';
+        texte.angaben = 'Bitte prüf, ob Name und E-Mail ausgefüllt sind und die Einwilligung angehakt ist.';
+      }
       var g = new URLSearchParams(location.search).get('grund');
       if (g && texte[g]) document.getElementById('grund').textContent = 'Deine Anfrage konnte nicht gesendet werden. ' + texte[g];
     })();
