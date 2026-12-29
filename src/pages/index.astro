@@ -128,13 +128,23 @@ const preise = [
   { name: 'Werkstatt-Zugang', groesse: 'Für Gesellen, Lehrlinge und Monteure: Einsätze, Zeiten, Fotos, Chat.', preis: '10', pilot: '7' },
 ];
 
-// Beispiele (Preis regulär / Pilot, netto im Monat)
+// Umschalter Monatlich/Jährlich: Jahrespreise aus dem Monatspreis gerechnet, wie in Stripe (Jahr −10 %, Pilot −30 %)
+const euro = (cent) => (cent % 100 === 0 ? String(cent / 100) : (cent / 100).toFixed(2).replace('.', ',')).replace(/\B(?=(\d{3})+(?!\d))/, '.');
+const jahr = (preis) => ({
+  preis: euro(Number(preis) * 90),
+  pilot: euro(Number(preis) * 63),
+  summe: euro(Number(preis) * 1080),
+});
+
+// Preisrechner: Schnellauswahl und Startwert (Preise kommen aus der Liste oben)
 const beispiele = [
-  { wer: 'Allein im Betrieb', aufteilung: '1 Büro', preis: '69', pilot: '48,30' },
-  { wer: '5 Leute', aufteilung: '1 Büro, 4 Werkstatt', preis: '109', pilot: '76,30' },
-  { wer: '10 Leute', aufteilung: '2 Büro, 8 Werkstatt', preis: '188', pilot: '131,60' },
-  { wer: '15 Leute', aufteilung: '3 Büro, 12 Werkstatt', preis: '267', pilot: '186,90' },
+  { wer: 'Allein', buero: 1, werkstatt: 0 },
+  { wer: '5 Leute', buero: 1, werkstatt: 4, start: true },
+  { wer: '10 Leute', buero: 2, werkstatt: 8 },
+  { wer: '15 Leute', buero: 3, werkstatt: 12 },
 ];
+const start = beispiele.find((b) => b.start);
+const startPreis = Number(preise[0].preis) + Number(preise[1].preis) * (start.buero - 1) + Number(preise[2].preis) * start.werkstatt;
 
 const inklusive = ['Alle Funktionen, keine Pakete', 'Je Büro-Zugang 100 KI-Auswertungen und 100 Sprachminuten im Monat (beim ersten 150 Minuten), gemeinsam für den ganzen Betrieb', 'Ein persönlicher Zugang je Person – fürs Handy und den Rechner', 'Updates, Sicherung, Support'];
 
@@ -403,6 +413,11 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
             <h2>Du zahlst nur die Zugänge, die du brauchst.</h2>
             <p class="lead">Ein Preis je Person, keine Pakete. Mit einem Büro-Zugang planst du, schreibst Angebote und Rechnungen und nutzt den Assistenten. Die Finanzen sieht nur der Admin. Werkstatt-Zugänge sind fürs Handy auf der Baustelle und kosten fast nichts, damit wirklich jeder dabei ist.</p>
           </div>
+          <fieldset class="zahlweise einblenden">
+            <legend class="nur-vorlesen">Zahlweise</legend>
+            <label><input type="radio" name="zahlweise" value="monat" checked /><span>Monatlich</span></label>
+            <label><input type="radio" name="zahlweise" value="jahr" id="zahlweise-jahr" /><span>Jährlich <small>10 % günstiger</small></span></label>
+          </fieldset>
           <div class="preis-raster">
             {
               preise.map((p) => (
@@ -411,10 +426,12 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
                   <h3>{p.name}</h3>
                   <p class="preis-groesse">{p.groesse}</p>
                   <p class="preis-betrag">
-                    <span>{p.preis} €</span> {p.einheit || '/ Monat je Zugang'}
+                    <span class="bei-monat">{p.preis} €</span><span class="bei-jahr">{jahr(p.preis).preis} €</span> {p.einheit || '/ Monat je Zugang'}
                   </p>
+                  <p class="preis-summe bei-jahr">{jahr(p.preis).summe} € im Jahr, im Voraus</p>
                   <p class="preis-pilot">
-                    Als Pilotbetrieb 12 Monate: <strong>{p.pilot} €</strong>
+                    <span class="bei-monat">Als Pilotbetrieb 12 Monate: <strong>{p.pilot} €</strong></span>
+                    <span class="bei-jahr">Als Pilotbetrieb im ersten Jahr: <strong>{jahr(p.preis).pilot} €</strong></span>
                   </p>
                   <a href={testen} class={p.beliebt ? 'knopf' : 'knopf knopf-rand'}>
                     14 Tage testen
@@ -423,19 +440,73 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
               ))
             }
           </div>
-          <div class="preis-beispiele einblenden">
-            <h3>So viel zahlt ihr im Monat</h3>
-            <table>
-              <thead>
-                <tr><th>Betrieb</th><th>Zugänge</th><th>Preis</th><th>Als Pilotbetrieb</th></tr>
-              </thead>
-              <tbody>
+          <div class="rechner einblenden" id="rechner" data-erster={preise[0].preis} data-buero={preise[1].preis} data-werkstatt={preise[2].preis}>
+            <div class="rechner-wahl">
+              <h3>So viel zahlt ihr im Monat</h3>
+              <div class="rechner-schnell" role="group" aria-label="Beispiele">
                 {beispiele.map((b) => (
-                  <tr><td>{b.wer}</td><td>{b.aufteilung}</td><td>{b.preis} €</td><td>{b.pilot} €</td></tr>
+                  <button type="button" data-b={b.buero} data-w={b.werkstatt} aria-pressed={b.start ? 'true' : 'false'}>{b.wer}</button>
                 ))}
-              </tbody>
-            </table>
+              </div>
+              {[
+                { id: 'r-buero', name: 'Büro-Zugänge', text: 'planen, Angebote, Rechnungen', wert: start.buero, min: 1 },
+                { id: 'r-werkstatt', name: 'Werkstatt-Zugänge', text: 'Einsätze, Zeiten, Fotos am Handy', wert: start.werkstatt, min: 0 },
+              ].map((z) => (
+                <div class="rechner-zeile">
+                  <label for={z.id}>{z.name}<small>{z.text}</small></label>
+                  <div class="rechner-zahl">
+                    <button type="button" data-fuer={z.id} data-schritt="-1" aria-label={`${z.name}: einer weniger`}>−</button>
+                    <input type="number" id={z.id} min={z.min} max="30" value={z.wert} inputmode="numeric" autocomplete="off" />
+                    <button type="button" data-fuer={z.id} data-schritt="1" aria-label={`${z.name}: einer mehr`}>+</button>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div class="rechner-preis" aria-live="polite">
+              <div id="r-normal">
+                <p class="rechner-betrag"><strong data-r="preis">{startPreis} €</strong> / Monat</p>
+                <p class="preis-summe bei-jahr"><span data-r="jahr">{euro(startPreis * 1080)}</span> € im Jahr, im Voraus</p>
+                <p>Als Pilotbetrieb <span class="bei-monat">12 Monate</span><span class="bei-jahr">im ersten Jahr</span>: <strong data-r="pilot">{euro(startPreis * 70)} €</strong></p>
+                <p class="preis-summe bei-jahr">Dann <span data-r="pilotjahr">{euro(startPreis * 756)}</span> € im ersten Jahr</p>
+              </div>
+              <div id="r-viele" hidden>
+                <p class="rechner-betrag"><strong>Mehr als 30</strong></p>
+                <p>Ab dieser Größe machen wir euch ein eigenes Angebot.</p>
+                <p><a href="#demo" data-anliegen="demo" data-groesse="30+">Angebot anfragen</a></p>
+              </div>
+            </div>
           </div>
+          <script is:inline>
+            (function () {
+              var R = document.getElementById('rechner'), B = document.getElementById('r-buero'), W = document.getElementById('r-werkstatt');
+              var zahl = function (e) { var n = parseInt(e.value, 10); return Math.min(99, Math.max(+e.min, isNaN(n) ? +e.min : n)); };
+              var euro = function (c) { return (c % 100 === 0 ? String(c / 100) : (c / 100).toFixed(2).replace('.', ',')).replace(/\B(?=(\d{3})+(?!\d))/, '.'); };
+              var setze = function (k, t) { R.querySelector('[data-r="' + k + '"]').textContent = t; };
+              function rechne() {
+                var b = zahl(B), w = zahl(W), d = R.dataset, viele = b + w > 30;
+                var jahr = document.getElementById('zahlweise-jahr').checked;
+                var m = +d.erster + d.buero * (b - 1) + d.werkstatt * w;
+                setze('preis', euro(m * (jahr ? 90 : 100)) + ' €');
+                setze('pilot', euro(m * (jahr ? 63 : 70)) + ' €');
+                setze('jahr', euro(m * 1080));
+                setze('pilotjahr', euro(m * 756));
+                document.getElementById('r-normal').hidden = viele;
+                document.getElementById('r-viele').hidden = !viele;
+                R.querySelectorAll('[data-b]').forEach(function (k) { k.setAttribute('aria-pressed', String(+k.dataset.b === b && +k.dataset.w === w)); });
+                R.querySelectorAll('[data-schritt="-1"]').forEach(function (k) { var e = document.getElementById(k.dataset.fuer); k.disabled = zahl(e) <= +e.min; });
+              }
+              R.addEventListener('click', function (ev) {
+                var k = ev.target.closest('button'); if (!k) return;
+                if (k.dataset.b) { B.value = k.dataset.b; W.value = k.dataset.w; }
+                else { var e = document.getElementById(k.dataset.fuer); e.value = Math.max(+e.min, zahl(e) + +k.dataset.schritt); }
+                rechne();
+              });
+              R.addEventListener('input', rechne);
+              R.addEventListener('change', function (ev) { ev.target.value = zahl(ev.target); rechne(); });
+              document.querySelectorAll('input[name="zahlweise"]').forEach(function (e) { e.addEventListener('change', rechne); });
+              rechne();
+            })();
+          </script>
           <div class="preis-fuss">
             <ul class="merkmale">
               {inklusive.map((i) => <li>{i}</li>)}
@@ -445,7 +516,7 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
               <a href="#demo" data-anliegen="demo" data-groesse="30+">Eigenes Angebot anfragen</a>
             </p>
           </div>
-          <p class="preis-hinweis">Alle Preise zzgl. gesetzlicher Umsatzsteuer. Monatlich kündbar. Zugänge kannst du jederzeit dazunehmen oder sperren, abgerechnet wird anteilig. Bei jährlicher Zahlung 10 % günstiger (Pilotrabatt dann im ersten Jahr). Angebot nur für Unternehmen.</p>
+          <p class="preis-hinweis">Alle Preise zzgl. gesetzlicher Umsatzsteuer. <span class="bei-monat">Monatlich kündbar.</span><span class="bei-jahr">Jährlich im Voraus, kündbar zum Ende des bezahlten Jahres.</span> Zugänge kannst du jederzeit dazunehmen oder sperren, abgerechnet wird anteilig. Bei jährlicher Zahlung 10 % günstiger (Pilotrabatt dann im ersten Jahr). Angebot nur für Unternehmen.</p>
         </div>
       </section>
 
@@ -1495,45 +1566,217 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
   }
 
   /* Preise */
-  .preis-beispiele {
-    margin-top: 2rem;
-    padding: 1.25rem 1.5rem;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 16px;
-    background: rgba(255, 255, 255, 0.03);
+  .bei-jahr,
+  #preise:has(#zahlweise-jahr:checked) .bei-monat {
+    display: none;
   }
-  .preis-beispiele h3 {
-    margin: 0 0 0.75rem;
-    font-size: 1.05rem;
+  #preise:has(#zahlweise-jahr:checked) .bei-jahr {
+    display: inline;
   }
-  .preis-beispiele table {
+  #preise:has(#zahlweise-jahr:checked) .preis-summe {
+    display: block;
+  }
+  .nur-vorlesen {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .zahlweise {
+    position: relative;
+    display: flex;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto 28px;
+    padding: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    background: var(--flaeche);
+  }
+  .zahlweise label {
+    position: relative;
+    cursor: pointer;
+  }
+  .zahlweise input {
+    position: absolute;
+    inset: 0;
     width: 100%;
-    border-collapse: collapse;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .zahlweise label > span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 999px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .zahlweise small {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--gelb);
+  }
+  .zahlweise input:checked + span {
+    background: var(--gelb);
+    color: var(--tinte);
+  }
+  .zahlweise input:checked + span small {
+    color: var(--tinte);
+  }
+  .zahlweise input:focus-visible + span {
+    outline: 2px solid var(--gelb);
+    outline-offset: 3px;
+  }
+  .preis-summe {
+    margin: 0;
+    color: var(--leise);
+    font-size: 0.9rem;
+  }
+  .rechner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    margin-top: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 22px;
+    background: var(--flaeche);
+    overflow: hidden;
+  }
+  .rechner-wahl {
+    padding: 30px;
+  }
+  .rechner h3 {
+    margin: 0 0 1rem;
+    font-size: 1.5rem;
+  }
+  .rechner button {
+    font: inherit;
+    font-weight: 600;
+    color: var(--text);
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+  }
+  .rechner button:hover:not(:disabled) {
+    border-color: var(--gelb);
+  }
+  .rechner button:focus-visible,
+  .rechner input:focus-visible {
+    outline: 2px solid var(--gelb);
+    outline-offset: 2px;
+  }
+  .rechner button:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+  .rechner-schnell {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 1rem;
+  }
+  .rechner-schnell button {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+  }
+  .rechner-schnell button[aria-pressed='true'] {
+    border-color: var(--gelb);
+    color: var(--gelb);
+  }
+  .rechner-zeile {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .rechner-zeile:last-child {
+    padding-bottom: 0;
+  }
+  .rechner-zeile label {
+    font-weight: 600;
+  }
+  .rechner-zeile small {
+    display: block;
+    font-weight: 400;
+    font-size: 0.85rem;
+    color: var(--leise);
+  }
+  .rechner-zahl {
+    display: flex;
+    gap: 6px;
+    flex: none;
+  }
+  .rechner-zahl button {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    font-size: 1.25rem;
+    line-height: 1;
+  }
+  .rechner-zahl input {
+    width: 48px;
+    height: 44px;
+    padding: 0;
+    text-align: center;
+    font: inherit;
+    font-weight: 700;
+    color: var(--text);
+    background: transparent;
+    border: 0;
+    border-radius: 12px;
+    appearance: textfield;
+    -moz-appearance: textfield;
+  }
+  .rechner-zahl input::-webkit-inner-spin-button,
+  .rechner-zahl input::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+  }
+  .rechner-preis {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 30px;
+    background: #16181d;
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .rechner-preis p {
+    margin: 0 0 6px;
+    color: var(--leise);
     font-size: 0.95rem;
   }
-  .preis-beispiele th,
-  .preis-beispiele td {
-    text-align: left;
-    padding: 0.5rem 0.5rem 0.5rem 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  .rechner-preis strong {
+    color: var(--text);
   }
-  .preis-beispiele th {
-    font-weight: 500;
-    opacity: 0.7;
+  .rechner-preis a {
+    color: var(--gelb);
+    font-weight: 600;
   }
-  .preis-beispiele td:nth-child(3),
-  .preis-beispiele td:nth-child(4),
-  .preis-beispiele th:nth-child(3),
-  .preis-beispiele th:nth-child(4) {
-    text-align: right;
+  .rechner-betrag strong {
+    font-family: var(--schrift-marke);
+    font-size: 2.6rem;
+    letter-spacing: -0.03em;
   }
-  .preis-beispiele tr:last-child td {
-    border-bottom: 0;
-  }
-  @media (max-width: 640px) {
-    .preis-beispiele th:nth-child(2),
-    .preis-beispiele td:nth-child(2) {
-      display: none;
+  @media (max-width: 760px) {
+    .rechner {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .rechner-wahl,
+    .rechner-preis {
+      padding: 22px;
+    }
+    .rechner-preis {
+      border-left: 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
     }
   }
 
@@ -1586,7 +1829,7 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
     margin-top: 14px;
   }
 
-  .preis-betrag span {
+  .preis-betrag > span {
     font-family: var(--schrift-marke);
     font-size: 3rem;
     font-weight: 700;
