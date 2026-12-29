@@ -464,10 +464,16 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
             </div>
             <div class="rechner-preis" aria-live="polite">
               <div id="r-normal">
-                <p class="rechner-betrag"><strong data-r="preis">{startPreis} €</strong> / Monat</p>
-                <p class="preis-summe bei-jahr"><span data-r="jahr">{euro(startPreis * 1080)}</span> € im Jahr, im Voraus</p>
-                <p>Als Pilotbetrieb <span class="bei-monat">12 Monate</span><span class="bei-jahr">im ersten Jahr</span>: <strong data-r="pilot">{euro(startPreis * 70)} €</strong></p>
-                <p class="preis-summe bei-jahr">Dann <span data-r="pilotjahr">{euro(startPreis * 756)}</span> € im ersten Jahr</p>
+                <div class="rechner-block">
+                  <p class="rechner-titel">Normaler Preis</p>
+                  <p class="rechner-betrag"><strong data-r="preis">{startPreis} €</strong> / Monat</p>
+                  <p class="preis-summe bei-jahr">Rechnung einmal im Jahr: <span data-r="jahr">{euro(startPreis * 1080)}</span> €</p>
+                </div>
+                <div class="rechner-block">
+                  <p class="rechner-titel rechner-pilot">Pilotpreis <span class="bei-monat">in den ersten 12 Monaten</span><span class="bei-jahr">im ersten Jahr</span></p>
+                  <p class="rechner-betrag"><strong data-r="pilot">{euro(startPreis * 70)} €</strong> / Monat</p>
+                  <p class="preis-summe bei-jahr">Rechnung fürs erste Jahr: <span data-r="pilotjahr">{euro(startPreis * 756)}</span> €</p>
+                </div>
               </div>
               <div id="r-viele" hidden>
                 <p class="rechner-betrag"><strong>Mehr als 30</strong></p>
@@ -1761,9 +1767,25 @@ const mikro = '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 
     color: var(--gelb);
     font-weight: 600;
   }
+  .rechner-block + .rechner-block {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .rechner-preis .rechner-block p {
+    margin-bottom: 2px;
+  }
+  .rechner-preis .rechner-titel {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text);
+  }
+  .rechner-preis .rechner-pilot {
+    color: var(--gelb);
+  }
   .rechner-betrag strong {
     font-family: var(--schrift-marke);
-    font-size: 2.6rem;
+    font-size: 2.1rem;
     letter-spacing: -0.03em;
   }
   @media (max-width: 760px) {
